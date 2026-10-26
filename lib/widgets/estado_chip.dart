@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 
 class EstadoChip extends StatelessWidget {
   final String estado;
@@ -6,18 +7,23 @@ class EstadoChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (color, icono, texto) = switch (estado) {
-      'lleno' => (Colors.red.shade700, Icons.groups, 'Lleno'),
-      'demorado' => (Colors.orange.shade800, Icons.schedule, 'Demorado'),
-      _ => (Colors.green.shade700, Icons.check_circle, 'Normal'),
+    final (fondo, frente, icono, texto) = switch (estado) {
+      'lleno' => (Paleta.rojo, Paleta.crema, Icons.groups, 'Lleno'),
+      'demorado' => (Paleta.ambar, Paleta.marino, Icons.schedule, 'Demorado'),
+      _ => (Paleta.lima, Paleta.marino, Icons.check_circle, 'Normal'),
     };
     return Semantics(
       label: 'Estado de la sede: $texto',
+      excludeSemantics: true,
       child: Chip(
-        avatar: Icon(icono, color: Colors.white, size: 18),
-        label: Text(texto, style: const TextStyle(color: Colors.white)),
-        backgroundColor: color,
-        side: BorderSide.none,
+        avatar: Icon(icono, color: frente, size: 20),
+        label: Text(texto,
+            style: Theme.of(context)
+                .textTheme
+                .labelLarge
+                ?.copyWith(color: frente)),
+        backgroundColor: fondo,
+        side: BorderSide(color: frente, width: 1.5),
       ),
     );
   }

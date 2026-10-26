@@ -27,9 +27,27 @@ class _DetalleSedeScreenState extends State<DetalleSedeScreen> {
         _ => 'Todo normal',
       };
 
+  Widget _dato(IconData icono, String texto) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icono, size: 22),
+          const SizedBox(width: 12),
+          Expanded(child: Text(texto)),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = widget.sede;
+    final t = Theme.of(context).textTheme;
+    final reportes = [...s.reportes]
+      ..sort((a, b) => b.fecha.compareTo(a.fecha));
+
     return Scaffold(
       appBar: AppBar(title: Text(s.nombre)),
       floatingActionButton: FloatingActionButton.extended(
@@ -38,40 +56,56 @@ class _DetalleSedeScreenState extends State<DetalleSedeScreen> {
         onPressed: () async {
           await Navigator.push(context,
               MaterialPageRoute(builder: (_) => NuevoReporteScreen(sede: s)));
-          setState(() {});
+          if (mounted) setState(() {});
         },
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text('Estado actual',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-              EstadoChip(estado: s.estado),
-            ],
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Semantics(
+                            header: true,
+                            child: Text('Estado actual', style: t.titleMedium)),
+                      ),
+                      EstadoChip(estado: s.estado),
+                    ],
+                  ),
+                  _dato(Icons.place, s.direccion),
+                  _dato(Icons.schedule, s.horario),
+                  _dato(Icons.business, s.gestora),
+                ],
+              ),
+            ),
           ),
+          const SizedBox(height: 16),
+          Semantics(
+              header: true, child: Text('Hilo de reportes', style: t.titleMedium)),
           const SizedBox(height: 8),
-          Text('Dirección: ${s.direccion}'),
-          Text('Horario: ${s.horario}'),
-          Text('Gestora: ${s.gestora}'),
-          const Divider(height: 32),
-          const Text('Hilo de reportes',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 8),
-          if (s.reportes.isEmpty)
-            const Text('Aún no hay reportes. ¡Sé el primero en reportar!'),
-          ...s.reportes.reversed.map((r) => Card(
+          if (reportes.isEmpty)
+            const Card(
+              child: Padding(
+                padding: EdgeInsets.all(16),
+                child: Text('Aún no hay reportes. ¡Sé el primero en reportar!'),
+              ),
+            ),
+          ...reportes.map((r) => Card(
                 child: ListTile(
-                  leading: Icon(_icono(r.tipo)),
+                  contentPadding: const EdgeInsets.all(16),
+                  leading: CircleAvatar(child: Icon(_icono(r.tipo))),
                   title: Text(_titulo(r.tipo)),
                   subtitle: Text(
                       '${r.detalle}${r.esperaMin > 0 ? '\nEspera: ${r.esperaMin} min' : ''}\n${hace(r.fecha)}'),
                   isThreeLine: true,
                 ),
               )),
-          const SizedBox(height: 80),
         ],
       ),
     );

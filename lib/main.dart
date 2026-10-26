@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'screens/login_screen.dart';
+import 'screens/bienvenida_screen.dart';
+import 'theme/app_theme.dart';
 
 void main() => runApp(const UbiFarmaApp());
 
@@ -8,11 +9,16 @@ class UbiFarmaApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'UbiFarma',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: Colors.teal, useMaterial3: true),
-      home: const LoginScreen(),
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: modoTema,
+      builder: (context, modo, child) => MaterialApp(
+        title: 'UbiFarma',
+        debugShowCheckedModeBanner: false,
+        theme: construirTema(Brightness.light),
+        darkTheme: construirTema(Brightness.dark),
+        themeMode: modo,
+        home: const BienvenidaScreen(),
+      ),
     );
   }
 }
