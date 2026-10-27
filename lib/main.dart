@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
 import 'screens/bienvenida_screen.dart';
 import 'theme/app_theme.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
-void main() => runApp(const UbiFarmaApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  runApp(const UbiFarmaApp());
+}
 
 class UbiFarmaApp extends StatelessWidget {
   const UbiFarmaApp({super.key});
