@@ -5,6 +5,8 @@ import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../data/sede.dart';
 import '../data/sede_service.dart';
+import 'reportar_sede_screen.dart';   
+import 'reportes_sede_screen.dart';   
 
 const _navy = Color(0xFF020F36);
 const _crema = Color(0xFFFFFBE6);
@@ -116,6 +118,7 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
     );
   }
 
+
   Widget _lista(List<Sede> todas) {
     final q = _busqueda.toLowerCase();
     final sedes = todas.where((s) {
@@ -215,7 +218,7 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      builder: (_) => Padding(
+      builder: (sheetCtx) => Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -225,7 +228,8 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
               children: [
                 Expanded(
                   child: Text(s.nombreCompleto,
-                      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                      style: const TextStyle(
+                          fontSize: 20, fontWeight: FontWeight.bold)),
                 ),
                 _Insignia(estado: s.estadoMostrado),
               ],
@@ -235,6 +239,40 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
             Text(s.horarioTexto),
             Text(s.ultimoReporteTexto),
             const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: FilledButton.icon(
+                    icon: const Icon(Icons.campaign),
+                    label: const Text('Reportar'),
+                    onPressed: () {
+                      Navigator.pop(sheetCtx);
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => ReportarSedeScreen(sede: s)),
+                      );
+                    },
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    icon: const Icon(Icons.forum),
+                    label: const Text('Ver reportes'),
+                    onPressed: () {
+                      Navigator.pop(sheetCtx);
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => ReportesSedeScreen(sede: s)),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
             SizedBox(
               width: double.infinity,
               child: OutlinedButton.icon(
@@ -252,7 +290,7 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
       ),
     );
   }
-}
+}  
 
 class _Insignia extends StatelessWidget {
   final String estado;

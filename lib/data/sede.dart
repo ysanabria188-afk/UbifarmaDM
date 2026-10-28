@@ -14,6 +14,7 @@ class Sede {
   final double lat;
   final double lng;
   final DateTime? ultimoReporte;
+  final DateTime? estadoFecha;
 
   Sede({
     required this.id,
@@ -29,6 +30,7 @@ class Sede {
     required this.lat,
     required this.lng,
     this.ultimoReporte,
+    this.estadoFecha,
   });
 
   static List<int> _leerDias(dynamic v) {
@@ -60,6 +62,7 @@ class Sede {
       lat: gp.latitude,
       lng: gp.longitude,
       ultimoReporte: (m['ultimoReporte'] as Timestamp?)?.toDate(),
+      estadoFecha: (m['estadoFecha'] as Timestamp?)?.toDate(),
     );
   }
 
@@ -83,8 +86,16 @@ class Sede {
     return m >= ab || m < ci; // el horario cruza la medianoche
   }
 
-  /// Lo que se muestra en la insignia: cerrado, o el estado de los reportes
-  String get estadoMostrado => estaAbierta() ? estado : 'cerrado';
+  /// El estado solo vale el día en que se reportó; al día siguiente vuelve a normal
+  String get estadoVigente {
+    final f = estadoFecha;
+    if (f == null) return 'normal';
+    final h = DateTime.now();
+    final esHoy = f.year == h.year && f.month == h.month && f.day == h.day;
+    return esHoy ? estado : 'normal';
+  }
+
+  String get estadoMostrado => estaAbierta() ? estadoVigente : 'cerrado';
 
   String get nombreCompleto {
     final e = empresa == 'cruzverde'
