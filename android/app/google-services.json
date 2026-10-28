@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1000131910731",
+    "project_id": "ubifarma-82da5",
+    "storage_bucket": "ubifarma-82da5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1000131910731:android:b8bdf21b3346127a7e81ce",
+        "android_client_info": {
+          "package_name": "com.example.flutter_application_1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAK8PtK-rH3gruCSXij3qoafUd9ivYfeTc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

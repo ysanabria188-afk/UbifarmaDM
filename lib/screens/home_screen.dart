@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'perfil_screen.dart';
 import 'sedes_tab.dart';
 import 'testimonios_screen.dart';
+import 'empresas_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -17,7 +18,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       body: IndexedStack(
         index: _indice,
-        children: const [SedesTab(), TestimoniosScreen(), PerfilScreen()],
+        children: const [EmpresasScreen(), TestimoniosScreen(), PerfilScreen()],
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _indice,
