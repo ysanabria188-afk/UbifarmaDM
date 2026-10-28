@@ -31,6 +31,18 @@ class Sede {
     this.ultimoReporte,
   });
 
+  static List<int> _leerDias(dynamic v) {
+  if (v is List) return v.map((e) => (e as num).toInt()).toList();
+  if (v is String) {
+    return v
+        .split(',')
+        .map((e) => int.tryParse(e.trim()))
+        .whereType<int>()
+        .toList();
+  }
+  return [];
+}
+
   factory Sede.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
     final m = doc.data()!;
     final gp = m['ubicacion'] as GeoPoint;
@@ -41,10 +53,9 @@ class Sede {
       direccion: m['direccion'] ?? '',
       abre: m['abre'] ?? '00:00',
       cierra: m['cierra'] ?? '00:00',
-      dias: List<int>.from(
-          ((m['dias'] ?? []) as List).map((e) => (e as num).toInt())),
+      dias: _leerDias(m['dias']),
       horarioTexto: m['horarioTexto'] ?? '',
-      abierto24h: m['abierto24h'] ?? false,
+      abierto24h: m['abierto24h'] == true || m['abierto24h'] == 'true',
       estado: m['estado'] ?? 'normal',
       lat: gp.latitude,
       lng: gp.longitude,
