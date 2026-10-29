@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'perfil_screen.dart';
-import 'sedes_tab.dart';
 import 'testimonios_screen.dart';
 import 'empresas_screen.dart';
 
