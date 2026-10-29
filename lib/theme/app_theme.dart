@@ -4,29 +4,40 @@ import 'package:google_fonts/google_fonts.dart';
 final ValueNotifier<ThemeMode> modoTema = ValueNotifier(ThemeMode.light);
 
 class Paleta {
+  // Modo claro
   static const marino = Color(0xFF030F36);
   static const periwinkle = Color(0xFF899CFC);
   static const lima = Color(0xFFB3EB07);
   static const oliva = Color(0xFF8DBF05); // solo decorativo
   static const crema = Color(0xFFFEFBE6);
-  static const marinoClaro = Color(0xFF0B1A4D);
   static const textoSecundario = Color(0xFF2B3563);
-  static const textoSecundarioOscuro = Color(0xFFC9D1FF);
   static const rojo = Color(0xFF9B1C1C);
-  static const errorOscuro = Color(0xFFFF9E9E);
   static const ambar = Color(0xFFFFC247);
+
+  // Modo oscuro: carbón neutro
+  static const carbonFondo = Color(0xFF121417);
+  static const carbonTarjeta = Color(0xFF1C1F24);
+  static const carbonTexto = Color(0xFFF2EFE0);
+  static const carbonTextoSecundario = Color(0xFFC4C9D4);
+  static const carbonLinea = Color(0xFF7A8190);
+  static const errorOscuro = Color(0xFFFF9E9E);
+
+  // Se conservan por compatibilidad con otras pantallas
+  static const marinoClaro = carbonTarjeta;
+  static const textoSecundarioOscuro = carbonTextoSecundario;
 }
 
 ThemeData construirTema(Brightness brillo) {
   final oscuro = brillo == Brightness.dark;
-  final fondo = oscuro ? Paleta.marino : Paleta.crema;
-  final superficie = oscuro ? Paleta.marinoClaro : Colors.white;
-  final texto = oscuro ? Paleta.crema : Paleta.marino;
+  final fondo = oscuro ? Paleta.carbonFondo : Paleta.crema;
+  final superficie = oscuro ? Paleta.carbonTarjeta : Colors.white;
+  final texto = oscuro ? Paleta.carbonTexto : Paleta.marino;
   final secundario =
-      oscuro ? Paleta.textoSecundarioOscuro : Paleta.textoSecundario;
+      oscuro ? Paleta.carbonTextoSecundario : Paleta.textoSecundario;
   final primario = oscuro ? Paleta.lima : Paleta.marino;
-  final sobrePrimario = oscuro ? Paleta.marino : Paleta.crema;
+  final sobrePrimario = oscuro ? Paleta.carbonFondo : Paleta.crema;
   final error = oscuro ? Paleta.errorOscuro : Paleta.rojo;
+  final pistaSlider = oscuro ? Paleta.carbonLinea : const Color(0xFF6B77A8);
 
   final esquema = ColorScheme(
     brightness: brillo,
@@ -39,7 +50,7 @@ ThemeData construirTema(Brightness brillo) {
     secondaryContainer: Paleta.lima,
     onSecondaryContainer: Paleta.marino,
     error: error,
-    onError: oscuro ? Paleta.marino : Colors.white,
+    onError: oscuro ? Paleta.carbonFondo : Colors.white,
     surface: superficie,
     onSurface: texto,
     onSurfaceVariant: secundario,
@@ -48,7 +59,7 @@ ThemeData construirTema(Brightness brillo) {
     surfaceContainerHighest: superficie,
   );
 
-    final base = GoogleFonts.atkinsonHyperlegibleTextTheme(
+  final base = GoogleFonts.atkinsonHyperlegibleTextTheme(
           ThemeData(brightness: brillo).textTheme)
       .apply(bodyColor: texto, displayColor: texto);
 
@@ -70,8 +81,8 @@ ThemeData construirTema(Brightness brillo) {
         fontSize: 14, fontWeight: FontWeight.bold, height: 1.4),
   );
 
-  final formaBoton = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(14));
+  final formaBoton =
+      RoundedRectangleBorder(borderRadius: BorderRadius.circular(14));
 
   return ThemeData(
     useMaterial3: true,
@@ -79,13 +90,14 @@ ThemeData construirTema(Brightness brillo) {
     scaffoldBackgroundColor: fondo,
     textTheme: textos,
     appBarTheme: AppBarTheme(
-      backgroundColor: oscuro ? Paleta.marinoClaro : Paleta.marino,
-      foregroundColor: Paleta.crema,
+      backgroundColor: oscuro ? Paleta.carbonTarjeta : Paleta.marino,
+      foregroundColor: oscuro ? Paleta.carbonTexto : Paleta.crema,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: false,
-      titleTextStyle: textos.titleLarge?.copyWith(color: Paleta.crema),
+      titleTextStyle: textos.titleLarge
+          ?.copyWith(color: oscuro ? Paleta.carbonTexto : Paleta.crema),
     ),
     cardTheme: CardThemeData(
       color: superficie,
@@ -94,7 +106,8 @@ ThemeData construirTema(Brightness brillo) {
       margin: const EdgeInsets.symmetric(vertical: 6),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: texto, width: 1.5),
+        side: BorderSide(
+            color: oscuro ? Paleta.carbonLinea : texto, width: 1.5),
       ),
     ),
     dialogTheme: DialogThemeData(
@@ -102,7 +115,8 @@ ThemeData construirTema(Brightness brillo) {
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: texto, width: 1.5),
+        side: BorderSide(
+            color: oscuro ? Paleta.carbonLinea : texto, width: 1.5),
       ),
     ),
     filledButtonTheme: FilledButtonThemeData(
@@ -129,8 +143,8 @@ ThemeData construirTema(Brightness brillo) {
       style: TextButton.styleFrom(
         foregroundColor: primario,
         minimumSize: const Size(64, 48),
-        textStyle: textos.labelLarge
-            ?.copyWith(decoration: TextDecoration.underline),
+        textStyle:
+            textos.labelLarge?.copyWith(decoration: TextDecoration.underline),
       ),
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
@@ -140,7 +154,8 @@ ThemeData construirTema(Brightness brillo) {
       extendedTextStyle: textos.labelLarge?.copyWith(color: Paleta.marino),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: texto, width: 2),
+        side: BorderSide(
+            color: oscuro ? Paleta.carbonFondo : texto, width: 2),
       ),
     ),
     navigationBarTheme: NavigationBarThemeData(
@@ -152,9 +167,8 @@ ThemeData construirTema(Brightness brillo) {
       labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
       iconTheme: WidgetStateProperty.resolveWith((estados) => IconThemeData(
             size: 28,
-            color: estados.contains(WidgetState.selected)
-                ? Paleta.marino
-                : texto,
+            color:
+                estados.contains(WidgetState.selected) ? Paleta.marino : texto,
           )),
       labelTextStyle: WidgetStateProperty.resolveWith((estados) =>
           GoogleFonts.atkinsonHyperlegible(
@@ -169,8 +183,8 @@ ThemeData construirTema(Brightness brillo) {
       surfaceTintColor: const WidgetStatePropertyAll<Color>(Colors.transparent),
       side: WidgetStatePropertyAll<BorderSide>(
           BorderSide(color: texto, width: 1.5)),
-      shape: WidgetStatePropertyAll<OutlinedBorder>(RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14))),
+      shape: WidgetStatePropertyAll<OutlinedBorder>(
+          RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
       textStyle: WidgetStatePropertyAll<TextStyle?>(textos.bodyLarge),
       hintStyle: WidgetStatePropertyAll<TextStyle?>(
           textos.bodyLarge?.copyWith(color: secundario)),
@@ -179,13 +193,14 @@ ThemeData construirTema(Brightness brillo) {
     sliderTheme: SliderThemeData(
       trackHeight: 8,
       activeTrackColor: primario,
-      inactiveTrackColor: const Color(0xFF6B77A8),
+      inactiveTrackColor: pistaSlider,
       thumbColor: primario,
       activeTickMarkColor: Colors.transparent,
       inactiveTickMarkColor: Colors.transparent,
       thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 14),
       valueIndicatorColor: primario,
-      valueIndicatorTextStyle: textos.labelLarge?.copyWith(color: sobrePrimario),
+      valueIndicatorTextStyle:
+          textos.labelLarge?.copyWith(color: sobrePrimario),
     ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,

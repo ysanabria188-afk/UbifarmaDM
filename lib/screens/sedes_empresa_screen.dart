@@ -3,13 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../data/favoritos.dart';
 import '../data/sede.dart';
 import '../data/sede_service.dart';
-import 'reportar_sede_screen.dart';   
-import 'reportes_sede_screen.dart';   
-
-const _navy = Color(0xFF020F36);
-const _crema = Color(0xFFFFFBE6);
+import '../theme/app_theme.dart';
+import 'reportar_sede_screen.dart';
+import 'reportes_sede_screen.dart';
 
 Color _colorEstado(String e) {
   switch (e) {
@@ -48,16 +47,22 @@ class SedesEmpresaScreen extends StatefulWidget {
 }
 
 class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
-  late final Stream<List<Sede>> _stream;
+  late Stream<List<Sede>> _stream;
   Timer? _reloj;
+  final _ctlBusqueda = TextEditingController();
   bool _verMapa = false;
   String _busqueda = '';
   String _filtro = 'todas';
+
+  /// Identifica una sede para guardarla como favorita.
+  /// Si tu clase Sede tiene un id propio, cámbialo aquí por s.id.
+  String _clave(Sede s) => '${widget.empresa}|${s.nombre}|${s.lat}|${s.lng}';
 
   @override
   void initState() {
     super.initState();
     _stream = SedesService().sedesPorEmpresa(widget.empresa);
+    Favoritos.cargar();
     _reloj = Timer.periodic(const Duration(minutes: 1), (_) {
       if (mounted) setState(() {});
     });
@@ -66,41 +71,67 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
   @override
   void dispose() {
     _reloj?.cancel();
+    _ctlBusqueda.dispose();
     super.dispose();
+  }
+
+  void _reintentar() {
+    setState(() {
+      _stream = SedesService().sedesPorEmpresa(widget.empresa);
+    });
+  }
+
+  Future<void> _actualizar() async {
+    _reintentar();
+    await Future.delayed(const Duration(milliseconds: 800));
+  }
+
+  void _quitarFiltros() {
+    _ctlBusqueda.clear();
+    setState(() {
+      _busqueda = '';
+      _filtro = 'todas';
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _crema,
-      appBar: AppBar(
-        backgroundColor: _navy,
-        foregroundColor: Colors.white,
-        title: Text('Sedes ${widget.nombreEmpresa}',
-            style: const TextStyle(fontWeight: FontWeight.bold)),
-      ),
+      appBar: AppBar(title: Text('Sedes ${widget.nombreEmpresa}')),
       body: Column(
         children: [
           Padding(
             padding: const EdgeInsets.all(12),
-            child: SegmentedButton<bool>(
-              segments: const [
-                ButtonSegment(value: false, icon: Icon(Icons.list), label: Text('Lista')),
-                ButtonSegment(value: true, icon: Icon(Icons.map), label: Text('Mapa')),
-              ],
-              selected: {_verMapa},
-              onSelectionChanged: (s) => setState(() => _verMapa = s.first),
+            child: SizedBox(
+              width: double.infinity,
+              child: SegmentedButton<bool>(
+                segments: const [
+                  ButtonSegment(
+                      value: false, icon: Icon(Icons.list), label: Text('Lista')),
+                  ButtonSegment(
+                      value: true, icon: Icon(Icons.map), label: Text('Mapa')),
+                ],
+                selected: {_verMapa},
+                onSelectionChanged: (s) => setState(() => _verMapa = s.first),
+              ),
             ),
           ),
           Expanded(
             child: StreamBuilder<List<Sede>>(
               stream: _stream,
               builder: (context, snap) {
-                if (snap.hasError) {
-                  return Center(child: Text('Error: ${snap.error}'));
+                final cargando = snap.connectionState == ConnectionState.waiting;
+                if (snap.hasError && !cargando) {
+                  return _Mensaje(
+                    icono: Icons.wifi_off,
+                    titulo: 'No pudimos cargar las sedes',
+                    texto: 'Revisa tu conexión a internet e inténtalo de nuevo.',
+                    boton: 'Reintentar',
+                    onBoton: _reintentar,
+                  );
                 }
                 if (!snap.hasData) {
-                  return const Center(child: CircularProgressIndicator());
+                  return const _Cargando();
                 }
                 final todas = snap.data!;
                 if (_verMapa) {
@@ -118,95 +149,164 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
     );
   }
 
-
   Widget _lista(List<Sede> todas) {
-    final q = _busqueda.toLowerCase();
-    final sedes = todas.where((s) {
-      final okEstado = _filtro == 'todas' || s.estadoMostrado == _filtro;
-      final okTexto = q.isEmpty ||
-          s.nombre.toLowerCase().contains(q) ||
-          s.direccion.toLowerCase().contains(q);
-      return okEstado && okTexto;
-    }).toList();
+    return ValueListenableBuilder<Set<String>>(
+      valueListenable: favoritas,
+      builder: (context, favs, _) {
+        final q = _busqueda.toLowerCase();
+        final sedes = todas.where((s) {
+          final okEstado = switch (_filtro) {
+            'todas' => true,
+            'favoritas' => favs.contains(_clave(s)),
+            _ => s.estadoMostrado == _filtro,
+          };
+          final okTexto = q.isEmpty ||
+              s.nombre.toLowerCase().contains(q) ||
+              s.direccion.toLowerCase().contains(q);
+          return okEstado && okTexto;
+        }).toList();
 
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: TextField(
-            onChanged: (v) => setState(() => _busqueda = v),
-            decoration: InputDecoration(
-              hintText: 'Buscar sede o dirección',
-              prefixIcon: const Icon(Icons.search),
-              filled: true,
-              fillColor: Colors.white,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16),
-                borderSide: const BorderSide(color: _navy, width: 1.5),
+        final hayFavoritas = todas.any((s) => favs.contains(_clave(s)));
+        final Widget vacio;
+        if (todas.isEmpty) {
+          vacio = const _Mensaje(
+            icono: Icons.storefront_outlined,
+            titulo: 'Aún no hay sedes',
+            texto: 'Esta empresa todavía no tiene sedes registradas.',
+          );
+        } else if (_filtro == 'favoritas' && !hayFavoritas) {
+          vacio = _Mensaje(
+            icono: Icons.star_border,
+            titulo: 'Aún no tienes sedes favoritas',
+            texto: 'Pulsa la estrella de una sede para guardarla aquí.',
+            boton: 'Ver todas',
+            onBoton: _quitarFiltros,
+          );
+        } else {
+          vacio = _Mensaje(
+            icono: Icons.search_off,
+            titulo: 'No hay sedes con ese filtro',
+            texto: 'Prueba con otra búsqueda o quita los filtros.',
+            boton: 'Quitar filtros',
+            onBoton: _quitarFiltros,
+          );
+        }
+
+        const filtros = [
+          'todas',
+          'favoritas',
+          'normal',
+          'demorado',
+          'lleno',
+          'cerrado'
+        ];
+
+        return Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: TextField(
+                controller: _ctlBusqueda,
+                textInputAction: TextInputAction.search,
+                onChanged: (v) => setState(() => _busqueda = v),
+                decoration: decoracionCampo(
+                  context,
+                  etiqueta: 'Buscar sede o dirección',
+                  icono: Icons.search,
+                ),
               ),
             ),
-          ),
-        ),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.all(12),
-          child: Row(
-            children: ['todas', 'normal', 'demorado', 'lleno', 'cerrado']
-                .map((f) => Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: ChoiceChip(
-                        label: Text(f == 'todas' ? 'Todas' : _textoEstado(f)),
-                        selected: _filtro == f,
-                        selectedColor: const Color(0xFFB6F000),
-                        onSelected: (_) => setState(() => _filtro = f),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                children: filtros.map((f) {
+                  final sel = _filtro == f;
+                  final etiqueta = switch (f) {
+                    'todas' => 'Todas',
+                    'favoritas' => 'Mis sedes',
+                    _ => _textoEstado(f),
+                  };
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: ChoiceChip(
+                      label: Text(etiqueta),
+                      labelStyle: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: sel ? Paleta.marino : null,
                       ),
-                    ))
-                .toList(),
-          ),
-        ),
-        Expanded(
-          child: sedes.isEmpty
-              ? const Center(child: Text('No hay sedes con ese filtro'))
-              : ListView.builder(
-                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-                  itemCount: sedes.length,
-                  itemBuilder: (_, i) => _tarjeta(sedes[i]),
-                ),
-        ),
-      ],
+                      selected: sel,
+                      selectedColor: Paleta.lima,
+                      checkmarkColor: Paleta.marino,
+                      onSelected: (_) => setState(() => _filtro = f),
+                    ),
+                  );
+                }).toList(),
+              ),
+            ),
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: _actualizar,
+                child: sedes.isEmpty
+                    ? ListView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        children: [
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(minHeight: 380),
+                            child: vacio,
+                          ),
+                        ],
+                      )
+                    : ListView.builder(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                        itemCount: sedes.length,
+                        itemBuilder: (_, i) => _tarjeta(sedes[i]),
+                      ),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 
   Widget _tarjeta(Sede s) {
-    return GestureDetector(
-      onTap: () => _mostrarResumen(context, s),
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 12),
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: _navy, width: 1.5),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(s.nombre,
-                      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+    final t = Theme.of(context).textTheme;
+    final c = Theme.of(context).colorScheme;
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => _mostrarResumen(context, s),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 8, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Expanded(child: Text(s.nombre, style: t.titleSmall)),
+                  const SizedBox(width: 8),
+                  _Insignia(estado: s.estadoMostrado),
+                  _Estrella(clave: _clave(s)),
+                ],
+              ),
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(s.direccion, style: t.bodyMedium),
+                    Text(s.horarioTexto, style: t.bodyMedium),
+                    const SizedBox(height: 6),
+                    Text(s.ultimoReporteTexto,
+                        style: t.bodySmall?.copyWith(color: c.onSurfaceVariant)),
+                  ],
                 ),
-                _Insignia(estado: s.estadoMostrado),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(s.direccion),
-            Text(s.horarioTexto),
-            const SizedBox(height: 6),
-            Text(s.ultimoReporteTexto,
-                style: const TextStyle(fontSize: 13, color: Colors.black54)),
-          ],
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -215,33 +315,36 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
   void _mostrarResumen(BuildContext context, Sede s) {
     showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      builder: (sheetCtx) => Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
+      builder: (sheetCtx) {
+        final t = Theme.of(sheetCtx).textTheme;
+        return SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(
-                  child: Text(s.nombreCompleto,
-                      style: const TextStyle(
-                          fontSize: 20, fontWeight: FontWeight.bold)),
+                Row(
+                  children: [
+                    Expanded(
+                        child: Text(s.nombreCompleto, style: t.titleMedium)),
+                    const SizedBox(width: 8),
+                    _Insignia(estado: s.estadoMostrado),
+                    _Estrella(clave: _clave(s)),
+                  ],
                 ),
-                _Insignia(estado: s.estadoMostrado),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(s.direccion),
-            Text(s.horarioTexto),
-            Text(s.ultimoReporteTexto),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
+                const SizedBox(height: 8),
+                Text(s.direccion, style: t.bodyLarge),
+                Text(s.horarioTexto, style: t.bodyLarge),
+                Text(s.ultimoReporteTexto, style: t.bodyLarge),
+                const SizedBox(height: 16),
+                SizedBox(
+                  width: double.infinity,
                   child: FilledButton.icon(
                     icon: const Icon(Icons.campaign),
                     label: const Text('Reportar'),
@@ -255,8 +358,9 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
                     },
                   ),
                 ),
-                const SizedBox(width: 8),
-                Expanded(
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
                   child: OutlinedButton.icon(
                     icon: const Icon(Icons.forum),
                     label: const Text('Ver reportes'),
@@ -270,27 +374,109 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
                     },
                   ),
                 ),
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    icon: const Icon(Icons.directions),
+                    label: const Text('Cómo llegar'),
+                    onPressed: () => launchUrl(
+                      Uri.parse(
+                          'https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}'),
+                      mode: LaunchMode.externalApplication,
+                    ),
+                  ),
+                ),
               ],
             ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// Estrella para guardar o quitar una sede de "Mis sedes".
+class _Estrella extends StatelessWidget {
+  final String clave;
+  const _Estrella({required this.clave});
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<Set<String>>(
+      valueListenable: favoritas,
+      builder: (context, favs, _) {
+        final es = favs.contains(clave);
+        return IconButton(
+          tooltip: es ? 'Quitar de Mis sedes' : 'Guardar en Mis sedes',
+          isSelected: es,
+          color: Theme.of(context).colorScheme.primary,
+          icon: const Icon(Icons.star_border),
+          selectedIcon: const Icon(Icons.star),
+          onPressed: () => Favoritos.alternar(clave),
+        );
+      },
+    );
+  }
+}
+
+class _Cargando extends StatelessWidget {
+  const _Cargando();
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const CircularProgressIndicator(),
+          const SizedBox(height: 16),
+          Text('Cargando sedes…', style: Theme.of(context).textTheme.bodyLarge),
+        ],
+      ),
+    );
+  }
+}
+
+class _Mensaje extends StatelessWidget {
+  final IconData icono;
+  final String titulo;
+  final String texto;
+  final String? boton;
+  final VoidCallback? onBoton;
+  const _Mensaje({
+    required this.icono,
+    required this.titulo,
+    required this.texto,
+    this.boton,
+    this.onBoton,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final c = Theme.of(context).colorScheme;
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icono, size: 56, color: c.onSurfaceVariant),
+            const SizedBox(height: 16),
+            Text(titulo, style: t.titleMedium, textAlign: TextAlign.center),
             const SizedBox(height: 8),
-            SizedBox(
-              width: double.infinity,
-              child: OutlinedButton.icon(
-                icon: const Icon(Icons.directions),
-                label: const Text('Cómo llegar'),
-                onPressed: () => launchUrl(
-                  Uri.parse(
-                      'https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}'),
-                  mode: LaunchMode.externalApplication,
-                ),
-              ),
-            ),
+            Text(texto, style: t.bodyLarge, textAlign: TextAlign.center),
+            if (boton != null) ...[
+              const SizedBox(height: 20),
+              FilledButton(onPressed: onBoton, child: Text(boton!)),
+            ],
           ],
         ),
       ),
     );
   }
-}  
+}
 
 class _Insignia extends StatelessWidget {
   final String estado;
@@ -298,19 +484,19 @@ class _Insignia extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final oscuro = estado == 'lleno' || estado == 'cerrado';
+    final fondoOscuro = estado == 'lleno' || estado == 'cerrado';
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
         color: _colorEstado(estado),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: _navy),
+        border: Border.all(color: Theme.of(context).colorScheme.onSurface),
       ),
       child: Text(
         _textoEstado(estado),
         style: TextStyle(
           fontWeight: FontWeight.bold,
-          color: oscuro ? Colors.white : _navy,
+          color: fondoOscuro ? Colors.white : Paleta.marino,
         ),
       ),
     );
@@ -341,10 +527,14 @@ class _MapaSedes extends StatelessWidget {
                     point: LatLng(s.lat, s.lng),
                     width: 48,
                     height: 48,
-                    child: GestureDetector(
-                      onTap: () => onTap(s),
-                      child: Icon(Icons.location_on,
-                          size: 48, color: _colorEstado(s.estadoMostrado)),
+                    child: Semantics(
+                      button: true,
+                      label: '${s.nombre}, ${_textoEstado(s.estadoMostrado)}',
+                      child: GestureDetector(
+                        onTap: () => onTap(s),
+                        child: Icon(Icons.location_on,
+                            size: 48, color: _colorEstado(s.estadoMostrado)),
+                      ),
                     ),
                   ))
               .toList(),

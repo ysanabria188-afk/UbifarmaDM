@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'data/ajustes.dart';
 import 'firebase_options.dart';
 import 'screens/bienvenida_screen.dart';
 import 'screens/home_screen.dart';
@@ -9,6 +10,7 @@ import 'theme/app_theme.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await Ajustes.cargar();
   runApp(const UbiFarmaApp());
 }
 
@@ -25,6 +27,25 @@ class UbiFarmaApp extends StatelessWidget {
         theme: construirTema(Brightness.light),
         darkTheme: construirTema(Brightness.dark),
         themeMode: modo,
+        builder: (context, app) {
+          return ListenableBuilder(
+            listenable: Listenable.merge(
+                [escalaTexto, textoNegrita, reducirAnimaciones]),
+            builder: (context, _) {
+              final mq = MediaQuery.of(context);
+              return MediaQuery(
+                data: mq.copyWith(
+                  textScaler: TextScaler.linear(
+                      mq.textScaler.scale(1) * escalaTexto.value),
+                  boldText: mq.boldText || textoNegrita.value,
+                  disableAnimations:
+                      mq.disableAnimations || reducirAnimaciones.value,
+                ),
+                child: app!,
+              );
+            },
+          );
+        },
         home: const _PuertaSesion(),
       ),
     );
