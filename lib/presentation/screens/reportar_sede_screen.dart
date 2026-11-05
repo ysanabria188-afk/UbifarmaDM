@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import '../data/medicamento.dart';
-import '../data/medicamentos_service.dart';
-import '../data/sede.dart';
-import '../data/sede_service.dart';
-import '../data/tipos_reporte.dart';
+import '../../domain/models/medicamento.dart';
+import '../../data/services/medicamentos_service.dart';
+import '../../domain/models/sede.dart';
+import '../../data/services/sede_service.dart';
+import '../../domain/models/tipos_reporte.dart';
 import '../theme/app_theme.dart';
  
 // Opción especial: medicamentos de la sede (marcar si hay o no hay, y agregar nuevos).

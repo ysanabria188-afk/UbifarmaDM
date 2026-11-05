@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import '../data/reporte_sede.dart';
-import '../data/sede.dart';
-import '../data/sede_service.dart';
-import '../data/tipos_reporte.dart';
+import '../../domain/models/reporte_sede.dart';
+import '../../domain/models/sede.dart';
+import '../../data/services/sede_service.dart';
+import '../../domain/models/tipos_reporte.dart';
 import '../theme/app_theme.dart';
 import 'medicamentos_sede_screen.dart';
  

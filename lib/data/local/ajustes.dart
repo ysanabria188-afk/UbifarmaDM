@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../theme/app_theme.dart';
 
+/// Tema elegido; vive en la capa de datos junto al resto de ajustes.
+final ValueNotifier<ThemeMode> modoTema = ValueNotifier(ThemeMode.system);
 final ValueNotifier<double> escalaTexto = ValueNotifier(1.0);
 final ValueNotifier<bool> textoNegrita = ValueNotifier(false);
 final ValueNotifier<bool> reducirAnimaciones = ValueNotifier(false);

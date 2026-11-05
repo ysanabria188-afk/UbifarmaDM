@@ -1,11 +1,11 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'data/ajustes.dart';
+import 'data/local/ajustes.dart';
+import 'data/services/auth_service.dart';
 import 'firebase_options.dart';
-import 'screens/bienvenida_screen.dart';
-import 'screens/home_screen.dart';
-import 'theme/app_theme.dart';
+import 'presentation/screens/bienvenida_screen.dart';
+import 'presentation/screens/home_screen.dart';
+import 'presentation/theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -58,8 +58,8 @@ class _PuertaSesion extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return StreamBuilder<User?>(
-      stream: FirebaseAuth.instance.authStateChanges(),
+    return StreamBuilder(
+      stream: AuthService.cambiosSesion,
       builder: (context, snap) {
         if (snap.connectionState == ConnectionState.waiting) {
           return const Scaffold(

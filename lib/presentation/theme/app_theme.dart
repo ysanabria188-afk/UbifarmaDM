@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-final ValueNotifier<ThemeMode> modoTema = ValueNotifier(ThemeMode.light);
-
 class Paleta {
   // Modo claro
   static const marino = Color(0xFF030F36);

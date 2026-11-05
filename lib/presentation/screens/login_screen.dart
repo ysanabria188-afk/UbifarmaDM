@@ -1,6 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import '../data/auth_service.dart';
+import '../../data/services/auth_service.dart';
 import '../theme/app_theme.dart';
 import 'home_screen.dart';
 

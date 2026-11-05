@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../data/datos.dart';
+import '../../data/services/datos.dart';
 import '../widgets/estado_chip.dart';
 import 'nuevo_reporte_screen.dart';
 

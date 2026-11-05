@@ -1,6 +1,6 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import '../data/ajustes.dart';
+import '../../data/local/ajustes.dart';
+import '../../data/services/auth_service.dart';
 import '../theme/app_theme.dart';
 import 'ayuda_screen.dart';
 
@@ -11,11 +11,6 @@ class PerfilScreen extends StatefulWidget {
 }
 
 class _PerfilScreenState extends State<PerfilScreen> {
-  User? get _u => FirebaseAuth.instance.currentUser;
-
-  bool get _conClave =>
-      _u?.providerData.any((p) => p.providerId == 'password') ?? false;
-
   void _aviso(String mensaje) {
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(mensaje)));
@@ -41,7 +36,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
   }
 
   Future<void> _cambiarNombre() async {
-    final ctl = TextEditingController(text: _u?.displayName ?? '');
+    final ctl = TextEditingController(text: AuthService.nombre ?? '');
     final nuevo = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -63,35 +58,30 @@ class _PerfilScreenState extends State<PerfilScreen> {
       ),
     );
     if (nuevo == null || nuevo.isEmpty) return;
-    try {
-      await _u?.updateDisplayName(nuevo);
-      await _u?.reload();
-      if (!mounted) return;
+    final error = await AuthService.cambiarNombre(nuevo);
+    if (!mounted) return;
+    if (error == null) {
       setState(() {});
       _aviso('Nombre actualizado.');
-    } on FirebaseAuthException catch (e) {
-      if (!mounted) return;
-      _aviso('No se pudo cambiar el nombre (${e.code}).');
+    } else {
+      _aviso('No se pudo cambiar el nombre ($error).');
     }
   }
 
   Future<void> _cambiarClave() async {
-    final correo = _u?.email;
+    final correo = AuthService.correo;
     if (correo == null) return;
     final ok = await _confirmar('Cambiar contraseña',
         'Te enviaremos un enlace a $correo para crear una contraseña nueva.',
         'Enviar enlace');
     if (!ok) return;
-    try {
-      await FirebaseAuth.instance.sendPasswordResetEmail(email: correo);
-      if (!mounted) return;
-      _aviso('Enlace enviado. Revisa tu correo.');
-    } on FirebaseAuthException catch (e) {
-      if (!mounted) return;
-      _aviso(e.code == 'network-request-failed'
-          ? 'Sin conexión. Inténtalo de nuevo.'
-          : 'No se pudo enviar el enlace (${e.code}).');
-    }
+    final error = await AuthService.enviarEnlaceClave();
+    if (!mounted) return;
+    _aviso(error == null
+        ? 'Enlace enviado. Revisa tu correo.'
+        : error == 'network-request-failed'
+            ? 'Sin conexión. Inténtalo de nuevo.'
+            : 'No se pudo enviar el enlace ($error).');
   }
 
   Future<void> _eliminarCuenta() async {
@@ -100,21 +90,18 @@ class _PerfilScreenState extends State<PerfilScreen> {
         'Esta acción no se puede deshacer. Perderás el acceso con este correo.',
         'Eliminar');
     if (!ok) return;
-    try {
-      await _u?.delete();
-      // La puerta de sesión de main.dart vuelve sola a Bienvenida.
-    } on FirebaseAuthException catch (e) {
-      if (!mounted) return;
-      _aviso(e.code == 'requires-recent-login'
-          ? 'Por seguridad, cierra sesión, vuelve a entrar y repite este paso.'
-          : 'No se pudo eliminar la cuenta (${e.code}).');
-    }
+    final error = await AuthService.eliminarCuenta();
+    // Si salió bien, la puerta de sesión de main.dart vuelve sola a Bienvenida.
+    if (!mounted || error == null) return;
+    _aviso(error == 'requires-recent-login'
+        ? 'Por seguridad, cierra sesión, vuelve a entrar y repite este paso.'
+        : 'No se pudo eliminar la cuenta ($error).');
   }
 
   Future<void> _cerrarSesion() async {
     final ok = await _confirmar('¿Cerrar sesión?',
         'Tendrás que volver a iniciar sesión para reportar.', 'Cerrar sesión');
-    if (ok) await FirebaseAuth.instance.signOut();
+    if (ok) await AuthService.cerrarSesion();
   }
 
   Future<void> _restablecer() async {
@@ -137,12 +124,9 @@ class _PerfilScreenState extends State<PerfilScreen> {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
-    final u = _u;
-    final nombre = (u?.displayName?.trim().isNotEmpty ?? false)
-        ? u!.displayName!
-        : 'Mi cuenta';
-    final correo = u?.email ?? 'Sesión iniciada';
-    final foto = u?.photoURL;
+    final nombre = AuthService.nombre ?? 'Mi cuenta';
+    final correo = AuthService.correo ?? 'Sesión iniciada';
+    final foto = AuthService.foto;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Perfil')),
@@ -190,7 +174,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
                   trailing: const Icon(Icons.chevron_right),
                   onTap: _cambiarNombre,
                 ),
-                if (_conClave) ...[
+                if (AuthService.conClave) ...[
                   const Divider(height: 1),
                   ListTile(
                     contentPadding:
@@ -293,7 +277,8 @@ class _PerfilScreenState extends State<PerfilScreen> {
                         const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                     secondary: const Icon(Icons.format_bold),
                     title: const Text('Texto en negrita'),
-                    subtitle: const Text('Letras más gruesas, más fáciles de leer'),
+                    subtitle:
+                        const Text('Letras más gruesas, más fáciles de leer'),
                     value: v,
                     onChanged: Ajustes.guardarNegrita,
                   ),
@@ -306,7 +291,8 @@ class _PerfilScreenState extends State<PerfilScreen> {
                         const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                     secondary: const Icon(Icons.motion_photos_off_outlined),
                     title: const Text('Reducir animaciones'),
-                    subtitle: const Text('Menos movimiento en las transiciones'),
+                    subtitle:
+                        const Text('Menos movimiento en las transiciones'),
                     value: v,
                     onChanged: Ajustes.guardarAnimaciones,
                   ),
@@ -319,7 +305,8 @@ class _PerfilScreenState extends State<PerfilScreen> {
                         const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                     secondary: const Icon(Icons.vibration),
                     title: const Text('Vibración al reportar'),
-                    subtitle: const Text('Una vibración suave al enviar un reporte'),
+                    subtitle: const Text(
+                        'Una vibración suave al enviar un reporte'),
                     value: v,
                     onChanged: (nuevo) {
                       Ajustes.guardarVibracion(nuevo);

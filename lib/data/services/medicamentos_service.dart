@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'medicamento.dart';
-import 'sede.dart';
+import '../../domain/models/medicamento.dart';
+import '../../domain/models/sede.dart';
 
 class MedicamentosService {
   final _db = FirebaseFirestore.instance;
