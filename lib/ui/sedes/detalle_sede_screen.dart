@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../data/services/datos.dart';
-import '../widgets/estado_chip.dart';
-import 'nuevo_reporte_screen.dart';
+import '../../data/local/datos.dart';
+import '../components/estado_chip.dart';
+import '../reportes/nuevo_reporte_screen.dart';
 
 class DetalleSedeScreen extends StatefulWidget {
   final Sede sede;

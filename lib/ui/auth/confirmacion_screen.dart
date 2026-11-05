@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../data/services/datos.dart';
+import '../../data/local/datos.dart';
 import '../theme/app_theme.dart';
 
 class ConfirmacionScreen extends StatelessWidget {

@@ -4,11 +4,11 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../data/local/favoritos.dart';
-import '../../domain/models/sede.dart';
+import '../../data/local/models/sede.dart';
 import '../../data/services/sede_service.dart';
 import '../theme/app_theme.dart';
-import 'reportar_sede_screen.dart';
-import 'reportes_sede_screen.dart';
+import '../reportes/reportar_sede_screen.dart';
+import '../reportes/reportes_sede_screen.dart';
 
 Color _colorEstado(String e) {
   switch (e) {

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../data/services/datos.dart';
+import '../../data/local/datos.dart';
 import '../theme/app_theme.dart';
-import 'confirmacion_screen.dart';
+import '../auth/confirmacion_screen.dart';
 
 class NuevoReporteScreen extends StatefulWidget {
   final Sede sede;

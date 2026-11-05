@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../domain/models/medicamento.dart';
+import '../../data/local/models/medicamento.dart';
 import '../../data/services/medicamentos_service.dart';
-import '../../domain/models/sede.dart';
+import '../../data/local/models/sede.dart';
 import '../theme/app_theme.dart';
  
 class MedicamentosSedeScreen extends StatefulWidget {

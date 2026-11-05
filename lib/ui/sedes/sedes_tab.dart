@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../data/services/datos.dart';
+import '../../data/local/datos.dart';
 import '../theme/app_theme.dart';
-import '../widgets/estado_chip.dart';
+import '../components/estado_chip.dart';
 import 'detalle_sede_screen.dart';
 
 class SedesTab extends StatefulWidget {

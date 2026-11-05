@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'perfil_screen.dart';
-import 'testimonios_screen.dart';
+import '../settings/perfil_screen.dart';
+import '../testimonios/testimonios_screen.dart';
 import 'empresas_screen.dart';
 
 class HomeScreen extends StatefulWidget {

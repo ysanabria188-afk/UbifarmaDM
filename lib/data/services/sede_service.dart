@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import '../../domain/models/reporte_sede.dart';
-import '../../domain/models/sede.dart';
+import '../local/models/reporte_sede.dart';
+import '../local/models/sede.dart';
 
 class SedesService {
   final _db = FirebaseFirestore.instance;

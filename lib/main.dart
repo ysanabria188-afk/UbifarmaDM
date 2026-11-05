@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import 'data/local/ajustes.dart';
 import 'data/services/auth_service.dart';
 import 'firebase_options.dart';
-import 'presentation/screens/bienvenida_screen.dart';
-import 'presentation/screens/home_screen.dart';
-import 'presentation/theme/app_theme.dart';
+import 'ui/auth/bienvenida_screen.dart';
+import 'ui/sedes/home_screen.dart';
+import 'ui/theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

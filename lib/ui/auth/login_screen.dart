@@ -2,7 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import '../../data/services/auth_service.dart';
 import '../theme/app_theme.dart';
-import 'home_screen.dart';
+import '../sedes/home_screen.dart';
 
 final RegExp _formatoCorreo = RegExp(
     r'^[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}$');

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../data/services/datos.dart';
+import '../../data/local/datos.dart';
 
 class TestimoniosScreen extends StatelessWidget {
   const TestimoniosScreen({super.key});
