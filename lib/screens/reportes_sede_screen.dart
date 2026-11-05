@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import '../data/reporte_sede.dart';
 import '../data/sede.dart';
@@ -5,25 +6,25 @@ import '../data/sede_service.dart';
 import '../data/tipos_reporte.dart';
 import '../theme/app_theme.dart';
 import 'medicamentos_sede_screen.dart';
- 
+
 class ReportesSedeScreen extends StatefulWidget {
   final Sede sede;
   const ReportesSedeScreen({super.key, required this.sede});
- 
+
   @override
   State<ReportesSedeScreen> createState() => _ReportesSedeScreenState();
 }
- 
+
 class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
   late final Stream<List<ReporteSede>> _stream;
   String? _tipoSel;
- 
+
   @override
   void initState() {
     super.initState();
     _stream = SedesService().reportesDeSede(widget.sede.id);
   }
- 
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -43,7 +44,7 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
       ),
     );
   }
- 
+
   Widget _elegirTipo(List<ReporteSede> todos) {
     final t = Theme.of(context).textTheme;
     return ListView(
@@ -73,7 +74,7 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
       ],
     );
   }
- 
+
   Widget _listaDeTipo(List<ReporteSede> todos) {
     final t = Theme.of(context).textTheme;
     final lista = todos.where((r) => r.tipo == _tipoSel).toList();
@@ -106,7 +107,7 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
     );
   }
 }
- 
+
 class _TarjetaTipo extends StatelessWidget {
   final IconData icono;
   final String texto;
@@ -118,7 +119,7 @@ class _TarjetaTipo extends StatelessWidget {
     required this.cuantos,
     required this.onTap,
   });
- 
+
   @override
   Widget build(BuildContext context) {
     final c = Theme.of(context).colorScheme;
@@ -159,11 +160,51 @@ class _TarjetaTipo extends StatelessWidget {
     );
   }
 }
- 
+
 class _ItemReporte extends StatelessWidget {
   final ReporteSede r;
   const _ItemReporte({required this.r});
- 
+
+  // Solo el autor del reporte ve las opciones de editar y borrar.
+  bool get _esMio =>
+      r.userId.isNotEmpty &&
+      r.userId == FirebaseAuth.instance.currentUser?.uid;
+
+  void _editar(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => _EditarReporteSheet(r: r),
+    );
+  }
+
+  Future<void> _borrar(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (dctx) => AlertDialog(
+        title: const Text('Borrar reporte'),
+        content: const Text(
+            '¿Seguro que quieres borrar este reporte? No se puede deshacer.'),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(dctx, false),
+              child: const Text('Cancelar')),
+          FilledButton(
+              onPressed: () => Navigator.pop(dctx, true),
+              child: const Text('Borrar')),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    try {
+      await SedesService().borrarReporte(r);
+      messenger.showSnackBar(const SnackBar(content: Text('Reporte borrado')));
+    } catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text('No se pudo borrar: $e')));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = Theme.of(context).colorScheme;
@@ -195,7 +236,159 @@ class _ItemReporte extends StatelessWidget {
               ],
             ),
           ),
+          if (_esMio)
+            PopupMenuButton<String>(
+              tooltip: 'Opciones',
+              onSelected: (v) {
+                if (v == 'editar') _editar(context);
+                if (v == 'borrar') _borrar(context);
+              },
+              itemBuilder: (_) => const [
+                PopupMenuItem(
+                  value: 'editar',
+                  child: Row(children: [
+                    Icon(Icons.edit, size: 20),
+                    SizedBox(width: 8),
+                    Text('Editar'),
+                  ]),
+                ),
+                PopupMenuItem(
+                  value: 'borrar',
+                  child: Row(children: [
+                    Icon(Icons.delete, size: 20),
+                    SizedBox(width: 8),
+                    Text('Borrar'),
+                  ]),
+                ),
+              ],
+            ),
         ],
+      ),
+    );
+  }
+}
+
+class _EditarReporteSheet extends StatefulWidget {
+  final ReporteSede r;
+  const _EditarReporteSheet({required this.r});
+
+  @override
+  State<_EditarReporteSheet> createState() => _EditarReporteSheetState();
+}
+
+class _EditarReporteSheetState extends State<_EditarReporteSheet> {
+  late String _tipo = widget.r.tipo;
+  late double _espera = widget.r.esperaMin.clamp(0, 240).toDouble();
+  late final TextEditingController _detalle =
+      TextEditingController(text: widget.r.detalle);
+  String? _errorDetalle;
+  bool _guardando = false;
+
+  @override
+  void dispose() {
+    _detalle.dispose();
+    super.dispose();
+  }
+
+  Future<void> _guardar() async {
+    if (_guardando) return;
+    final texto = _detalle.text.trim();
+    if (_tipo == 'queja' && texto.isEmpty) {
+      setState(() => _errorDetalle = 'Cuéntanos qué pasó');
+      return;
+    }
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
+    setState(() {
+      _errorDetalle = null;
+      _guardando = true;
+    });
+    try {
+      await SedesService().editarReporte(
+        reporte: widget.r,
+        tipo: _tipo,
+        detalle: texto,
+        esperaMin:
+            (_tipo == 'demorado' || _tipo == 'lleno') ? _espera.round() : 0,
+      );
+      navigator.pop();
+      messenger
+          .showSnackBar(const SnackBar(content: Text('Reporte actualizado')));
+    } catch (e) {
+      if (mounted) setState(() => _guardando = false);
+      messenger.showSnackBar(SnackBar(content: Text('No se pudo guardar: $e')));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final conEspera = _tipo == 'demorado' || _tipo == 'lleno';
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+          20, 20, 20, 20 + MediaQuery.viewInsetsOf(context).bottom),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Editar reporte', style: t.titleMedium),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: tiposReporte
+                  .where((e) => e.$1 != 'falta_medicamento')
+                  .map((e) => ChoiceChip(
+                        label: Text(e.$2),
+                        selected: _tipo == e.$1,
+                        selectedColor: Paleta.lima,
+                        onSelected: (_) => setState(() => _tipo = e.$1),
+                      ))
+                  .toList(),
+            ),
+            if (conEspera) ...[
+              const SizedBox(height: 16),
+              Text('Tiempo de espera: ${_espera.round()} min',
+                  style: t.titleSmall),
+              Slider(
+                value: _espera,
+                min: 0,
+                max: 240,
+                divisions: 16,
+                label: '${_espera.round()} min',
+                onChanged: (v) => setState(() => _espera = v),
+              ),
+            ],
+            const SizedBox(height: 16),
+            TextField(
+              controller: _detalle,
+              maxLines: 3,
+              maxLength: 200,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: decoracionCampo(
+                context,
+                etiqueta: _tipo == 'queja' ? 'Detalle' : 'Detalle (opcional)',
+                ayuda: 'No incluyas datos personales ni de tu fórmula',
+              ).copyWith(errorText: _errorDetalle),
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: _guardando ? null : _guardar,
+                icon: _guardando
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(strokeWidth: 3),
+                      )
+                    : const Icon(Icons.save),
+                label: Text(_guardando ? 'Guardando...' : 'Guardar cambios'),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

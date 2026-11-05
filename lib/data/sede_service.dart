@@ -73,4 +73,66 @@ class SedesService {
 
     await batch.commit();
   }
+
+  // Edita un reporte propio (tipo, detalle y espera). La fecha no cambia.
+  Future<void> editarReporte({
+    required ReporteSede reporte,
+    required String tipo,
+    required String detalle,
+    required int esperaMin,
+  }) async {
+    _verificarAutor(reporte);
+    await _db.collection('reportes').doc(reporte.id).update({
+      'tipo': tipo,
+      'detalle': detalle,
+      'esperaMin': esperaMin,
+    });
+    await _recalcularEstadoSede(reporte.sedeId);
+  }
+
+  // Borra un reporte propio.
+  Future<void> borrarReporte(ReporteSede reporte) async {
+    _verificarAutor(reporte);
+    await _db.collection('reportes').doc(reporte.id).delete();
+    await _recalcularEstadoSede(reporte.sedeId);
+  }
+
+  // Comprobación en la app. La seguridad real está en las reglas de Firestore.
+  void _verificarAutor(ReporteSede r) {
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid == null || uid != r.userId) {
+      throw Exception('Solo puedes modificar tus propios reportes');
+    }
+  }
+
+  // Después de editar o borrar, el estado de la sede pasa a ser el del
+  // reporte de estado (normal/demorado/lleno) más reciente que quede.
+  // Si no queda ninguno, vuelve a 'normal'.
+  Future<void> _recalcularEstadoSede(String sedeId) async {
+    final snap = await _db
+        .collection('reportes')
+        .where('sedeId', isEqualTo: sedeId)
+        .get();
+    final conEstado = snap.docs
+        .map((d) => ReporteSede.fromDoc(d))
+        .where((r) =>
+            ['normal', 'demorado', 'lleno'].contains(r.tipo) &&
+            r.fecha != null)
+        .toList()
+      ..sort((a, b) => b.fecha!.compareTo(a.fecha!));
+
+    final sedeRef = _db.collection('sedes').doc(sedeId);
+    if (conEstado.isEmpty) {
+      await sedeRef.update({
+        'estado': 'normal',
+        'estadoFecha': FieldValue.delete(),
+      });
+    } else {
+      final ultimo = conEstado.first;
+      await sedeRef.update({
+        'estado': ultimo.tipo,
+        'estadoFecha': Timestamp.fromDate(ultimo.fecha!),
+      });
+    }
+  }
 }
