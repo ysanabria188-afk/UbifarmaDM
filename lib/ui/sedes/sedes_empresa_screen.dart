@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
+import 'package:flutter_map_cancellable_tile_provider/flutter_map_cancellable_tile_provider.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../data/local/favoritos.dart';
@@ -9,6 +10,10 @@ import '../../data/services/sede_service.dart';
 import '../theme/app_theme.dart';
 import '../reportes/reportar_sede_screen.dart';
 import '../reportes/reportes_sede_screen.dart';
+
+// Límites de zoom del mapa. Si hay sedes en otras ciudades, baja el mínimo (p. ej. 6.0).
+const _zoomMin = 10.0;
+const _zoomMax = 18.0;
 
 Color _colorEstado(String e) {
   switch (e) {
@@ -63,8 +68,9 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
     super.initState();
     _stream = SedesService().sedesPorEmpresa(widget.empresa);
     Favoritos.cargar();
+    // Solo refresca cuando se ve la lista, para no redibujar el mapa cada minuto.
     _reloj = Timer.periodic(const Duration(minutes: 1), (_) {
-      if (mounted) setState(() {});
+      if (mounted && !_verMapa) setState(() {});
     });
   }
 
@@ -503,42 +509,81 @@ class _Insignia extends StatelessWidget {
   }
 }
 
-class _MapaSedes extends StatelessWidget {
+class _MapaSedes extends StatefulWidget {
   final List<Sede> sedes;
   final void Function(Sede) onTap;
   const _MapaSedes({required this.sedes, required this.onTap});
 
   @override
-  Widget build(BuildContext context) {
-    final centro = sedes.isNotEmpty
-        ? LatLng(sedes.first.lat, sedes.first.lng)
-        : const LatLng(4.6097, -74.0817);
+  State<_MapaSedes> createState() => _MapaSedesState();
+}
 
+class _MapaSedesState extends State<_MapaSedes> {
+  // Las opciones se crean una sola vez y los marcadores solo se rehacen
+  // cuando llegan datos nuevos de las sedes, no en cada redibujado.
+  late final MapOptions _opciones = MapOptions(
+    initialCenter: widget.sedes.isNotEmpty
+        ? LatLng(widget.sedes.first.lat, widget.sedes.first.lng)
+        : const LatLng(4.6097, -74.0817),
+    initialZoom: 12,
+    minZoom: _zoomMin,
+    maxZoom: _zoomMax,
+    // Sin rotación: la app no la necesita y evita gestos en conflicto al hacer zoom.
+    interactionOptions: const InteractionOptions(
+      flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
+    ),
+  );
+
+  late List<Marker> _marcadores = _construirMarcadores();
+
+  @override
+  void didUpdateWidget(covariant _MapaSedes oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.sedes, widget.sedes)) {
+      _marcadores = _construirMarcadores();
+    }
+  }
+
+  List<Marker> _construirMarcadores() {
+    return widget.sedes
+        .map((s) => Marker(
+              point: LatLng(s.lat, s.lng),
+              width: 48,
+              height: 48,
+              child: Semantics(
+                button: true,
+                label: '${s.nombre}, ${_textoEstado(s.estadoMostrado)}',
+                child: GestureDetector(
+                  onTap: () => widget.onTap(s),
+                  child: Icon(Icons.location_on,
+                      size: 48, color: _colorEstado(s.estadoMostrado)),
+                ),
+              ),
+            ))
+        .toList();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return FlutterMap(
-      options: MapOptions(initialCenter: centro, initialZoom: 12),
+      options: _opciones,
       children: [
         TileLayer(
           urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-          userAgentPackageName: 'com.example.ubifarma', // pon tu applicationId real
+          // Debe coincidir con el applicationId de android/app/build.gradle.kts
+          userAgentPackageName: 'com.example.flutter_application_1',
+          maxNativeZoom: 19,
+          // Cancela las peticiones de tiles que ya no se ven al mover o hacer zoom.
+          tileProvider: CancellableNetworkTileProvider(),
+          // Sin animación de aparición: menos trabajo por cuadro al hacer zoom.
+          tileDisplay: const TileDisplay.instantaneous(),
+          // Al hacer zoom rápido, pide tiles como máximo cada 200 ms.
+          tileUpdateTransformer: TileUpdateTransformers.throttle(
+              const Duration(milliseconds: 200)),
+          // Si un tile falla, se reintenta cuando vuelve a quedar a la vista.
+          evictErrorTileStrategy: EvictErrorTileStrategy.notVisibleRespectMargin,
         ),
-        MarkerLayer(
-          markers: sedes
-              .map((s) => Marker(
-                    point: LatLng(s.lat, s.lng),
-                    width: 48,
-                    height: 48,
-                    child: Semantics(
-                      button: true,
-                      label: '${s.nombre}, ${_textoEstado(s.estadoMostrado)}',
-                      child: GestureDetector(
-                        onTap: () => onTap(s),
-                        child: Icon(Icons.location_on,
-                            size: 48, color: _colorEstado(s.estadoMostrado)),
-                      ),
-                    ),
-                  ))
-              .toList(),
-        ),
+        MarkerLayer(markers: _marcadores),
         const RichAttributionWidget(
           attributions: [TextSourceAttribution('© OpenStreetMap contributors')],
         ),
