@@ -6,6 +6,7 @@ import 'firebase_options.dart';
 import 'ui/auth/bienvenida_screen.dart';
 import 'ui/sedes/home_screen.dart';
 import 'ui/theme/app_theme.dart';
+import 'ui/splash/splash_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -46,7 +47,7 @@ class UbiFarmaApp extends StatelessWidget {
             },
           );
         },
-        home: const _PuertaSesion(),
+        home: const SplashScreen(destino: _PuertaSesion()),
       ),
     );
   }
