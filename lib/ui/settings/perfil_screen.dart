@@ -94,8 +94,8 @@ class _PerfilScreenState extends State<PerfilScreen> {
     if (correo == null) return;
 
     final ok = await _confirmar(
-      'Cambiar contraseÃ±a',
-      'Te enviaremos un enlace a $correo para crear una contraseÃ±a nueva.',
+      'Cambiar contraseña',
+      'Te enviaremos un enlace a $correo para crear una contraseña nueva.',
       'Enviar enlace',
     );
 
@@ -109,7 +109,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
       error == null
           ? 'Enlace enviado. Revisa tu correo.'
           : error == 'network-request-failed'
-          ? 'Sin conexiÃ³n. IntÃ©ntalo de nuevo.'
+          ? 'Sin conexión. Inténtalo de nuevo.'
           : 'No se pudo enviar el enlace ($error).',
     );
   }
@@ -117,7 +117,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
   Future<void> _eliminarCuenta() async {
     final ok = await _confirmar(
       'Â¿Eliminar tu cuenta?',
-      'Esta acciÃ³n no se puede deshacer. PerderÃ¡s el acceso con este correo.',
+      'Esta acción no se puede deshacer. Perderás el acceso con este correo.',
       'Eliminar',
     );
 
@@ -130,16 +130,16 @@ class _PerfilScreenState extends State<PerfilScreen> {
 
     _aviso(
       error == 'requires-recent-login'
-          ? 'Por seguridad, cierra sesiÃ³n, vuelve a entrar y repite este paso.'
+          ? 'Por seguridad, cierra sesión, vuelve a entrar y repite este paso.'
           : 'No se pudo eliminar la cuenta ($error).',
     );
   }
 
   Future<void> _cerrarSesion() async {
     final ok = await _confirmar(
-      'Â¿Cerrar sesiÃ³n?',
-      'TendrÃ¡s que volver a iniciar sesiÃ³n para reportar.',
-      'Cerrar sesiÃ³n',
+      '¿Cerrar sesión?',
+      'Tendrás que volver a iniciar sesión para reportar.',
+      'Cerrar sesión',
     );
 
     if (ok) await AuthService.cerrarSesion();
@@ -148,7 +148,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
   Future<void> _restablecer() async {
     final ok = await _confirmar(
       'Restablecer ajustes',
-      'El tema, el tamaÃ±o de letra y la accesibilidad volverÃ¡n a sus valores originales.',
+      'El tema, el tamaño de letra y la accesibilidad volverán a sus valores originales.',
       'Restablecer',
     );
 
@@ -449,7 +449,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
                 secondary: const Icon(Icons.format_bold),
                 title: const Text('Texto en negrita'),
                 subtitle: const Text(
-                  'Letras mÃ¡s gruesas, mÃ¡s fÃ¡ciles de leer',
+                  'Letras más gruesas, más fáciles de leer',
                 ),
                 value: v,
                 onChanged: Ajustes.guardarNegrita,
@@ -483,9 +483,9 @@ class _PerfilScreenState extends State<PerfilScreen> {
                   vertical: 6,
                 ),
                 secondary: const Icon(Icons.vibration),
-                title: const Text('VibraciÃ³n al reportar'),
+                title: const Text('Vibración al reportar'),
                 subtitle: const Text(
-                  'Una vibraciÃ³n suave al enviar un reporte',
+                  'Una vibración suave al enviar un reporte',
                 ),
                 value: v,
                 onChanged: (nuevo) {
@@ -503,7 +503,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
   @override
   Widget build(BuildContext context) {
     final nombre = AuthService.nombre ?? 'Mi cuenta';
-    final correo = AuthService.correo ?? 'SesiÃ³n iniciada';
+    final correo = AuthService.correo ?? 'Sesión iniciada';
     final foto = AuthService.foto;
     final errorColor = Theme.of(context).colorScheme.error;
     final c = Theme.of(context).colorScheme;
@@ -601,7 +601,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
                               _separador(),
                               _opcion(
                                 icono: Icons.lock_reset_rounded,
-                                titulo: 'Cambiar contraseÃ±a',
+                                titulo: 'Cambiar contraseña',
                                 descripcion: 'Recibe un enlace en tu correo',
                                 onTap: _cambiarClave,
                               ),
@@ -628,7 +628,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
                       _tarjeta(
                         child: _opcion(
                           icono: Icons.support_agent_outlined,
-                          titulo: 'Â¿CÃ³mo funciona?',
+                          titulo: '¿Cómo funciona?',
                           descripcion: 'Preguntas frecuentes y privacidad',
                           onTap: () {
                             Navigator.push(
@@ -802,13 +802,7 @@ class _EscamasPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _EscamasPainter oldDelegate) {
-    return oldDelegate.color != color ||
-        oldDelegate.opacidad != opacidad ||
-        oldDelegate.centro != centro ||
-        oldDelegate.radioX != radioX ||
-        oldDelegate.radioY != radioY ||
-        oldDelegate.escala != escala ||
-        oldDelegate.semilla != semilla ||
-        oldDelegate.giro != giro;
+    return oldDelegate.color != color ||  oldDelegate.opacidad != opacidad || oldDelegate.centro != centro || oldDelegate.radioX != radioX ||
+        oldDelegate.radioY != radioY || oldDelegate.escala != escala ||  oldDelegate.semilla != semilla || oldDelegate.giro != giro;
   }
 }
