@@ -1,3 +1,6 @@
+﻿// Pantalla de inicio de sesion y registro de usuarios
+// Permite acceder mediante correo y contraseña o con una cuenta de Google, ademas de crear nuevas cuentas y validar los datos ingresados.
+
 import 'dart:math' as math;
 
 import 'package:firebase_auth/firebase_auth.dart';
@@ -48,23 +51,23 @@ class _LoginScreenState extends State<LoginScreen> {
       case 'invalid-credential':
       case 'user-not-found':
       case 'wrong-password':
-        return 'Correo o contraseÃƒÂ±a incorrectos. Si no tienes cuenta, crÃƒÂ©ala primero.';
+        return 'Correo o contraseña incorrectos. Si no tienes cuenta, créala primero.';
       case 'invalid-email':
-        return 'El correo no tiene un formato vÃƒÂ¡lido.';
+        return 'El correo no tiene un formato válido.';
       case 'email-already-in-use':
-        return 'Ese correo ya estÃƒÂ¡ registrado. Inicia sesiÃƒÂ³n.';
+        return 'Ese correo ya está registrado. Inicia sesión.';
       case 'weak-password':
-        return 'La contraseÃƒÂ±a es muy dÃƒÂ©bil. Usa mÃƒÂ­nimo 8 caracteres.';
+        return 'La contraseña es muy débil. Usa mí­nimo 8 caracteres.';
       case 'network-request-failed':
-        return 'Sin conexiÃƒÂ³n a internet. Revisa tu red e intÃƒÂ©ntalo de nuevo.';
+        return 'Sin conexión a internet. Revisa tu red e inténtalo de nuevo.';
       case 'too-many-requests':
         return 'Demasiados intentos. Espera unos minutos.';
       case 'user-disabled':
         return 'Esta cuenta fue deshabilitada.';
       case 'account-exists-with-different-credential':
-        return 'Ese correo ya existe con otro mÃƒÂ©todo de acceso. Usa correo y contraseÃƒÂ±a.';
+        return 'Ese correo ya existe con otro método de acceso. Usa correo y contraseña.';
       default:
-        return 'No pudimos completar la acciÃƒÂ³n (${e.code}).';
+        return 'No pudimos completar la acción (${e.code}).';
     }
   }
 
@@ -118,7 +121,7 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
       setState(() {
         _errorGeneral =
-            'OcurriÃƒÂ³ un error inesperado. IntÃƒÂ©ntalo de nuevo.';
+            'Ocurrió un error inesperado. Inténtalo de nuevo.';
         _cargando = false;
       });
     }
@@ -161,7 +164,7 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
       setState(() {
         _cargandoGoogle = false;
-        _errorGeneral = 'No pudimos iniciar con Google. IntÃƒÂ©ntalo de nuevo.';
+        _errorGeneral = 'No pudimos iniciar con Google. Inténtalo de nuevo.';
       });
     }
   }
@@ -307,7 +310,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 )
               : Text(
-                  _registro ? 'Crear mi cuenta' : 'Iniciar sesiÃƒÂ³n',
+                  _registro ? 'Crear mi cuenta' : 'Iniciar sesión',
                   style: GoogleFonts.oswald(
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
@@ -467,7 +470,7 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
           const SizedBox(height: 27),
           Text(
-            _registro ? 'Crear cuenta' : 'Inicia sesiÃƒÂ³n',
+            _registro ? 'Crear cuenta' : 'Inicia sesión',
             style: GoogleFonts.oswald(
               color: texto,
               fontSize: 31,
@@ -499,7 +502,7 @@ class _LoginScreenState extends State<LoginScreen> {
             const SizedBox(height: 18),
           ],
           _campo(
-            etiqueta: 'Correo electrÃƒÂ³nico',
+            etiqueta: 'Correo electrónico',
             ayuda: 'Ejemplo@correo.com',
             icono: Icons.mail_outline_rounded,
             oscuro: oscuro,
@@ -518,10 +521,10 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
           const SizedBox(height: 18),
           _campo(
-            etiqueta: 'ContraseÃƒÂ±a',
+            etiqueta: 'Contraseña',
             ayuda: _registro
-                ? 'MÃƒÂ­nimo 8 caracteres'
-                : 'Escribe tu contraseÃƒÂ±a',
+                ? 'Mí­nimo 8 caracteres'
+                : 'Escribe tu contraseña',
             icono: Icons.lock_outline_rounded,
             oscuro: oscuro,
             controller: _clave,
@@ -530,8 +533,8 @@ class _LoginScreenState extends State<LoginScreen> {
             alEnviar: (_) => _enviar(),
             sufijo: IconButton(
               tooltip: _verClave
-                  ? 'Ocultar contraseÃƒÂ±a'
-                  : 'Mostrar contraseÃƒÂ±a',
+                  ? 'Ocultar contraseña'
+                  : 'Mostrar contraseña',
               icon: Icon(
                 _verClave
                     ? Icons.visibility_off_outlined
@@ -542,9 +545,9 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
             validar: (v) {
               final clave = v ?? '';
-              if (clave.isEmpty) return 'Escribe tu contraseÃƒÂ±a';
+              if (clave.isEmpty) return 'Escribe tu contraseña';
               if (_registro && clave.length < 8) {
-                return 'Usa mÃƒÂ­nimo 8 caracteres';
+                return 'Usa mí­nimo 8 caracteres';
               }
               return null;
             },
@@ -570,8 +573,8 @@ class _LoginScreenState extends State<LoginScreen> {
               children: [
                 Text(
                   _registro
-                      ? 'Ã‚Â¿Ya tienes una cuenta? '
-                      : 'Ã‚Â¿No tienes una cuenta? ',
+                      ? '¿Ya tienes una cuenta? '
+                      : '¿No tienes una cuenta? ',
                   style: GoogleFonts.atkinsonHyperlegible(
                     color: secundario,
                     fontSize: 14,
@@ -594,7 +597,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                   child: Text(
-                    _registro ? 'Inicia sesiÃƒÂ³n' : 'Crear cuenta',
+                    _registro ? 'Inicia sesión' : 'Crear cuenta',
                     style: GoogleFonts.atkinsonHyperlegible(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,

@@ -1,4 +1,7 @@
-﻿import 'package:flutter/material.dart';
+﻿// Widget reutilizable que muestra el estado actual de una sede
+// Identifica visualmente si se encuentra normal, llena, demorada o cerrada, utilizando colores e iconos para facilitar su reconocimiento
+
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../theme/app_theme.dart';

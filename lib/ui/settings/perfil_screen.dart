@@ -1,3 +1,7 @@
+// Pantalla de perfil y configuración de la cuenta
+// Permite actualizar los datos personales, gestionar la cuenta, cambiar la apariencia y configurar opciones de accesibilidad
+// Incluye acceso a la ayuda, restablecimiento de ajustes y cierre de sesion
+
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
@@ -21,7 +25,11 @@ class _PerfilScreenState extends State<PerfilScreen> {
         .showSnackBar(SnackBar(content: Text(mensaje)));
   }
 
-  Future<bool> _confirmar(String titulo, String texto, String boton) async {
+  Future<bool> _confirmar(
+    String titulo,
+    String texto,
+    String boton,
+  ) async {
     final r = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -90,8 +98,8 @@ class _PerfilScreenState extends State<PerfilScreen> {
     if (correo == null) return;
 
     final ok = await _confirmar(
-      'Cambiar contraseÃ±a',
-      'Te enviaremos un enlace a $correo para crear una contraseÃ±a nueva.',
+      'Cambiar contraseña',
+      'Te enviaremos un enlace a $correo para crear una contraseña nueva.',
       'Enviar enlace',
     );
 
@@ -105,15 +113,15 @@ class _PerfilScreenState extends State<PerfilScreen> {
       error == null
           ? 'Enlace enviado. Revisa tu correo.'
           : error == 'network-request-failed'
-          ? 'Sin conexiÃ³n. IntÃ©ntalo de nuevo.'
-          : 'No se pudo enviar el enlace ($error).',
+              ? 'Sin conexión. Inténtalo de nuevo.'
+              : 'No se pudo enviar el enlace ($error).',
     );
   }
 
   Future<void> _eliminarCuenta() async {
     final ok = await _confirmar(
-      'Â¿Eliminar tu cuenta?',
-      'Esta acciÃ³n no se puede deshacer. PerderÃ¡s el acceso con este correo.',
+      '¿Eliminar tu cuenta?',
+      'Esta acción no se puede deshacer. Perderás el acceso con este correo.',
       'Eliminar',
     );
 
@@ -121,21 +129,21 @@ class _PerfilScreenState extends State<PerfilScreen> {
 
     final error = await AuthService.eliminarCuenta();
 
-    // Si saliÃ³ bien, main.dart vuelve automÃ¡ticamente a Bienvenida.
+    // Si salió bien, main.dart vuelve automáticamente a Bienvenida.
     if (!mounted || error == null) return;
 
     _aviso(
       error == 'requires-recent-login'
-          ? 'Por seguridad, cierra sesiÃ³n, vuelve a entrar y repite este paso.'
+          ? 'Por seguridad, cierra sesión, vuelve a entrar y repite este paso.'
           : 'No se pudo eliminar la cuenta ($error).',
     );
   }
 
   Future<void> _cerrarSesion() async {
     final ok = await _confirmar(
-      'Â¿Cerrar sesiÃ³n?',
-      'TendrÃ¡s que volver a iniciar sesiÃ³n para reportar.',
-      'Cerrar sesiÃ³n',
+      '¿Cerrar sesión?',
+      'Tendrás que volver a iniciar sesión para reportar.',
+      'Cerrar sesión',
     );
 
     if (ok) await AuthService.cerrarSesion();
@@ -144,7 +152,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
   Future<void> _restablecer() async {
     final ok = await _confirmar(
       'Restablecer ajustes',
-      'El tema, el tamaÃ±o de letra y la accesibilidad volverÃ¡n a sus valores originales.',
+      'El tema, el tamaño de letra y la accesibilidad volverán a sus valores originales.',
       'Restablecer',
     );
 
@@ -176,7 +184,9 @@ class _PerfilScreenState extends State<PerfilScreen> {
           const SizedBox(width: 12),
           Text(
             texto,
-            style: t.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+            style: t.titleLarge?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
           ),
         ],
       ),
@@ -228,7 +238,9 @@ class _PerfilScreenState extends State<PerfilScreen> {
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(23),
-        border: Border.all(color: Paleta.lima.withValues(alpha: 0.25)),
+        border: Border.all(
+          color: Paleta.lima.withValues(alpha: 0.25),
+        ),
       ),
       child: Row(
         children: [
@@ -236,7 +248,10 @@ class _PerfilScreenState extends State<PerfilScreen> {
             padding: const EdgeInsets.all(3),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: Paleta.lima, width: 2),
+              border: Border.all(
+                color: Paleta.lima,
+                width: 2,
+              ),
             ),
             child: CircleAvatar(
               radius: 35,
@@ -263,7 +278,9 @@ class _PerfilScreenState extends State<PerfilScreen> {
                 const SizedBox(height: 5),
                 Text(
                   correo,
-                  style: t.bodyMedium?.copyWith(color: c.onSurfaceVariant),
+                  style: t.bodyMedium?.copyWith(
+                    color: c.onSurfaceVariant,
+                  ),
                 ),
                 const SizedBox(height: 11),
                 Container(
@@ -303,7 +320,10 @@ class _PerfilScreenState extends State<PerfilScreen> {
     final tono = color ?? Paleta.lima;
 
     return ListTile(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 17, vertical: 7),
+      contentPadding: const EdgeInsets.symmetric(
+        horizontal: 17,
+        vertical: 7,
+      ),
       leading: Container(
         width: 43,
         height: 43,
@@ -331,7 +351,10 @@ class _PerfilScreenState extends State<PerfilScreen> {
             ),
       trailing: onTap == null
           ? null
-          : Icon(Icons.chevron_right_rounded, color: c.onSurfaceVariant),
+          : Icon(
+              Icons.chevron_right_rounded,
+              color: c.onSurfaceVariant,
+            ),
       onTap: onTap,
     );
   }
@@ -355,8 +378,10 @@ class _PerfilScreenState extends State<PerfilScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Tema de la aplicaciÃ³n',
-            style: t.titleSmall?.copyWith(fontWeight: FontWeight.w800),
+            'Tema de la aplicación',
+            style: t.titleSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
           ),
           const SizedBox(height: 13),
           ValueListenableBuilder<ThemeMode>(
@@ -393,8 +418,10 @@ class _PerfilScreenState extends State<PerfilScreen> {
           ),
           const SizedBox(height: 24),
           Text(
-            'TamaÃ±o de letra',
-            style: t.titleSmall?.copyWith(fontWeight: FontWeight.w800),
+            'Tamaño de letra',
+            style: t.titleSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
           ),
           const SizedBox(height: 13),
           ValueListenableBuilder<double>(
@@ -419,7 +446,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
           ),
           const SizedBox(height: 13),
           Text(
-            'Se suma al tamaÃ±o de letra de tu celular. Tus ajustes se guardan en este dispositivo.',
+            'Se suma al tamaño de letra de tu celular. Tus ajustes se guardan en este dispositivo.',
             style: t.bodySmall?.copyWith(
               color: c.onSurfaceVariant,
               height: 1.5,
@@ -445,7 +472,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
                 secondary: const Icon(Icons.format_bold),
                 title: const Text('Texto en negrita'),
                 subtitle: const Text(
-                  'Letras mÃ¡s gruesas, mÃ¡s fÃ¡ciles de leer',
+                  'Letras más gruesas, más fáciles de leer',
                 ),
                 value: v,
                 onChanged: Ajustes.guardarNegrita,
@@ -461,9 +488,13 @@ class _PerfilScreenState extends State<PerfilScreen> {
                   horizontal: 17,
                   vertical: 6,
                 ),
-                secondary: const Icon(Icons.motion_photos_off_outlined),
+                secondary: const Icon(
+                  Icons.motion_photos_off_outlined,
+                ),
                 title: const Text('Reducir animaciones'),
-                subtitle: const Text('Menos movimiento en las transiciones'),
+                subtitle: const Text(
+                  'Menos movimiento en las transiciones',
+                ),
                 value: v,
                 onChanged: Ajustes.guardarAnimaciones,
               );
@@ -479,9 +510,9 @@ class _PerfilScreenState extends State<PerfilScreen> {
                   vertical: 6,
                 ),
                 secondary: const Icon(Icons.vibration),
-                title: const Text('VibraciÃ³n al reportar'),
+                title: const Text('Vibración al reportar'),
                 subtitle: const Text(
-                  'Una vibraciÃ³n suave al enviar un reporte',
+                  'Una vibración suave al enviar un reporte',
                 ),
                 value: v,
                 onChanged: (nuevo) {
@@ -499,7 +530,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
   @override
   Widget build(BuildContext context) {
     final nombre = AuthService.nombre ?? 'Mi cuenta';
-    final correo = AuthService.correo ?? 'SesiÃ³n iniciada';
+    final correo = AuthService.correo ?? 'Sesión iniciada';
     final foto = AuthService.foto;
     final errorColor = Theme.of(context).colorScheme.error;
     final c = Theme.of(context).colorScheme;
@@ -516,7 +547,6 @@ class _PerfilScreenState extends State<PerfilScreen> {
       body: LayoutBuilder(
         builder: (context, constraints) {
           final ancho = constraints.maxWidth;
-          final oscuro = Theme.of(context).brightness == Brightness.dark;
           final escritorio = ancho >= 900;
           final panelW = ancho;
           const panelH = 390.0;
@@ -535,11 +565,12 @@ class _PerfilScreenState extends State<PerfilScreen> {
                       Positioned.fill(
                         child: CustomPaint(
                           painter: _EscamasPainter(
-                            color: oscuro
-                                ? Paleta.escamasOscuro
-                                : Paleta.escamasClaro,
+                            color: Paleta.lima,
                             opacidad: 0.20,
-                            centro: Offset(panelW * -0.02, panelH * 0.38),
+                            centro: Offset(
+                              panelW * -0.02,
+                              panelH * 0.38,
+                            ),
                             radioX: panelW * 0.42,
                             radioY: panelH * 0.19,
                             escala: (panelW / 390 * 0.62)
@@ -552,11 +583,12 @@ class _PerfilScreenState extends State<PerfilScreen> {
                       Positioned.fill(
                         child: CustomPaint(
                           painter: _EscamasPainter(
-                            color: oscuro
-                                ? Paleta.escamasOscuro
-                                : Paleta.escamasClaro,
+                            color: Paleta.lima,
                             opacidad: 0.20,
-                            centro: Offset(panelW * 1.02, panelH * 0.73),
+                            centro: Offset(
+                              panelW * 1.02,
+                              panelH * 0.73,
+                            ),
                             radioX: panelW * 0.42,
                             radioY: panelH * 0.19,
                             escala: (panelW / 390 * 0.62)
@@ -583,24 +615,34 @@ class _PerfilScreenState extends State<PerfilScreen> {
                       35,
                     ),
                     children: [
-                      _encabezadoUsuario(context, nombre, correo, foto),
+                      _encabezadoUsuario(
+                        context,
+                        nombre,
+                        correo,
+                        foto,
+                      ),
 
-                      _titulo('Cuenta', Icons.manage_accounts_outlined),
+                      _titulo(
+                        'Cuenta',
+                        Icons.manage_accounts_outlined,
+                      ),
                       _tarjeta(
                         child: Column(
                           children: [
                             _opcion(
                               icono: Icons.badge_outlined,
                               titulo: 'Cambiar nombre',
-                              descripcion: 'Actualiza el nombre de tu perfil',
+                              descripcion:
+                                  'Actualiza el nombre de tu perfil',
                               onTap: _cambiarNombre,
                             ),
                             if (AuthService.conClave) ...[
                               _separador(),
                               _opcion(
                                 icono: Icons.lock_reset_rounded,
-                                titulo: 'Cambiar contraseÃ±a',
-                                descripcion: 'Recibe un enlace en tu correo',
+                                titulo: 'Cambiar contraseña',
+                                descripcion:
+                                    'Recibe un enlace en tu correo',
                                 onTap: _cambiarClave,
                               ),
                             ],
@@ -608,7 +650,8 @@ class _PerfilScreenState extends State<PerfilScreen> {
                             _opcion(
                               icono: Icons.delete_outline_rounded,
                               titulo: 'Eliminar cuenta',
-                              descripcion: 'Eliminar permanentemente tu acceso',
+                              descripcion:
+                                  'Eliminar permanentemente tu acceso',
                               color: errorColor,
                               onTap: _eliminarCuenta,
                             ),
@@ -616,18 +659,28 @@ class _PerfilScreenState extends State<PerfilScreen> {
                         ),
                       ),
 
-                      _titulo('Apariencia', Icons.palette_outlined),
+                      _titulo(
+                        'Apariencia',
+                        Icons.palette_outlined,
+                      ),
                       _apariencia(context),
 
-                      _titulo('Accesibilidad', Icons.accessibility_new_rounded),
+                      _titulo(
+                        'Accesibilidad',
+                        Icons.accessibility_new_rounded,
+                      ),
                       _accesibilidad(),
 
-                      _titulo('Ayuda', Icons.help_outline_rounded),
+                      _titulo(
+                        'Ayuda',
+                        Icons.help_outline_rounded,
+                      ),
                       _tarjeta(
                         child: _opcion(
                           icono: Icons.support_agent_outlined,
-                          titulo: 'Â¿CÃ³mo funciona?',
-                          descripcion: 'Preguntas frecuentes y privacidad',
+                          titulo: '¿Cómo funciona?',
+                          descripcion:
+                              'Preguntas frecuentes y privacidad',
                           onTap: () {
                             Navigator.push(
                               context,
@@ -655,7 +708,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
                       OutlinedButton.icon(
                         onPressed: _cerrarSesion,
                         icon: const Icon(Icons.logout_rounded),
-                        label: const Text('Cerrar sesiÃ³n'),
+                        label: const Text('Cerrar sesión'),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: errorColor,
                           side: BorderSide(
@@ -676,9 +729,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
   }
 }
 
-// ---------------------------------------------------------
-// PINTOR DE ESCAMAS
-// ---------------------------------------------------------
+//escamas
 
 class _EscamasPainter extends CustomPainter {
   final Color color;
@@ -733,7 +784,8 @@ class _EscamasPainter extends CustomPainter {
         var px = rx * factor;
         var py = ry * factor;
 
-        final desorden = paso * (0.30 + 0.15 * (1 - t0.clamp(0.0, 1.0)));
+        final desorden =
+            paso * (0.30 + 0.15 * (1 - t0.clamp(0.0, 1.0)));
 
         px += (_random(seed + 5) - 0.5) * desorden;
         py += (_random(seed + 9) - 0.5) * desorden;
@@ -742,7 +794,9 @@ class _EscamasPainter extends CustomPainter {
         final dy = py / radioY;
 
         final ondulacion =
-            0.08 * math.sin(dx * 5.1 + 1.3) * math.sin(dy * 4.3 + 0.4);
+            0.08 *
+            math.sin(dx * 5.1 + 1.3) *
+            math.sin(dy * 4.3 + 0.4);
 
         final t = math.sqrt(dx * dx + dy * dy) + ondulacion;
 
@@ -753,7 +807,10 @@ class _EscamasPainter extends CustomPainter {
 
         if (rad < 1.0 * escala) continue;
 
-        final centroPunto = Offset(centro.dx + px, centro.dy + py);
+        final centroPunto = Offset(
+          centro.dx + px,
+          centro.dy + py,
+        );
 
         if (centroPunto.dx < -20 ||
             centroPunto.dx > size.width + 20 ||
@@ -776,8 +833,10 @@ class _EscamasPainter extends CustomPainter {
               : 0.74 + _random(seed * 53 + lado) * 0.40;
 
           final punto = Offset(
-            centroPunto.dx + math.cos(angulo) * rad * irregularidad,
-            centroPunto.dy + math.sin(angulo) * rad * irregularidad,
+            centroPunto.dx +
+                math.cos(angulo) * rad * irregularidad,
+            centroPunto.dy +
+                math.sin(angulo) * rad * irregularidad,
           );
 
           if (lado == 0) {
@@ -802,13 +861,7 @@ class _EscamasPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _EscamasPainter oldDelegate) {
-    return oldDelegate.color != color ||
-        oldDelegate.opacidad != opacidad ||
-        oldDelegate.centro != centro ||
-        oldDelegate.radioX != radioX ||
-        oldDelegate.radioY != radioY ||
-        oldDelegate.escala != escala ||
-        oldDelegate.semilla != semilla ||
-        oldDelegate.giro != giro;
+    return oldDelegate.color != color || oldDelegate.opacidad != opacidad || oldDelegate.centro != centro || oldDelegate.radioX != radioX ||
+        oldDelegate.radioY != radioY || oldDelegate.escala != escala || oldDelegate.semilla != semilla || oldDelegate.giro != giro;
   }
 }

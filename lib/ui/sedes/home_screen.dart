@@ -1,3 +1,6 @@
+// Pantalla principal de navegacion
+// Permite acceder a las secciones de sedes, testimonios y perfil mediante una barra de navegación inferior
+// Mantiene las pantallas en memoria al cambiar de seccion
 
 import 'package:flutter/material.dart';
 

@@ -1,3 +1,8 @@
+// Pantalla para reportar situaciones relacionadas con una sede
+// Permite informar sobre el estado del establecimiento, los tiempos
+// de espera y la disponibilidad de medicamentos
+// Incluye busqueda y seleccion de medicamentos y validacion de datos
+
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -38,6 +43,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
   String _busquedaMed = '';
 
   static const _verdeOscuro = Color(0xFF263409);
+  static const _verdeSeleccion = Color(0xFF6F9310);
 
   bool get _oscuro => Theme.of(context).brightness == Brightness.dark;
 
@@ -46,8 +52,9 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
   Color get _secundario =>
       _oscuro ? Paleta.carbonTextoSecundario : Paleta.textoSecundario;
   Color get _tarjeta => _oscuro ? Paleta.carbonTarjeta : Colors.white;
-  Color get _linea =>
-      _oscuro ? Paleta.carbonLinea : Paleta.marino.withValues(alpha: 0.12);
+  Color get _linea => _oscuro
+      ? Paleta.carbonLinea
+      : Paleta.marino.withValues(alpha: 0.12);
 
   @override
   void initState() {
@@ -73,7 +80,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
     String? errDetalle;
 
     if (tipo == 'queja' && texto.isEmpty) {
-      errDetalle = 'CuÃƒÆ’Ã‚Â©ntanos quÃƒÆ’Ã‚Â© pasÃƒÆ’Ã‚Â³';
+      errDetalle = 'Cuéntanos qué pasó';
     }
 
     if (tipo == null || errDetalle != null) {
@@ -103,7 +110,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
       navigator.pop();
 
       messenger.showSnackBar(
-        const SnackBar(content: Text('Ãƒâ€šÃ‚Â¡Gracias por reportar!')),
+        const SnackBar(content: Text('¡Gracias por reportar!')),
       );
     } catch (e) {
       if (mounted) setState(() => _enviando = false);
@@ -134,14 +141,14 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
       navigator.pop();
 
       messenger.showSnackBar(
-        const SnackBar(
-          content: Text('Ãƒâ€šÃ‚Â¡Gracias! Disponibilidad actualizada'),
-        ),
+        const SnackBar(content: Text('¡Gracias! Disponibilidad actualizada')),
       );
     } catch (e) {
       if (mounted) setState(() => _enviando = false);
 
-      messenger.showSnackBar(SnackBar(content: Text('No se pudo enviar: $e')));
+      messenger.showSnackBar(
+        SnackBar(content: Text('No se pudo enviar: $e')),
+      );
     }
   }
 
@@ -160,8 +167,8 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
           textCapitalization: TextCapitalization.sentences,
           onChanged: (v) => texto = v,
           decoration: const InputDecoration(
-            labelText: 'Nombre y presentaciÃƒÆ’Ã‚Â³n',
-            helperText: 'Ej: LosartÃƒÆ’Ã‚Â¡n 50 mg',
+            labelText: 'Nombre y presentación',
+            helperText: 'Ej: Losartán 50 mg',
           ),
         ),
         actions: [
@@ -226,10 +233,8 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
             final panelH = constraints.maxHeight;
             final radioX = anchoPanel * 0.42;
             final radioY = panelH * 0.25;
-            final escala = (math.min(anchoPanel, panelH) / 560 * 0.85).clamp(
-              0.5,
-              1.0,
-            );
+            final escala = (math.min(anchoPanel, panelH) / 560 * 0.85)
+                .clamp(0.5, 1.0);
 
             return Center(
               child: Container(
@@ -247,9 +252,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
                       child: IgnorePointer(
                         child: CustomPaint(
                           painter: _EscamasPainter(
-                            color: _oscuro
-                                ? Paleta.escamasOscuro
-                                : Paleta.escamasClaro,
+                            color: Paleta.lima,
                             opacidad: 0.20,
                             centro: Offset(-anchoPanel * 0.02, panelH * 0.35),
                             radioX: radioX,
@@ -264,9 +267,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
                       child: IgnorePointer(
                         child: CustomPaint(
                           painter: _EscamasPainter(
-                            color: _oscuro
-                                ? Paleta.escamasOscuro
-                                : Paleta.escamasClaro,
+                            color: Paleta.lima,
                             opacidad: 0.20,
                             centro: Offset(anchoPanel * 1.02, panelH * 0.76),
                             radioX: radioX,
@@ -315,7 +316,9 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
         color: _oscuro
             ? const Color(0xFF1A1E24)
             : Paleta.marino.withValues(alpha: 0.06),
-        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(24)),
+        borderRadius: const BorderRadius.vertical(
+          bottom: Radius.circular(24),
+        ),
       ),
       child: Row(
         children: [
@@ -373,7 +376,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
               Padding(
                 padding: const EdgeInsets.only(top: 13),
                 child: _MensajeError(
-                  texto: 'Elige una opciÃƒÆ’Ã‚Â³n para continuar',
+                  texto: 'Elige una opción para continuar',
                 ),
               ),
             if (esDisponibilidad) ...[
@@ -384,7 +387,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
                 _medicamentoSeleccionado(),
                 const SizedBox(height: 18),
                 Text(
-                  'Ãƒâ€šÃ‚Â¿Hay ${_med!.nombre} en esta sede?',
+                  '¿Hay ${_med!.nombre} en esta sede?',
                   style: GoogleFonts.oswald(
                     color: _texto,
                     fontSize: 23,
@@ -397,7 +400,10 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
               const SizedBox(height: 10),
               _botonDisponibilidad(false),
             ] else ...[
-              if (conEspera) ...[const SizedBox(height: 25), _selectorEspera()],
+              if (conEspera) ...[
+                const SizedBox(height: 25),
+                _selectorEspera(),
+              ],
               const SizedBox(height: 27),
               _seccionDetalle(detalleObligatorio),
               const SizedBox(height: 24),
@@ -405,7 +411,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
             ],
             const SizedBox(height: 18),
             Text(
-              'Tu aporte ayuda a mantener la informaciÃƒÆ’Ã‚Â³n actualizada.',
+              'Tu aporte ayuda a mantener la información actualizada.',
               textAlign: TextAlign.center,
               style: GoogleFonts.atkinsonHyperlegible(
                 color: _secundario,
@@ -454,7 +460,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'EstÃƒÆ’Ã‚Â¡s reportando en',
+                  'Estás reportando en',
                   style: GoogleFonts.atkinsonHyperlegible(
                     color: _secundario,
                     fontSize: 14,
@@ -482,7 +488,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Ãƒâ€šÃ‚Â¿QuÃƒÆ’Ã‚Â© quieres reportar?',
+          '¿Qué quieres reportar?',
           style: GoogleFonts.oswald(
             color: _texto,
             fontSize: 28,
@@ -491,7 +497,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
         ),
         const SizedBox(height: 5),
         Text(
-          'Selecciona la situaciÃƒÆ’Ã‚Â³n que mejor describa lo que ocurre.',
+          'Selecciona la situación que mejor describa lo que ocurre.',
           style: GoogleFonts.atkinsonHyperlegible(
             color: _secundario,
             fontSize: 16,
@@ -511,8 +517,8 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
     return LayoutBuilder(
       builder: (context, constraints) {
         const espacio = 12.0;
-        final ancho =
-            (constraints.maxWidth - espacio * (columnas - 1)) / columnas;
+        final ancho = (constraints.maxWidth - espacio * (columnas - 1)) /
+            columnas;
 
         return Wrap(
           spacing: espacio,
@@ -607,9 +613,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          obligatorio
-              ? 'CuÃƒÆ’Ã‚Â©ntanos los detalles'
-              : 'InformaciÃƒÆ’Ã‚Â³n adicional',
+          obligatorio ? 'Cuéntanos los detalles' : 'Información adicional',
           style: GoogleFonts.oswald(
             color: _texto,
             fontSize: 23,
@@ -618,7 +622,9 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
         ),
         const SizedBox(height: 5),
         Text(
-          obligatorio ? 'Este campo es necesario para este tipo de reporte.' : 'Puedes aÃƒÆ’Ã‚Â±adir informaciÃƒÆ’Ã‚Â³n que ayude a otras personas.',
+          obligatorio
+              ? 'Este campo es necesario para este tipo de reporte.'
+              : 'Puedes añadir información que ayude a otras personas.',
           style: GoogleFonts.atkinsonHyperlegible(
             color: _secundario,
             fontSize: 14,
@@ -630,7 +636,10 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
           maxLines: 4,
           maxLength: 200,
           textCapitalization: TextCapitalization.sentences,
-          style: GoogleFonts.atkinsonHyperlegible(color: _texto, fontSize: 16),
+          style: GoogleFonts.atkinsonHyperlegible(
+            color: _texto,
+            fontSize: 16,
+          ),
           onChanged: (_) {
             if (_errorDetalle != null) {
               setState(() => _errorDetalle = null);
@@ -677,7 +686,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
       stream: _catalogo,
       builder: (context, snap) {
         if (snap.hasError) {
-          return _mensajeEstado('No se pudo cargar el catÃƒÆ’Ã‚Â¡logo');
+          return _mensajeEstado('No se pudo cargar el catálogo');
         }
 
         if (!snap.hasData) {
@@ -718,7 +727,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          '${snap.data!.length} medicamentos en el catÃƒÆ’Ã‚Â¡logo',
+                          '${snap.data!.length} medicamentos en el catálogo',
                           style: GoogleFonts.atkinsonHyperlegible(
                             color: _secundario,
                             fontSize: 13,
@@ -749,7 +758,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
                   ),
                   suffixIcon: _busquedaMed.isNotEmpty
                       ? IconButton(
-                          tooltip: 'Limpiar bÃƒÆ’Ã‚Âºsqueda',
+                          tooltip: 'Limpiar búsqueda',
                           onPressed: () => setState(() => _busquedaMed = ''),
                           icon: Icon(Icons.close_rounded, color: _secundario),
                         )
@@ -792,7 +801,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
                       const SizedBox(height: 9),
                       Text(
                         snap.data!.isEmpty
-                            ? 'AÃƒÆ’Ã‚Âºn no hay medicamentos en la lista'
+                            ? 'Aún no hay medicamentos en la lista'
                             : 'No encontramos "$texto"',
                         style: GoogleFonts.atkinsonHyperlegible(
                           color: _secundario,
@@ -837,19 +846,11 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Material(
-        color: seleccionado
-            ? (_oscuro
-                  ? Paleta.lima.withValues(alpha: 0.18)
-                  : Paleta.marino.withValues(alpha: 0.10))
-            : (_oscuro ? _verdeOscuro : _tarjeta),
+        color: seleccionado ? _verdeSeleccion.withValues(alpha: 0.18) : (_oscuro ? _verdeOscuro : _tarjeta),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
           side: BorderSide(
-            color: seleccionado
-                ? (_oscuro ? Paleta.lima : Paleta.marino)
-                : _linea,
-            width: seleccionado ? 1.8 : 1,
-          ),
+            color: seleccionado ? _verdeSeleccion : _linea, width: seleccionado ? 1.8 : 1,),
         ),
         child: ListTile(
           onTap: () => setState(() => _med = m),
@@ -861,13 +862,15 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
             height: 40,
             decoration: BoxDecoration(
               color: seleccionado
-                  ? (_oscuro ? Paleta.lima : Paleta.marino)
+                  ? Paleta.lima
                   : Paleta.lima.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(
-              seleccionado ? Icons.check_rounded : Icons.medication_outlined,
-              color: seleccionado && !_oscuro ? Colors.white : Paleta.marino,
+              seleccionado
+                  ? Icons.check_rounded
+                  : Icons.medication_outlined,
+              color: Paleta.marino,
               size: 22,
             ),
           ),
@@ -881,7 +884,11 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
           ),
           trailing: seleccionado
               ? const Icon(Icons.check_circle_rounded, color: Paleta.lima)
-              : Icon(Icons.circle_outlined, color: _secundario, size: 20),
+              : Icon(
+                  Icons.circle_outlined,
+                  color: _secundario,
+                  size: 20,
+                ),
         ),
       ),
     );
@@ -904,7 +911,11 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
       ),
       child: Row(
         children: [
-          const Icon(Icons.medication_outlined, color: Paleta.lima, size: 25),
+          const Icon(
+            Icons.medication_outlined,
+            color: Paleta.lima,
+            size: 25,
+          ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -930,7 +941,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
             ),
           ),
           IconButton(
-            tooltip: 'Quitar selecciÃƒÆ’Ã‚Â³n',
+            tooltip: 'Quitar selección',
             onPressed: () => setState(() => _med = null),
             icon: Icon(Icons.close_rounded, color: _secundario),
           ),
@@ -946,7 +957,9 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
       width: double.infinity,
       child: disponible
           ? FilledButton.icon(
-              onPressed: habilitado ? () => _enviarDisponibilidad(true) : null,
+              onPressed: habilitado
+                  ? () => _enviarDisponibilidad(true)
+                  : null,
               icon: _enviando
                   ? const SizedBox(
                       width: 20,
@@ -957,7 +970,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
                       ),
                     )
                   : const Icon(Icons.check_circle_outline_rounded),
-              label: Text(_enviando ? 'Enviando...' : 'SÃƒÆ’Ã‚Â­ hay'),
+              label: Text(_enviando ? 'Enviando...' : 'Sí hay'),
               style: FilledButton.styleFrom(
                 backgroundColor: Paleta.lima,
                 foregroundColor: Paleta.marino,
@@ -972,7 +985,9 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
               ),
             )
           : OutlinedButton.icon(
-              onPressed: habilitado ? () => _enviarDisponibilidad(false) : null,
+              onPressed: habilitado
+                  ? () => _enviarDisponibilidad(false)
+                  : null,
               icon: const Icon(Icons.cancel_outlined),
               label: const Text('No hay'),
               style: OutlinedButton.styleFrom(
@@ -1071,16 +1086,18 @@ class _OpcionTipo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fondo = seleccionado
-        ? (oscuro ? Paleta.lima : Paleta.marino)
+        ? Paleta.lima
         : (oscuro ? Paleta.carbonTarjeta : Colors.white);
 
     final frente = seleccionado
-        ? (oscuro ? Paleta.marino : Colors.white)
+        ? Paleta.marino
         : (oscuro ? Paleta.carbonTexto : Paleta.marino);
 
     final borde = seleccionado
-        ? (oscuro ? Paleta.lima : Paleta.marino)
-        : (oscuro ? Paleta.carbonLinea : Paleta.marino.withValues(alpha: 0.13));
+        ? Paleta.lima
+        : (oscuro
+            ? Paleta.carbonLinea
+            : Paleta.marino.withValues(alpha: 0.13));
 
     return Material(
       color: fondo,
@@ -1109,24 +1126,20 @@ class _OpcionTipo extends StatelessWidget {
                       height: 43,
                       decoration: BoxDecoration(
                         color: seleccionado
-                            ? (oscuro
-                                  ? Paleta.marino.withValues(alpha: 0.10)
-                                  : Colors.white.withValues(alpha: 0.14))
+                            ? Paleta.marino.withValues(alpha: 0.09)
                             : Paleta.lima.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(13),
                       ),
                       child: Icon(
                         icono,
                         size: 24,
-                        color: seleccionado
-                            ? (oscuro ? Paleta.marino : Colors.white)
-                            : Paleta.lima,
+                        color: seleccionado ? Paleta.marino : Paleta.lima,
                       ),
                     ),
                     if (seleccionado)
-                      Icon(
+                      const Icon(
                         Icons.check_circle_rounded,
-                        color: oscuro ? Paleta.marino : Colors.white,
+                        color: Paleta.marino,
                         size: 22,
                       ),
                   ],
@@ -1177,8 +1190,7 @@ class _MensajeError extends StatelessWidget {
   }
 }
 
-/// Escamas irregulares distribuidas en los laterales.
-/// Conserva el mismo patrÃƒÆ’Ã‚Â³n orgÃƒÆ’Ã‚Â¡nico usado en MedicamentosSedeScreen.
+//escamas
 class _EscamasPainter extends CustomPainter {
   final Color color;
   final double opacidad;
@@ -1262,9 +1274,8 @@ class _EscamasPainter extends CustomPainter {
 
         for (int lado = 0; lado < lados; lado++) {
           final angulo = giroPunto + lado * math.pi * 2 / lados;
-          final irregularidad = lados == 4
-              ? 1.0
-              : 0.74 + _random(seed * 53 + lado) * 0.40;
+          final irregularidad =
+              lados == 4 ? 1.0 : 0.74 + _random(seed * 53 + lado) * 0.40;
           final punto = Offset(
             centroPunto.dx + math.cos(angulo) * rad * irregularidad,
             centroPunto.dy + math.sin(angulo) * rad * irregularidad,
@@ -1290,13 +1301,7 @@ class _EscamasPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _EscamasPainter oldDelegate) {
-    return oldDelegate.color != color ||
-        oldDelegate.opacidad != opacidad ||
-        oldDelegate.centro != centro ||
-        oldDelegate.radioX != radioX ||
-        oldDelegate.radioY != radioY ||
-        oldDelegate.escala != escala ||
-        oldDelegate.semilla != semilla ||
-        oldDelegate.giro != giro;
+    return oldDelegate.color != color ||oldDelegate.opacidad != opacidad || oldDelegate.centro != centro || oldDelegate.radioX != radioX ||
+        oldDelegate.radioY != radioY || oldDelegate.escala != escala || oldDelegate.semilla != semilla || oldDelegate.giro != giro;
   }
 }

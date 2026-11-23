@@ -1,3 +1,5 @@
+// Pantalla que confirma el envio exitoso de un reporte
+// Muestra un mensaje de agradecimiento, la sede reportada y permite regresar a la pantalla de información de la sede
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';

@@ -1,3 +1,6 @@
+// Pantalla que muestra los reportes registrados de una sede
+// Permite consultar las categorias disponibles, revisar la cantidad de reportes y visualizar los detalles de cada situacion informada
+// Incluye navegacion por categorias y estados de carga y error
 
 import 'dart:math' as math;
 
@@ -235,12 +238,8 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
               ),
             ),
             const SizedBox(height: 6),
-            Text(
-              'Selecciona una categoría para consultar los reportes de esta sede.',
-              style: TextStyle(
-                color: _secundario,
-                fontSize: 15,
-                height: 1.45,
+            Text('Selecciona una categoría para consultar los reportes de esta sede.',
+              style: TextStyle(color: _secundario,fontSize: 15, height: 1.45,
               ),
             ),
             const SizedBox(height: 19),
@@ -261,11 +260,8 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
                   const Icon(Icons.bar_chart_rounded, color: Paleta.lima),
                   const SizedBox(width: 10),
                   Expanded(
-                    child: Text(
-                      'Reportes registrados',
-                      style: TextStyle(
-                        color: _texto,
-                        fontWeight: FontWeight.w700,
+                    child: Text('Reportes registrados',
+                      style: TextStyle(color: _texto, fontWeight: FontWeight.w700,
                       ),
                     ),
                   ),
@@ -443,21 +439,14 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
                               ),
                             ),
                             const SizedBox(height: 16),
-                            Text(
-                              'Aún no hay reportes',
-                              style: TextStyle(
-                                color: _texto,
-                                fontSize: 20,
-                                fontWeight: FontWeight.w800,
+                            Text('Aún no hay reportes',
+                              style: TextStyle(color: _texto,fontSize: 20,fontWeight: FontWeight.w800,
                               ),
                               textAlign: TextAlign.center,
                             ),
                             const SizedBox(height: 7),
-                            Text(
-                              'Cuando alguien comparta información de esta categoría, aparecerá aquí.',
-                              style: TextStyle(
-                                color: _secundario,
-                                height: 1.45,
+                            Text('Cuando alguien comparta información de esta categoría, aparecerá aquí.',
+                              style: TextStyle(color: _secundario, height: 1.45,
                               ),
                               textAlign: TextAlign.center,
                             ),
@@ -710,7 +699,7 @@ class _ItemReporte extends StatelessWidget {
   }
 }
 
-/// Mismo algoritmo de escamas de MedicamentosSedeScreen.
+//escamas
 class _EscamasPainter extends CustomPainter {
   final Color color;
   final double opacidad;
@@ -821,13 +810,7 @@ class _EscamasPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _EscamasPainter oldDelegate) {
-    return oldDelegate.color != color ||
-        oldDelegate.opacidad != opacidad ||
-        oldDelegate.centro != centro ||
-        oldDelegate.radioX != radioX ||
-        oldDelegate.radioY != radioY ||
-        oldDelegate.escala != escala ||
-        oldDelegate.semilla != semilla ||
-        oldDelegate.giro != giro;
+    return oldDelegate.color != color || oldDelegate.opacidad != opacidad || oldDelegate.centro != centro || oldDelegate.radioX != radioX ||
+        oldDelegate.radioY != radioY || oldDelegate.escala != escala || oldDelegate.semilla != semilla || oldDelegate.giro != giro;
   }
 }

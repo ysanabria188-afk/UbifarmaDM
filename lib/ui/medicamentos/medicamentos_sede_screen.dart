@@ -1,3 +1,7 @@
+﻿// Pantalla que muestra el catalogo de medicamentos de una sede
+// Permite consultar la disponibilidad, buscar medicamentos y filtrar los resultados según su estado
+// Incluye indicadores de disponibilidad y resumen del catalogo
+
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -236,7 +240,7 @@ class _MedicamentosSedeScreenState extends State<MedicamentosSedeScreen> {
             ),
             const SizedBox(height: 7),
             Text(
-              'Comprueba tu conexiÃ³n e intÃ©ntalo nuevamente mÃ¡s tarde.',
+              'Comprueba tu conexión e intántalo nuevamente más tarde.',
               style: GoogleFonts.atkinsonHyperlegible(
                 color: _secundario,
                 fontSize: 15,
@@ -361,7 +365,7 @@ class _MedicamentosSedeScreenState extends State<MedicamentosSedeScreen> {
         ),
         suffixIcon: _busqueda.isNotEmpty
             ? IconButton(
-                tooltip: 'Limpiar bÃºsqueda',
+                tooltip: 'Limpiar búsqueda',
                 onPressed: () {
                   _busquedaController.clear();
                   setState(() => _busqueda = '');
@@ -432,7 +436,7 @@ class _MedicamentosSedeScreenState extends State<MedicamentosSedeScreen> {
 
   Widget _tituloSeccion() {
     return Text(
-      'CatÃ¡logo de medicamentos',
+      'Cálogo de medicamentos',
       style: GoogleFonts.oswald(
         color: _texto,
         fontSize: 24,
@@ -514,7 +518,7 @@ class _MedicamentosSedeScreenState extends State<MedicamentosSedeScreen> {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              'InformaciÃ³n colaborativa. Si no hay reportes, se muestra como disponible. Confirma con la sede antes de ir.',
+              'Información colaborativa. Si no hay reportes, se muestra como disponible. Confirma con la sede antes de ir.',
               style: GoogleFonts.atkinsonHyperlegible(
                 color: _texto,
                 fontSize: 13,
@@ -531,16 +535,16 @@ class _MedicamentosSedeScreenState extends State<MedicamentosSedeScreen> {
     final texto = _busqueda.trim();
 
     final titulo = catalogoVacio
-        ? 'AÃºn no hay medicamentos'
+        ? 'Aún no hay medicamentos'
         : texto.isNotEmpty
         ? 'No encontramos resultados'
         : 'No hay medicamentos con este filtro';
 
     final descripcion = catalogoVacio
-        ? 'Los medicamentos aparecerÃ¡n aquÃ­ cuando estÃ©n disponibles en el catÃ¡logo.'
+        ? 'Los medicamentos aparecerán aquí­ cuando estén disponibles en el catálogo.'
         : texto.isNotEmpty
         ? 'No encontramos "$texto". Prueba con otro nombre.'
-        : 'Prueba seleccionando otra categorÃ­a de disponibilidad.';
+        : 'Prueba seleccionando otra categoría de disponibilidad.';
 
     return Center(
       child: Padding(
@@ -630,10 +634,7 @@ class _MedicamentosSedeScreenState extends State<MedicamentosSedeScreen> {
                   ),
                 ),
                 const SizedBox(height: 4),
-                Text(
-                  d == null
-                      ? 'Disponible Â· sin reportes todavÃ­a'
-                      : '${hay ? 'Disponible' : 'No disponible'} Â· ${d.fechaTexto}',
+                Text(d == null ? 'Disponible · sin reportes todavía' : '${hay ? 'Disponible' : 'No disponible'} Â· ${d.fechaTexto}',
                   style: GoogleFonts.atkinsonHyperlegible(
                     color: _secundario,
                     fontSize: 13,
@@ -651,7 +652,7 @@ class _MedicamentosSedeScreenState extends State<MedicamentosSedeScreen> {
               border: Border.all(color: colorEstado.withValues(alpha: 0.7)),
             ),
             child: Text(
-              hay ? 'SÃ­ hay' : 'No hay',
+              hay ? 'Sí hay' : 'No hay',
               style: GoogleFonts.oswald(
                 color: colorEstado,
                 fontSize: 13,
@@ -722,8 +723,7 @@ class _DatoResumen extends StatelessWidget {
   }
 }
 
-/// Mismas escamas del resto de pantallas, con centro y radios libres para
-/// colocarlas en los laterales.
+///escamas
 class _EscamasPainter extends CustomPainter {
   final Color color;
   final double opacidad;

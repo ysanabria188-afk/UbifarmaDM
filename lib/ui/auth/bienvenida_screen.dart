@@ -1,3 +1,6 @@
+﻿// Pantalla de bienvenida
+// Presenta las principales funcionalidades de la aplicación y permite al usuario acceder a la pantalla de inicio de sesion
+// Se adapta a dispositivos moviles y escritorio, y admite los temas claro y oscuro
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -92,7 +95,7 @@ class BienvenidaScreen extends StatelessWidget {
                             ),
                             SizedBox(height: escritorio ? 26 : 18),
                             Text(
-                              'Â¡Bienvenido a UbiFarma!',
+                              '¡Bienvenido a UbiFarma!',
                               textAlign: TextAlign.center,
                               style: GoogleFonts.oswald(
                                 color: texto,
@@ -102,7 +105,7 @@ class BienvenidaScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 12),
                             Text(
-                              'Conoce cÃ³mo estÃ¡ tu sede antes de salir de casa.',
+                              'Conoce cómo está tu sede antes de salir de casa.',
                               textAlign: TextAlign.center,
                               style: GoogleFonts.atkinsonHyperlegible(
                                 color: secundario,
@@ -112,21 +115,21 @@ class BienvenidaScreen extends StatelessWidget {
                             SizedBox(height: escritorio ? 34 : 24),
                             _Beneficio(
                               icono: Icons.access_time_rounded,
-                              texto: 'Consulta el estado de la atenciÃ³n y los tiempos de espera en cada sede.',
+                              texto: 'Consulta el estado de la atención y los tiempos de espera en cada sede.',
                               oscuro: oscuro,
                               escritorio: escritorio,
                             ),
                             SizedBox(height: escritorio ? 16 : 12),
                             _Beneficio(
                               icono: Icons.medication_outlined,
-                              texto: 'Verifica quÃ© medicamentos estÃ¡n disponibles y cuÃ¡les presentan faltantes.',
+                              texto: 'Verifica qué medicamentos están disponibles y cuáles presentan faltantes.',
                               oscuro: oscuro,
                               escritorio: escritorio,
                             ),
                             SizedBox(height: escritorio ? 16 : 12),
                             _Beneficio(
                               icono: Icons.groups_outlined,
-                              texto: 'Comparte tu experiencia y contribuye a mejorar la atenciÃ³n de la comunidad.',
+                              texto: 'Comparte tu experiencia y contribuye a mejorar la atención de la comunidad.',
                               oscuro: oscuro,
                               escritorio: escritorio,
                             ),

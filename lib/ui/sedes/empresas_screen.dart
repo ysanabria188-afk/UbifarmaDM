@@ -1,3 +1,6 @@
+// Pantalla principal de seleccion de empresas farmaceuticas
+// Permite acceder a las sedes disponibles de Audifarma y Cruz Verde
+
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -11,9 +14,8 @@ class EmpresasScreen extends StatelessWidget {
 
   void _mostrarProximamente(BuildContext context, bool oscuro) {
     final texto = oscuro ? Paleta.carbonTexto : Paleta.marino;
-    final secundario = oscuro
-        ? Paleta.carbonTextoSecundario
-        : Paleta.textoSecundario;
+    final secundario =
+        oscuro ? Paleta.carbonTextoSecundario : Paleta.textoSecundario;
 
     showDialog<void>(
       context: context,
@@ -44,7 +46,7 @@ class EmpresasScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 14),
                 Text(
-                  'Â¡Pronto traeremos\nmÃ¡s sedes!',
+                  '¡Pronto traeremos\nmás sedes!',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.oswald(
                     color: texto,
@@ -55,7 +57,7 @@ class EmpresasScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 14),
                 Text(
-                  'Estamos sumando nuevos puntos de atenciÃ³n para que encuentres tu farmacia mÃ¡s cerca.',
+                  'Estamos sumando nuevos puntos de atención para que encuentres tu farmacia más cerca.',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.atkinsonHyperlegible(
                     color: secundario,
@@ -75,9 +77,8 @@ class EmpresasScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final oscuro = Theme.of(context).brightness == Brightness.dark;
     final texto = oscuro ? Paleta.carbonTexto : Paleta.marino;
-    final secundario = oscuro
-        ? Paleta.carbonTextoSecundario
-        : Paleta.textoSecundario;
+    final secundario =
+        oscuro ? Paleta.carbonTextoSecundario : Paleta.textoSecundario;
     final fondo = oscuro ? Paleta.carbonFondo : Paleta.crema;
 
     return Scaffold(
@@ -99,9 +100,7 @@ class EmpresasScreen extends StatelessWidget {
                   child: IgnorePointer(
                     child: CustomPaint(
                       painter: _EscamasPainter(
-                        color: oscuro
-                            ? Paleta.escamasOscuro
-                            : Paleta.escamasClaro,
+                        color: Paleta.lima,
                         opacidad: 0.20,
                         centro: Offset(-ancho * 0.02, alto * 0.38),
                         radioX: radioX,
@@ -116,9 +115,7 @@ class EmpresasScreen extends StatelessWidget {
                   child: IgnorePointer(
                     child: CustomPaint(
                       painter: _EscamasPainter(
-                        color: oscuro
-                            ? Paleta.escamasOscuro
-                            : Paleta.escamasClaro,
+                        color: Paleta.lima,
                         opacidad: 0.20,
                         centro: Offset(ancho * 1.02, alto * 0.73),
                         radioX: radioX,
@@ -179,7 +176,7 @@ class EmpresasScreen extends StatelessWidget {
                             ),
                             SizedBox(height: escritorio ? 28 : 18),
                             Text(
-                              'Â¡Encuentra lo que necesitas!',
+                              '¡Encuentra lo que necesitas!',
                               style: GoogleFonts.oswald(
                                 color: texto,
                                 fontSize: escritorio ? 34 : 26,
@@ -247,7 +244,7 @@ class EmpresasScreen extends StatelessWidget {
                   bottom: 20,
                   child: Semantics(
                     button: true,
-                    label: 'MÃ¡s sedes prÃ³ximamente',
+                    label: 'Más sedes próximamente',
                     child: Material(
                       color: Paleta.lima,
                       borderRadius: BorderRadius.circular(16),
@@ -291,9 +288,8 @@ class _EmpresaCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final oscuro = Theme.of(context).brightness == Brightness.dark;
     final texto = oscuro ? Paleta.carbonTexto : Paleta.marino;
-    final borde = oscuro
-        ? Paleta.carbonLinea
-        : Paleta.marino.withValues(alpha: 0.12);
+    final borde =
+        oscuro ? Paleta.carbonLinea : Paleta.marino.withValues(alpha: 0.12);
 
     return Semantics(
       button: true,
@@ -314,7 +310,10 @@ class _EmpresaCard extends StatelessWidget {
             ),
           ),
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 20,
+              vertical: 24,
+            ),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: borde),
@@ -352,6 +351,8 @@ class _EmpresaCard extends StatelessWidget {
     );
   }
 }
+
+//escamas
 
 class _EscamasPainter extends CustomPainter {
   final Color color;
@@ -436,9 +437,8 @@ class _EscamasPainter extends CustomPainter {
 
         for (int lado = 0; lado < lados; lado++) {
           final angulo = giroPunto + lado * math.pi * 2 / lados;
-          final irregularidad = lados == 4
-              ? 1.0
-              : 0.74 + _random(seed * 53 + lado) * 0.40;
+          final irregularidad =
+              lados == 4 ? 1.0 : 0.74 + _random(seed * 53 + lado) * 0.40;
           final punto = Offset(
             centroPunto.dx + math.cos(angulo) * rad * irregularidad,
             centroPunto.dy + math.sin(angulo) * rad * irregularidad,
@@ -464,13 +464,7 @@ class _EscamasPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _EscamasPainter oldDelegate) {
-    return oldDelegate.color != color ||
-        oldDelegate.opacidad != opacidad ||
-        oldDelegate.centro != centro ||
-        oldDelegate.radioX != radioX ||
-        oldDelegate.radioY != radioY ||
-        oldDelegate.escala != escala ||
-        oldDelegate.semilla != semilla ||
-        oldDelegate.giro != giro;
+    return oldDelegate.color != color || oldDelegate.opacidad != opacidad || oldDelegate.centro != centro || oldDelegate.radioX != radioX ||
+        oldDelegate.radioY != radioY || oldDelegate.escala != escala || oldDelegate.semilla != semilla || oldDelegate.giro != giro;
   }
 }

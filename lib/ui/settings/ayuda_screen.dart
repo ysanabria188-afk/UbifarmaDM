@@ -1,3 +1,6 @@
+// Pantalla de ayuda
+// Presenta respuestas a preguntas frecuentes sobre el funcionamiento de la app, los reportes, la cuenta y las opciones de apariencia
+
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
@@ -10,28 +13,28 @@ class AyudaScreen extends StatelessWidget {
 
   static const _preguntas = [
     (
-      'Â¿QuÃ© es UbiFarma?',
-      'Es una app comunitaria donde las personas reportan cÃ³mo estÃ¡ cada sede de entrega de medicamentos: si estÃ¡ llena, demorada o con faltantes.',
+      '¿Qué es UbiFarma?',
+      'Es una app comunitaria donde las personas reportan cómo está cada sede de entrega de medicamentos: si está llena, demorada o con faltantes.',
     ),
     (
-      'Â¿CÃ³mo reporto una sede?',
-      'Entra a una sede, pulsa "Reportar", elige una opciÃ³n y envÃ­a. Si hay faltante de medicamento o una queja, cuÃ©ntanos el detalle.',
+      '¿Cómo reporto una sede?',
+      'Entra a una sede, pulsa "Reportar", elige una opción y envía. Si hay faltante de medicamento o una queja, cuéntanos el detalle.',
     ),
     (
-      'Â¿CÃ³mo se calcula el estado de una sede?',
-      'Con los reportes recientes de la comunidad. El estado se reinicia cada dÃ­a para que la informaciÃ³n no quede desactualizada.',
+      '¿Cómo se calcula el estado de una sede?',
+      'Con los reportes recientes de la comunidad. El estado se reinicia cada día para que la información no quede desactualizada.',
     ),
     (
-      'Â¿QuÃ© datos personales usa la app?',
-      'Tu correo y tu nombre para identificar tus reportes. No pedimos ni mostramos datos clÃ­nicos ni fÃ³rmulas mÃ©dicas.',
+      '¿Qué datos personales usa la app?',
+      'Tu correo y tu nombre para identificar tus reportes. No pedimos ni mostramos datos clínicos ni fórmulas médicas.',
     ),
     (
-      'Â¿CÃ³mo cambio el tamaÃ±o de letra o el tema?',
-      'En Perfil, secciÃ³n Apariencia. Tus ajustes se guardan en este dispositivo.',
+      '¿Cómo cambio el tamaño de letra o el tema?',
+      'En Perfil, sección Apariencia. Tus ajustes se guardan en este dispositivo.',
     ),
     (
-      'Â¿CÃ³mo elimino mi cuenta?',
-      'En Perfil, secciÃ³n Cuenta, pulsa "Eliminar cuenta". Si hace mucho no inicias sesiÃ³n, la app te pedirÃ¡ entrar de nuevo antes de borrarla.',
+      '¿Cómo elimino mi cuenta?',
+      'En Perfil, sección Cuenta, pulsa "Eliminar cuenta". Si hace mucho no inicias sesión, la app te pedirá entrar de nuevo antes de borrarla.',
     ),
   ];
 
@@ -45,7 +48,7 @@ class AyudaScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: c.surface,
       appBar: AppBar(
-        title: const Text('Â¿CÃ³mo funciona?'),
+        title: const Text('¿Cómo funciona?'),
         backgroundColor: c.surface.withValues(alpha: 0.94),
         elevation: 0,
         scrolledUnderElevation: 0,
@@ -72,11 +75,12 @@ class AyudaScreen extends StatelessWidget {
                       Positioned.fill(
                         child: CustomPaint(
                           painter: _EscamasPainter(
-                            color: oscuro
-                                ? Paleta.escamasOscuro
-                                : Paleta.escamasClaro,
+                            color: Paleta.lima,
                             opacidad: 0.20,
-                            centro: Offset(panelW * -0.02, panelH * 0.38),
+                            centro: Offset(
+                              panelW * -0.02,
+                              panelH * 0.38,
+                            ),
                             radioX: panelW * 0.42,
                             radioY: panelH * 0.19,
                             escala: (panelW / 390 * 0.62)
@@ -89,11 +93,12 @@ class AyudaScreen extends StatelessWidget {
                       Positioned.fill(
                         child: CustomPaint(
                           painter: _EscamasPainter(
-                            color: oscuro
-                                ? Paleta.escamasOscuro
-                                : Paleta.escamasClaro,
+                            color: Paleta.lima,
                             opacidad: 0.20,
-                            centro: Offset(panelW * 1.02, panelH * 0.73),
+                            centro: Offset(
+                              panelW * 1.02,
+                              panelH * 0.73,
+                            ),
                             radioX: panelW * 0.42,
                             radioY: panelH * 0.19,
                             escala: (panelW / 390 * 0.62)
@@ -120,7 +125,7 @@ class AyudaScreen extends StatelessWidget {
                       35,
                     ),
                     children: [
-                      // PresentaciÃ³n.
+                      // Presentación.
                       Container(
                         padding: EdgeInsets.all(escritorio ? 28 : 21),
                         decoration: BoxDecoration(
@@ -159,7 +164,7 @@ class AyudaScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 19),
                             Text(
-                              'Estamos aquÃ­ para ayudarte',
+                              'Estamos aquí para ayudarte',
                               style: t.headlineSmall?.copyWith(
                                 fontWeight: FontWeight.w800,
                                 color: c.onSurface,
@@ -167,7 +172,9 @@ class AyudaScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 9),
                             ConstrainedBox(
-                              constraints: const BoxConstraints(maxWidth: 720),
+                              constraints: const BoxConstraints(
+                                maxWidth: 720,
+                              ),
                               child: Text(
                                 'Encuentra respuestas sobre el funcionamiento de UbiFarma, los reportes y las opciones de tu cuenta.',
                                 style: t.bodyLarge?.copyWith(
@@ -227,7 +234,9 @@ class AyudaScreen extends StatelessWidget {
                               border: Border.all(
                                 color: oscuro
                                     ? Paleta.carbonLinea
-                                    : c.outlineVariant.withValues(alpha: 0.65),
+                                    : c.outlineVariant.withValues(
+                                        alpha: 0.65,
+                                      ),
                               ),
                             ),
                             child: Theme(
@@ -252,7 +261,9 @@ class AyudaScreen extends StatelessWidget {
                                   height: 38,
                                   alignment: Alignment.center,
                                   decoration: BoxDecoration(
-                                    color: Paleta.lima.withValues(alpha: 0.13),
+                                    color: Paleta.lima.withValues(
+                                      alpha: 0.13,
+                                    ),
                                     borderRadius: BorderRadius.circular(12),
                                   ),
                                   child: Text(
@@ -318,7 +329,7 @@ class AyudaScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 9),
                             Text(
-                              'UbiFarma Â· versiÃ³n 0.1.0',
+                              'UbiFarma · versión 0.1.0',
                               style: t.bodySmall?.copyWith(
                                 color: c.onSurfaceVariant,
                                 fontWeight: FontWeight.w700,
@@ -326,7 +337,7 @@ class AyudaScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 5),
                             Text(
-                              'InformaciÃ³n clara, comunidad informada.',
+                              'Información clara, comunidad informada.',
                               style: t.bodySmall?.copyWith(
                                 color: c.onSurfaceVariant.withValues(
                                   alpha: 0.75,
@@ -349,9 +360,7 @@ class AyudaScreen extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------
-// PINTOR DE ESCAMAS
-// ---------------------------------------------------------
+//escamas
 
 class _EscamasPainter extends CustomPainter {
   final Color color;
@@ -405,7 +414,8 @@ class _EscamasPainter extends CustomPainter {
         var px = rx * factor;
         var py = ry * factor;
 
-        final desorden = paso * (0.30 + 0.15 * (1 - t0.clamp(0.0, 1.0)));
+        final desorden =
+            paso * (0.30 + 0.15 * (1 - t0.clamp(0.0, 1.0)));
 
         px += (_random(seed + 5) - 0.5) * desorden;
         py += (_random(seed + 9) - 0.5) * desorden;
@@ -414,7 +424,9 @@ class _EscamasPainter extends CustomPainter {
         final dy = py / radioY;
 
         final ondulacion =
-            0.08 * math.sin(dx * 5.1 + 1.3) * math.sin(dy * 4.3 + 0.4);
+            0.08 *
+            math.sin(dx * 5.1 + 1.3) *
+            math.sin(dy * 4.3 + 0.4);
 
         final t = math.sqrt(dx * dx + dy * dy) + ondulacion;
 
@@ -425,7 +437,10 @@ class _EscamasPainter extends CustomPainter {
 
         if (rad < 1.0 * escala) continue;
 
-        final centroPunto = Offset(centro.dx + px, centro.dy + py);
+        final centroPunto = Offset(
+          centro.dx + px,
+          centro.dy + py,
+        );
 
         if (centroPunto.dx < -20 ||
             centroPunto.dx > size.width + 20 ||
@@ -448,8 +463,10 @@ class _EscamasPainter extends CustomPainter {
               : 0.74 + _random(seed * 53 + lado) * 0.40;
 
           final punto = Offset(
-            centroPunto.dx + math.cos(angulo) * rad * irregularidad,
-            centroPunto.dy + math.sin(angulo) * rad * irregularidad,
+            centroPunto.dx +
+                math.cos(angulo) * rad * irregularidad,
+            centroPunto.dy +
+                math.sin(angulo) * rad * irregularidad,
           );
 
           if (lado == 0) {
@@ -474,13 +491,7 @@ class _EscamasPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _EscamasPainter oldDelegate) {
-    return oldDelegate.color != color ||
-        oldDelegate.opacidad != opacidad ||
-        oldDelegate.centro != centro ||
-        oldDelegate.radioX != radioX ||
-        oldDelegate.radioY != radioY ||
-        oldDelegate.escala != escala ||
-        oldDelegate.semilla != semilla ||
-        oldDelegate.giro != giro;
+    return oldDelegate.color != color || oldDelegate.opacidad != opacidad || oldDelegate.centro != centro || oldDelegate.radioX != radioX ||
+        oldDelegate.radioY != radioY || oldDelegate.escala != escala || oldDelegate.semilla != semilla || oldDelegate.giro != giro;
   }
 }

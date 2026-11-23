@@ -1,3 +1,6 @@
+// Pestaña que muestra el listado de sedes disponibles
+// Permite buscar establecimientos por nombre o empresa gestora, filtrar los resultados segun su estado y consultar su informacion
+
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
@@ -27,13 +30,13 @@ class _SedesTabState extends State<SedesTab> {
   };
 
   String _ultimoReporte(Sede s) {
-    if (s.reportes.isEmpty) return 'Sin reportes todavÃ­a';
+    if (s.reportes.isEmpty) return 'Sin reportes todavía';
 
     final f = s.reportes
         .map((r) => r.fecha)
         .reduce((a, b) => a.isAfter(b) ? a : b);
 
-    return 'Ãšltimo reporte ${hace(f)}';
+    return 'Último reporte ${hace(f)}';
   }
 
   @override
@@ -83,11 +86,12 @@ class _SedesTabState extends State<SedesTab> {
                       Positioned.fill(
                         child: CustomPaint(
                           painter: _EscamasPainter(
-                            color: oscuro
-                                ? Paleta.escamasOscuro
-                                : Paleta.escamasClaro,
+                            color: Paleta.lima,
                             opacidad: 0.20,
-                            centro: Offset(panelW * -0.02, panelH * 0.38),
+                            centro: Offset(
+                              panelW * -0.02,
+                              panelH * 0.38,
+                            ),
                             radioX: panelW * 0.42,
                             radioY: panelH * 0.19,
                             escala: (panelW / 390 * 0.62)
@@ -100,11 +104,12 @@ class _SedesTabState extends State<SedesTab> {
                       Positioned.fill(
                         child: CustomPaint(
                           painter: _EscamasPainter(
-                            color: oscuro
-                                ? Paleta.escamasOscuro
-                                : Paleta.escamasClaro,
+                            color: Paleta.lima,
                             opacidad: 0.20,
-                            centro: Offset(panelW * 1.02, panelH * 0.73),
+                            centro: Offset(
+                              panelW * 1.02,
+                              panelH * 0.73,
+                            ),
                             radioX: panelW * 0.42,
                             radioY: panelH * 0.19,
                             escala: (panelW / 390 * 0.62)
@@ -144,7 +149,7 @@ class _SedesTabState extends State<SedesTab> {
                         const SizedBox(height: 7),
 
                         Text(
-                          'Consulta su estado y la informaciÃ³n mÃ¡s reciente.',
+                          'Consulta su estado y la información más reciente.',
                           style: t.bodyMedium?.copyWith(
                             color: c.onSurfaceVariant,
                             height: 1.5,
@@ -211,7 +216,9 @@ class _SedesTabState extends State<SedesTab> {
                                           ),
                                   ),
                                   labelStyle: t.labelLarge?.copyWith(
-                                    color: sel ? Paleta.marino : c.onSurface,
+                                    color: sel
+                                        ? Paleta.marino
+                                        : c.onSurface,
                                     fontWeight: FontWeight.w700,
                                   ),
                                   padding: const EdgeInsets.symmetric(
@@ -382,7 +389,9 @@ class _TarjetaSede extends StatelessWidget {
                     Expanded(
                       child: Text(
                         sede.horario,
-                        style: t.bodySmall?.copyWith(color: c.onSurfaceVariant),
+                        style: t.bodySmall?.copyWith(
+                          color: c.onSurfaceVariant,
+                        ),
                       ),
                     ),
                   ],
@@ -408,7 +417,9 @@ class _TarjetaSede extends StatelessWidget {
                     Expanded(
                       child: Text(
                         ultimoReporte,
-                        style: t.bodySmall?.copyWith(color: c.onSurfaceVariant),
+                        style: t.bodySmall?.copyWith(
+                          color: c.onSurfaceVariant,
+                        ),
                       ),
                     ),
                     Icon(
@@ -428,7 +439,7 @@ class _TarjetaSede extends StatelessWidget {
 }
 
 // ---------------------------------------------------------
-// ESTADO VACÃO
+// ESTADO VACÍO
 // ---------------------------------------------------------
 
 class _SinResultados extends StatelessWidget {
@@ -485,7 +496,7 @@ class _SinResultados extends StatelessWidget {
             TextButton.icon(
               onPressed: onLimpiar,
               icon: const Icon(Icons.filter_alt_off_rounded),
-              label: const Text('Limpiar bÃºsqueda y filtros'),
+              label: const Text('Limpiar búsqueda y filtros'),
             ),
           ],
         ),
@@ -494,9 +505,7 @@ class _SinResultados extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------
-// PINTOR DE ESCAMAS
-// ---------------------------------------------------------
+//escamas
 
 class _EscamasPainter extends CustomPainter {
   final Color color;
@@ -551,7 +560,8 @@ class _EscamasPainter extends CustomPainter {
         var px = rx * factor;
         var py = ry * factor;
 
-        final desorden = paso * (0.30 + 0.15 * (1 - t0.clamp(0.0, 1.0)));
+        final desorden =
+            paso * (0.30 + 0.15 * (1 - t0.clamp(0.0, 1.0)));
 
         px += (_random(seed + 5) - 0.5) * desorden;
         py += (_random(seed + 9) - 0.5) * desorden;
@@ -560,7 +570,9 @@ class _EscamasPainter extends CustomPainter {
         final dy = py / radioY;
 
         final ondulacion =
-            0.08 * math.sin(dx * 5.1 + 1.3) * math.sin(dy * 4.3 + 0.4);
+            0.08 *
+            math.sin(dx * 5.1 + 1.3) *
+            math.sin(dy * 4.3 + 0.4);
 
         final t = math.sqrt(dx * dx + dy * dy) + ondulacion;
 
@@ -571,7 +583,10 @@ class _EscamasPainter extends CustomPainter {
 
         if (rad < 1.0 * escala) continue;
 
-        final centroPunto = Offset(centro.dx + px, centro.dy + py);
+        final centroPunto = Offset(
+          centro.dx + px,
+          centro.dy + py,
+        );
 
         if (centroPunto.dx < -20 ||
             centroPunto.dx > size.width + 20 ||
@@ -594,8 +609,10 @@ class _EscamasPainter extends CustomPainter {
               : 0.74 + _random(seed * 53 + lado) * 0.40;
 
           final punto = Offset(
-            centroPunto.dx + math.cos(angulo) * rad * irregularidad,
-            centroPunto.dy + math.sin(angulo) * rad * irregularidad,
+            centroPunto.dx +
+                math.cos(angulo) * rad * irregularidad,
+            centroPunto.dy +
+                math.sin(angulo) * rad * irregularidad,
           );
 
           if (lado == 0) {
@@ -620,13 +637,7 @@ class _EscamasPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _EscamasPainter oldDelegate) {
-    return oldDelegate.color != color ||
-        oldDelegate.opacidad != opacidad ||
-        oldDelegate.centro != centro ||
-        oldDelegate.radioX != radioX ||
-        oldDelegate.radioY != radioY ||
-        oldDelegate.escala != escala ||
-        oldDelegate.semilla != semilla ||
-        oldDelegate.giro != giro;
+    return oldDelegate.color != color || oldDelegate.opacidad != opacidad || oldDelegate.centro != centro || oldDelegate.radioX != radioX ||
+        oldDelegate.radioY != radioY || oldDelegate.escala != escala || oldDelegate.semilla != semilla || oldDelegate.giro != giro;
   }
 }
