@@ -116,7 +116,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
 
   Future<void> _eliminarCuenta() async {
     final ok = await _confirmar(
-      'Â¿Eliminar tu cuenta?',
+      '¿Eliminar tu cuenta?',
       'Esta acción no se puede deshacer. Perderás el acceso con este correo.',
       'Eliminar',
     );
@@ -125,13 +125,10 @@ class _PerfilScreenState extends State<PerfilScreen> {
 
     final error = await AuthService.eliminarCuenta();
 
-    // Si saliÃ³ bien, main.dart vuelve automÃ¡ticamente a Bienvenida.
+  
     if (!mounted || error == null) return;
 
-    _aviso(
-      error == 'requires-recent-login'
-          ? 'Por seguridad, cierra sesión, vuelve a entrar y repite este paso.'
-          : 'No se pudo eliminar la cuenta ($error).',
+    _aviso(error == 'requires-recent-login' ? 'Por seguridad, cierra sesión, vuelve a entrar y repite este paso.': 'No se pudo eliminar la cuenta ($error).',
     );
   }
 
@@ -359,7 +356,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Tema de la aplicaciÃ³n',
+            'Tema de la aplicación',
             style: t.titleSmall?.copyWith(fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 13),
@@ -397,7 +394,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
           ),
           const SizedBox(height: 24),
           Text(
-            'TamaÃ±o de letra',
+            'Tamaño de letra',
             style: t.titleSmall?.copyWith(fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 13),
@@ -423,7 +420,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
           ),
           const SizedBox(height: 13),
           Text(
-            'Se suma al tamaÃ±o de letra de tu celular. Tus ajustes se guardan en este dispositivo.',
+            'Se suma al tamaño de letra de tu celular. Tus ajustes se guardan en este dispositivo.',
             style: t.bodySmall?.copyWith(
               color: c.onSurfaceVariant,
               height: 1.5,
@@ -585,29 +582,22 @@ class _PerfilScreenState extends State<PerfilScreen> {
                       35,
                     ),
                     children: [
-                      _encabezadoUsuario(context, nombre, correo, foto),
-
-                      _titulo('Cuenta', Icons.manage_accounts_outlined),
-                      _tarjeta(
+                      _encabezadoUsuario(context, nombre, correo, foto),_titulo('Cuenta', Icons.manage_accounts_outlined),_tarjeta(
                         child: Column(
-                          children: [
-                            _opcion(
+                          children: [_opcion(
                               icono: Icons.badge_outlined,
                               titulo: 'Cambiar nombre',
                               descripcion: 'Actualiza el nombre de tu perfil',
                               onTap: _cambiarNombre,
                             ),
-                            if (AuthService.conClave) ...[
-                              _separador(),
-                              _opcion(
+                            if (AuthService.conClave) ...[_separador(),_opcion(
                                 icono: Icons.lock_reset_rounded,
                                 titulo: 'Cambiar contraseña',
                                 descripcion: 'Recibe un enlace en tu correo',
                                 onTap: _cambiarClave,
                               ),
                             ],
-                            _separador(),
-                            _opcion(
+                            _separador(),_opcion(
                               icono: Icons.delete_outline_rounded,
                               titulo: 'Eliminar cuenta',
                               descripcion: 'Eliminar permanentemente tu acceso',
@@ -618,14 +608,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
                         ),
                       ),
 
-                      _titulo('Apariencia', Icons.palette_outlined),
-                      _apariencia(context),
-
-                      _titulo('Accesibilidad', Icons.accessibility_new_rounded),
-                      _accesibilidad(),
-
-                      _titulo('Ayuda', Icons.help_outline_rounded),
-                      _tarjeta(
+                      _titulo('Apariencia', Icons.palette_outlined),_apariencia(context),_titulo('Accesibilidad', Icons.accessibility_new_rounded),_accesibilidad(),_titulo('Ayuda', Icons.help_outline_rounded),_tarjeta(
                         child: _opcion(
                           icono: Icons.support_agent_outlined,
                           titulo: '¿Cómo funciona?',
@@ -657,7 +640,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
                       OutlinedButton.icon(
                         onPressed: _cerrarSesion,
                         icon: const Icon(Icons.logout_rounded),
-                        label: const Text('Cerrar sesiÃ³n'),
+                        label: const Text('Cerrar sesión'),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: errorColor,
                           side: BorderSide(
