@@ -73,14 +73,19 @@ class SedesEmpresaScreen extends StatefulWidget {
   final String empresa;
   final String nombreEmpresa;
 
-  const SedesEmpresaScreen({super.key,required this.empresa, required this.nombreEmpresa,});
+  const SedesEmpresaScreen({
+    super.key,
+    required this.empresa,
+    required this.nombreEmpresa,
+  });
 
   @override
   State<SedesEmpresaScreen> createState() => _SedesEmpresaScreenState();
 }
 
 class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
-  late Stream<List<Sede>> _stream; Timer? _reloj;
+  late Stream<List<Sede>> _stream;
+  Timer? _reloj;
 
   final _ctlBusqueda = TextEditingController();
 
@@ -94,11 +99,14 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
 
   Color get _texto => _oscuro ? Paleta.carbonTexto : Paleta.marino;
 
-  Color get _secundario => _oscuro ? Paleta.carbonTextoSecundario : Paleta.marino.withValues(alpha: 0.65);
+  Color get _secundario => _oscuro
+      ? Paleta.carbonTextoSecundario
+      : Paleta.marino.withValues(alpha: 0.65);
 
   Color get _colorTarjeta => _oscuro ? Paleta.carbonTarjeta : Colors.white;
 
-  Color get _linea => _oscuro ? Paleta.carbonLinea : Paleta.marino.withValues(alpha: 0.12);
+  Color get _linea =>
+      _oscuro ? Paleta.carbonLinea : Paleta.marino.withValues(alpha: 0.12);
 
   String _clave(Sede s) => '${widget.empresa}|${s.nombre}|${s.lat}|${s.lng}';
 
@@ -110,7 +118,10 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
 
     Favoritos.cargar();
 
-    _reloj = Timer.periodic(const Duration(minutes: 1), (_) { if (mounted && !_verMapa) { setState(() {});}
+    _reloj = Timer.periodic(const Duration(minutes: 1), (_) {
+      if (mounted && !_verMapa) {
+        setState(() {});
+      }
     });
   }
 
@@ -122,31 +133,52 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
   }
 
   void _reintentar() {
-    setState(() {_stream = SedesService().sedesPorEmpresa(widget.empresa);});
+    setState(() {
+      _stream = SedesService().sedesPorEmpresa(widget.empresa);
+    });
   }
 
-  Future<void> _actualizar() async {_reintentar();
+  Future<void> _actualizar() async {
+    _reintentar();
     await Future.delayed(const Duration(milliseconds: 800));
   }
 
-  void _quitarFiltros() {_ctlBusqueda.clear();
+  void _quitarFiltros() {
+    _ctlBusqueda.clear();
 
-    setState(() {_busqueda = '';_filtro = 'todas';});
+    setState(() {
+      _busqueda = '';
+      _filtro = 'todas';
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _fondo,appBar: AppBar(title: Text('Sedes ${widget.nombreEmpresa}',style: TextStyle(color: _texto, fontWeight: FontWeight.w800),),
+      backgroundColor: _fondo,
+      appBar: AppBar(
+        title: Text(
+          'Sedes ${widget.nombreEmpresa}',
+          style: TextStyle(color: _texto, fontWeight: FontWeight.w800),
+        ),
         backgroundColor: _fondo,
         foregroundColor: _texto,
         elevation: 0,
       ),
       body: LayoutBuilder(
-        builder: (context, constraints) {final ancho = constraints.maxWidth;final alto = constraints.maxHeight;
+        builder: (context, constraints) {
+          final ancho = constraints.maxWidth;
+          final alto = constraints.maxHeight;
 
-          return Stack(children: [Positioned.fill(child: IgnorePointer(child: CustomPaint(
-                    painter: _EscamasPainter(color: _oscuro ? Paleta.escamasOscuro : Paleta.escamasClaro,
+          return Stack(
+            children: [
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: CustomPaint(
+                    painter: _EscamasPainter(
+                      color: _oscuro
+                          ? Paleta.escamasOscuro
+                          : Paleta.escamasClaro,
                       opacidad: 0.20,
                       centro: Offset(-ancho * 0.02, alto * 0.38),
                       radioX: ancho * 0.42,
@@ -160,7 +192,10 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
               Positioned.fill(
                 child: IgnorePointer(
                   child: CustomPaint(
-                    painter: _EscamasPainter(color: _oscuro ? Paleta.escamasOscuro : Paleta.escamasClaro,
+                    painter: _EscamasPainter(
+                      color: _oscuro
+                          ? Paleta.escamasOscuro
+                          : Paleta.escamasClaro,
                       opacidad: 0.20,
                       centro: Offset(ancho * 1.02, alto * 0.73),
                       radioX: ancho * 0.42,
@@ -175,13 +210,28 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
               Column(
                 children: [
                   Center(
-                    child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1100),
-                      child: Padding(padding: const EdgeInsets.fromLTRB(20, 14, 20, 10),
-                        child: SizedBox(width: double.infinity,
-                          child: SegmentedButton<bool>(segments: const [ButtonSegment(value: false,icon: Icon(Icons.list),label: Text('Lista'),),
-                              ButtonSegment(value: true,icon: Icon(Icons.map),label: Text('Mapa'),),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 1100),
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 14, 20, 10),
+                        child: SizedBox(
+                          width: double.infinity,
+                          child: SegmentedButton<bool>(
+                            segments: const [
+                              ButtonSegment(
+                                value: false,
+                                icon: Icon(Icons.list),
+                                label: Text('Lista'),
+                              ),
+                              ButtonSegment(
+                                value: true,
+                                icon: Icon(Icons.map),
+                                label: Text('Mapa'),
+                              ),
                             ],
-                            selected: {_verMapa},onSelectionChanged: (s) {setState(() => _verMapa = s.first);
+                            selected: {_verMapa},
+                            onSelectionChanged: (s) {
+                              setState(() => _verMapa = s.first);
                             },
                           ),
                         ),
@@ -189,8 +239,11 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
                     ),
                   ),
                   Expanded(
-                    child: StreamBuilder<List<Sede>>(stream: _stream,builder: (context, snap) {
-                        final cargando = snap.connectionState == ConnectionState.waiting;
+                    child: StreamBuilder<List<Sede>>(
+                      stream: _stream,
+                      builder: (context, snap) {
+                        final cargando =
+                            snap.connectionState == ConnectionState.waiting;
 
                         if (snap.hasError && !cargando) {
                           return _Mensaje(
@@ -231,15 +284,20 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
   Widget _lista(List<Sede> todas) {
     return ValueListenableBuilder<Set<String>>(
       valueListenable: favoritas,
-      builder: (context, favs, _) {final q = _busqueda.toLowerCase();
+      builder: (context, favs, _) {
+        final q = _busqueda.toLowerCase();
 
         final sedes = todas.where((s) {
           final okEstado = switch (_filtro) {
             'todas' => true,
-            'favoritas' => favs.contains(_clave(s)),_ => s.estadoMostrado == _filtro,
+            'favoritas' => favs.contains(_clave(s)),
+            _ => s.estadoMostrado == _filtro,
           };
 
-          final okTexto =q.isEmpty || s.nombre.toLowerCase().contains(q) || s.direccion.toLowerCase().contains(q);
+          final okTexto =
+              q.isEmpty ||
+              s.nombre.toLowerCase().contains(q) ||
+              s.direccion.toLowerCase().contains(q);
 
           return okEstado && okTexto;
         }).toList();
@@ -272,13 +330,20 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
           );
         }
 
-        const filtros = ['todas','favoritas','normal','demorado','lleno','cerrado',
+        const filtros = [
+          'todas',
+          'favoritas',
+          'normal',
+          'demorado',
+          'lleno',
+          'cerrado',
         ];
 
         return Column(
           children: [
             Center(
-              child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1100),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 1100),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 20,
@@ -287,7 +352,11 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
                   child: TextField(
                     controller: _ctlBusqueda,
                     textInputAction: TextInputAction.search,
-                    onChanged: (v) => setState(() => _busqueda = v),decoration: decoracionCampo(context,etiqueta: 'Buscar sede o dirección',icono: Icons.search,
+                    onChanged: (v) => setState(() => _busqueda = v),
+                    decoration: decoracionCampo(
+                      context,
+                      etiqueta: 'Buscar sede o dirección',
+                      icono: Icons.search,
                     ),
                   ),
                 ),
@@ -296,14 +365,17 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
             Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 1100),
-                child: SingleChildScrollView(scrollDirection: Axis.horizontal,padding: const EdgeInsets.fromLTRB(20, 12, 20, 14),
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 14),
                   child: Row(
                     children: filtros.map((f) {
                       final sel = _filtro == f;
 
                       final etiqueta = switch (f) {
                         'todas' => 'Todas',
-                        'favoritas' => 'Mis sedes',_ => _textoEstado(f),
+                        'favoritas' => 'Mis sedes',
+                        _ => _textoEstado(f),
                       };
 
                       return Padding(
@@ -330,7 +402,9 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
             Expanded(
               child: RefreshIndicator(
                 onRefresh: _actualizar,
-                child: sedes.isEmpty ? ListView(physics: const AlwaysScrollableScrollPhysics(),
+                child: sedes.isEmpty
+                    ? ListView(
+                        physics: const AlwaysScrollableScrollPhysics(),
                         children: [
                           ConstrainedBox(
                             constraints: const BoxConstraints(minHeight: 380),
@@ -368,13 +442,21 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
         border: Border.all(color: _linea),
       ),
       child: Material(
-      color: Colors.transparent,borderRadius: BorderRadius.circular(20),clipBehavior: Clip.antiAlias,
-        child: InkWell(onTap: () => _mostrarResumen(context, s),
-          child: Padding(padding: const EdgeInsets.all(20),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start,children: [ Row(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(20),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => _mostrarResumen(context, s),
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
                   children: [
                     Expanded(
-                      child: Text(s.nombre,
+                      child: Text(
+                        s.nombre,
                         style: TextStyle(
                           color: _texto,
                           fontSize: 18,
@@ -786,7 +868,10 @@ class _MapaSedesState extends State<_MapaSedes> {
           Positioned.fill(
             child: FlutterMap(
               mapController: _mapController,
-              options: MapOptions( initialCenter: widget.sedes.isNotEmpty ? LatLng(widget.sedes.first.lat, widget.sedes.first.lng) : const LatLng(4.6097, -74.0817),
+              options: MapOptions(
+                initialCenter: widget.sedes.isNotEmpty
+                    ? LatLng(widget.sedes.first.lat, widget.sedes.first.lng)
+                    : const LatLng(4.6097, -74.0817),
                 initialZoom: 12,
                 minZoom: _zoomMin,
                 maxZoom: _zoomMax,
@@ -1193,7 +1278,13 @@ class _EscamasPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _EscamasPainter oldDelegate) {
-    return oldDelegate.color != color || oldDelegate.opacidad != opacidad || oldDelegate.centro != centro || oldDelegate.radioX != radioX ||
-        oldDelegate.radioY != radioY || oldDelegate.escala != escala || oldDelegate.semilla != semilla || oldDelegate.giro != giro;
+    return oldDelegate.color != color ||
+        oldDelegate.opacidad != opacidad ||
+        oldDelegate.centro != centro ||
+        oldDelegate.radioX != radioX ||
+        oldDelegate.radioY != radioY ||
+        oldDelegate.escala != escala ||
+        oldDelegate.semilla != semilla ||
+        oldDelegate.giro != giro;
   }
 }

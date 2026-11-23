@@ -12,9 +12,10 @@ String normalizarTexto(String s) {
 }
 
 /// ID del documento a partir del nombre: evita medicamentos repetidos
-String slugMedicamento(String s) => normalizarTexto(s)
-    .replaceAll(RegExp(r'[^a-z0-9]+'), '_')
-    .replaceAll(RegExp(r'^_+|_+$'), '');
+String slugMedicamento(String s) =>
+    normalizarTexto(s)
+        .replaceAll(RegExp(r'[^a-z0-9]+'), '_')
+        .replaceAll(RegExp(r'^_+|_+$'), '');
 
 class MedicamentoItem {
   final String id;
@@ -30,8 +31,11 @@ class DisponibilidadMed {
   final String medId;
   final bool disponible;
   final DateTime? fecha;
-  DisponibilidadMed(
-      {required this.medId, required this.disponible, this.fecha});
+  DisponibilidadMed({
+    required this.medId,
+    required this.disponible,
+    this.fecha,
+  });
 
   factory DisponibilidadMed.fromDoc(DocumentSnapshot<Map<String, dynamic>> d) {
     final m = d.data()!;

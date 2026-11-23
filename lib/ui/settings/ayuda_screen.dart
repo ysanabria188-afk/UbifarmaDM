@@ -22,14 +22,14 @@ class AyudaScreen extends StatelessWidget {
     ),
     (
       '¿Cómo se calcula el estado de una sede?',
-      'Con los reportes recientes de la comunidad. El estado se reinicia cada día para que la información no quede desactualizada.',
+      'Con los reportes recientes de la comunidad. El estado se reinicia cada dí­a para que la información no quede desactualizada.',
     ),
     (
       '¿Qué datos personales usa la app?',
-      'Tu correo y tu nombre para identificar tus reportes. No pedimos ni mostramos datos clínicos ni fórmulas médicas.',
+      'Tu correo y tu nombre para identificar tus reportes. No pedimos ni mostramos datos clí­nicos ni fórmulas médicas.',
     ),
     (
-      '¿Cómo cambio el tamaño de letra o el tema?',
+      '¿Cómo cambio el tamaÃ±o de letra o el tema?',
       'En Perfil, sección Apariencia. Tus ajustes se guardan en este dispositivo.',
     ),
     (
@@ -75,12 +75,11 @@ class AyudaScreen extends StatelessWidget {
                       Positioned.fill(
                         child: CustomPaint(
                           painter: _EscamasPainter(
-                            color: Paleta.lima,
+                            color: oscuro
+                                ? Paleta.escamasOscuro
+                                : Paleta.escamasClaro,
                             opacidad: 0.20,
-                            centro: Offset(
-                              panelW * -0.02,
-                              panelH * 0.38,
-                            ),
+                            centro: Offset(panelW * -0.02, panelH * 0.38),
                             radioX: panelW * 0.42,
                             radioY: panelH * 0.19,
                             escala: (panelW / 390 * 0.62)
@@ -93,12 +92,11 @@ class AyudaScreen extends StatelessWidget {
                       Positioned.fill(
                         child: CustomPaint(
                           painter: _EscamasPainter(
-                            color: Paleta.lima,
+                            color: oscuro
+                                ? Paleta.escamasOscuro
+                                : Paleta.escamasClaro,
                             opacidad: 0.20,
-                            centro: Offset(
-                              panelW * 1.02,
-                              panelH * 0.73,
-                            ),
+                            centro: Offset(panelW * 1.02, panelH * 0.73),
                             radioX: panelW * 0.42,
                             radioY: panelH * 0.19,
                             escala: (panelW / 390 * 0.62)
@@ -125,7 +123,7 @@ class AyudaScreen extends StatelessWidget {
                       35,
                     ),
                     children: [
-                      // Presentación.
+                      // PresentaciÃ³n.
                       Container(
                         padding: EdgeInsets.all(escritorio ? 28 : 21),
                         decoration: BoxDecoration(
@@ -164,7 +162,7 @@ class AyudaScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 19),
                             Text(
-                              'Estamos aquí para ayudarte',
+                              'Estamos aquí­ para ayudarte',
                               style: t.headlineSmall?.copyWith(
                                 fontWeight: FontWeight.w800,
                                 color: c.onSurface,
@@ -172,9 +170,7 @@ class AyudaScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 9),
                             ConstrainedBox(
-                              constraints: const BoxConstraints(
-                                maxWidth: 720,
-                              ),
+                              constraints: const BoxConstraints(maxWidth: 720),
                               child: Text(
                                 'Encuentra respuestas sobre el funcionamiento de UbiFarma, los reportes y las opciones de tu cuenta.',
                                 style: t.bodyLarge?.copyWith(
@@ -234,9 +230,7 @@ class AyudaScreen extends StatelessWidget {
                               border: Border.all(
                                 color: oscuro
                                     ? Paleta.carbonLinea
-                                    : c.outlineVariant.withValues(
-                                        alpha: 0.65,
-                                      ),
+                                    : c.outlineVariant.withValues(alpha: 0.65),
                               ),
                             ),
                             child: Theme(
@@ -261,9 +255,7 @@ class AyudaScreen extends StatelessWidget {
                                   height: 38,
                                   alignment: Alignment.center,
                                   decoration: BoxDecoration(
-                                    color: Paleta.lima.withValues(
-                                      alpha: 0.13,
-                                    ),
+                                    color: Paleta.lima.withValues(alpha: 0.13),
                                     borderRadius: BorderRadius.circular(12),
                                   ),
                                   child: Text(
@@ -414,8 +406,7 @@ class _EscamasPainter extends CustomPainter {
         var px = rx * factor;
         var py = ry * factor;
 
-        final desorden =
-            paso * (0.30 + 0.15 * (1 - t0.clamp(0.0, 1.0)));
+        final desorden = paso * (0.30 + 0.15 * (1 - t0.clamp(0.0, 1.0)));
 
         px += (_random(seed + 5) - 0.5) * desorden;
         py += (_random(seed + 9) - 0.5) * desorden;
@@ -424,9 +415,7 @@ class _EscamasPainter extends CustomPainter {
         final dy = py / radioY;
 
         final ondulacion =
-            0.08 *
-            math.sin(dx * 5.1 + 1.3) *
-            math.sin(dy * 4.3 + 0.4);
+            0.08 * math.sin(dx * 5.1 + 1.3) * math.sin(dy * 4.3 + 0.4);
 
         final t = math.sqrt(dx * dx + dy * dy) + ondulacion;
 
@@ -437,10 +426,7 @@ class _EscamasPainter extends CustomPainter {
 
         if (rad < 1.0 * escala) continue;
 
-        final centroPunto = Offset(
-          centro.dx + px,
-          centro.dy + py,
-        );
+        final centroPunto = Offset(centro.dx + px, centro.dy + py);
 
         if (centroPunto.dx < -20 ||
             centroPunto.dx > size.width + 20 ||
@@ -463,10 +449,8 @@ class _EscamasPainter extends CustomPainter {
               : 0.74 + _random(seed * 53 + lado) * 0.40;
 
           final punto = Offset(
-            centroPunto.dx +
-                math.cos(angulo) * rad * irregularidad,
-            centroPunto.dy +
-                math.sin(angulo) * rad * irregularidad,
+            centroPunto.dx + math.cos(angulo) * rad * irregularidad,
+            centroPunto.dy + math.sin(angulo) * rad * irregularidad,
           );
 
           if (lado == 0) {
@@ -491,7 +475,13 @@ class _EscamasPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _EscamasPainter oldDelegate) {
-    return oldDelegate.color != color || oldDelegate.opacidad != opacidad || oldDelegate.centro != centro || oldDelegate.radioX != radioX ||
-        oldDelegate.radioY != radioY || oldDelegate.escala != escala || oldDelegate.semilla != semilla || oldDelegate.giro != giro;
+    return oldDelegate.color != color ||
+        oldDelegate.opacidad != opacidad ||
+        oldDelegate.centro != centro ||
+        oldDelegate.radioX != radioX ||
+        oldDelegate.radioY != radioY ||
+        oldDelegate.escala != escala ||
+        oldDelegate.semilla != semilla ||
+        oldDelegate.giro != giro;
   }
 }

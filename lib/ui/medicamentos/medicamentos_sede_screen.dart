@@ -1,4 +1,4 @@
-﻿// Pantalla que muestra el catalogo de medicamentos de una sede
+// Pantalla que muestra el catalogo de medicamentos de una sede
 // Permite consultar la disponibilidad, buscar medicamentos y filtrar los resultados según su estado
 // Incluye indicadores de disponibilidad y resumen del catalogo
 
@@ -92,7 +92,9 @@ class _MedicamentosSedeScreenState extends State<MedicamentosSedeScreen> {
                       child: IgnorePointer(
                         child: CustomPaint(
                           painter: _EscamasPainter(
-                            color: Paleta.lima,
+                            color: _oscuro
+                                ? Paleta.escamasOscuro
+                                : Paleta.escamasClaro,
                             opacidad: 0.20,
                             centro: Offset(-panelW * 0.02, panelH * 0.38),
                             radioX: radioX,
@@ -107,7 +109,9 @@ class _MedicamentosSedeScreenState extends State<MedicamentosSedeScreen> {
                       child: IgnorePointer(
                         child: CustomPaint(
                           painter: _EscamasPainter(
-                            color: Paleta.lima,
+                            color: _oscuro
+                                ? Paleta.escamasOscuro
+                                : Paleta.escamasClaro,
                             opacidad: 0.20,
                             centro: Offset(panelW * 1.02, panelH * 0.73),
                             radioX: radioX,
@@ -634,7 +638,10 @@ class _MedicamentosSedeScreenState extends State<MedicamentosSedeScreen> {
                   ),
                 ),
                 const SizedBox(height: 4),
-                Text(d == null ? 'Disponible · sin reportes todavía' : '${hay ? 'Disponible' : 'No disponible'} Â· ${d.fechaTexto}',
+                Text(
+                  d == null
+                      ? 'Disponible · sin reportes todavía'
+                      : '${hay ? 'Disponible' : 'No disponible'} Â· ${d.fechaTexto}',
                   style: GoogleFonts.atkinsonHyperlegible(
                     color: _secundario,
                     fontSize: 13,

@@ -69,8 +69,7 @@ class _HomeScreenState extends State<HomeScreen> {
             return TextStyle(
               color: seleccionado ? Paleta.lima : texto,
               fontSize: 12,
-              fontWeight:
-                  seleccionado ? FontWeight.w800 : FontWeight.w500,
+              fontWeight: seleccionado ? FontWeight.w800 : FontWeight.w500,
             );
           }),
           iconTheme: WidgetStateProperty.resolveWith((states) {

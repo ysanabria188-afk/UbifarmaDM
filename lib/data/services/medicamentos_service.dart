@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+
 import '../local/models/medicamento.dart';
 import '../local/models/sede.dart';
 
@@ -10,8 +11,10 @@ class MedicamentosService {
   Stream<List<MedicamentoItem>> catalogo() {
     return _db.collection('medicamentos').snapshots().map((s) {
       final l = s.docs.map((d) => MedicamentoItem.fromDoc(d)).toList();
-      l.sort((a, b) =>
-          normalizarTexto(a.nombre).compareTo(normalizarTexto(b.nombre)));
+      l.sort(
+        (a, b) =>
+            normalizarTexto(a.nombre).compareTo(normalizarTexto(b.nombre)),
+      );
       return l;
     });
   }
@@ -23,13 +26,13 @@ class MedicamentosService {
         .where('sedeId', isEqualTo: sedeId)
         .snapshots()
         .map((s) {
-      final m = <String, DisponibilidadMed>{};
-      for (final d in s.docs) {
-        final x = DisponibilidadMed.fromDoc(d);
-        m[x.medId] = x;
-      }
-      return m;
-    });
+          final m = <String, DisponibilidadMed>{};
+          for (final d in s.docs) {
+            final x = DisponibilidadMed.fromDoc(d);
+            m[x.medId] = x;
+          }
+          return m;
+        });
   }
 
   Future<User> _usuario() async {
@@ -84,8 +87,9 @@ class MedicamentosService {
         'esperaMin': 0,
         'fecha': FieldValue.serverTimestamp(),
       });
-      batch.update(_db.collection('sedes').doc(sede.id),
-          {'ultimoReporte': FieldValue.serverTimestamp()});
+      batch.update(_db.collection('sedes').doc(sede.id), {
+        'ultimoReporte': FieldValue.serverTimestamp(),
+      });
     }
 
     await batch.commit();

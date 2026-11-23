@@ -24,18 +24,15 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> _iniciar() async {
-    await Future.wait([
-      Future.delayed(const Duration(seconds: 5)),
-    ]);
+    await Future.wait([Future.delayed(const Duration(seconds: 5))]);
     _irAlDestino();
   }
 
   void _irAlDestino() {
     if (_navegado || !mounted) return;
     _navegado = true;
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => widget.destino),
-    );
+    Navigator.of(context)
+        .pushReplacement(MaterialPageRoute(builder: (_) => widget.destino));
   }
 
   @override
@@ -58,9 +55,9 @@ class _SplashScreenState extends State<SplashScreen> {
               RiveLoading() => const SizedBox.shrink(),
               RiveFailed() => const SizedBox.shrink(),
               RiveLoaded() => RiveWidget(
-                  controller: state.controller,
-                  fit: Fit.contain,
-                ),
+                controller: state.controller,
+                fit: Fit.contain,
+              ),
             },
           ),
         ),

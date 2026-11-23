@@ -1,4 +1,4 @@
-﻿// Pantalla de inicio de sesion y registro de usuarios
+// Pantalla de inicio de sesion y registro de usuarios
 // Permite acceder mediante correo y contraseña o con una cuenta de Google, ademas de crear nuevas cuentas y validar los datos ingresados.
 
 import 'dart:math' as math;
@@ -120,8 +120,7 @@ class _LoginScreenState extends State<LoginScreen> {
     } catch (_) {
       if (!mounted) return;
       setState(() {
-        _errorGeneral =
-            'Ocurrió un error inesperado. Inténtalo de nuevo.';
+        _errorGeneral = 'Ocurrió un error inesperado. Inténtalo de nuevo.';
         _cargando = false;
       });
     }
@@ -522,9 +521,7 @@ class _LoginScreenState extends State<LoginScreen> {
           const SizedBox(height: 18),
           _campo(
             etiqueta: 'Contraseña',
-            ayuda: _registro
-                ? 'Mí­nimo 8 caracteres'
-                : 'Escribe tu contraseña',
+            ayuda: _registro ? 'Mí­nimo 8 caracteres' : 'Escribe tu contraseña',
             icono: Icons.lock_outline_rounded,
             oscuro: oscuro,
             controller: _clave,
@@ -532,9 +529,7 @@ class _LoginScreenState extends State<LoginScreen> {
             ocultar: !_verClave,
             alEnviar: (_) => _enviar(),
             sufijo: IconButton(
-              tooltip: _verClave
-                  ? 'Ocultar contraseña'
-                  : 'Mostrar contraseña',
+              tooltip: _verClave ? 'Ocultar contraseña' : 'Mostrar contraseña',
               icon: Icon(
                 _verClave
                     ? Icons.visibility_off_outlined

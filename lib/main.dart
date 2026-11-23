@@ -1,5 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+
 import 'data/local/ajustes.dart';
 import 'data/services/auth_service.dart';
 import 'firebase_options.dart';
@@ -30,14 +31,18 @@ class UbiFarmaApp extends StatelessWidget {
         themeMode: modo,
         builder: (context, app) {
           return ListenableBuilder(
-            listenable: Listenable.merge(
-                [escalaTexto, textoNegrita, reducirAnimaciones]),
+            listenable: Listenable.merge([
+              escalaTexto,
+              textoNegrita,
+              reducirAnimaciones,
+            ]),
             builder: (context, _) {
               final mq = MediaQuery.of(context);
               return MediaQuery(
                 data: mq.copyWith(
                   textScaler: TextScaler.linear(
-                      mq.textScaler.scale(1) * escalaTexto.value),
+                    mq.textScaler.scale(1) * escalaTexto.value,
+                  ),
                   boldText: mq.boldText || textoNegrita.value,
                   disableAnimations:
                       mq.disableAnimations || reducirAnimaciones.value,
@@ -64,7 +69,8 @@ class _PuertaSesion extends StatelessWidget {
       builder: (context, snap) {
         if (snap.connectionState == ConnectionState.waiting) {
           return const Scaffold(
-              body: Center(child: CircularProgressIndicator()));
+            body: Center(child: CircularProgressIndicator()),
+          );
         }
         return snap.hasData ? const HomeScreen() : const BienvenidaScreen();
       },

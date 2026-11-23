@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+
 import '../local/models/reporte_sede.dart';
 import '../local/models/sede.dart';
 
@@ -20,10 +21,10 @@ class SedesService {
         .where('empresa', isEqualTo: empresa)
         .snapshots()
         .map((s) {
-      final lista = s.docs.map((d) => Sede.fromDoc(d)).toList();
-      lista.sort((a, b) => a.nombre.compareTo(b.nombre));
-      return lista;
-    });
+          final lista = s.docs.map((d) => Sede.fromDoc(d)).toList();
+          lista.sort((a, b) => a.nombre.compareTo(b.nombre));
+          return lista;
+        });
   }
 
   // Reportes de una sede, del más nuevo al más viejo
@@ -33,11 +34,14 @@ class SedesService {
         .where('sedeId', isEqualTo: sedeId)
         .snapshots()
         .map((s) {
-      final lista = s.docs.map((d) => ReporteSede.fromDoc(d)).toList();
-      lista.sort((a, b) => (b.fecha ?? DateTime.now())
-          .compareTo(a.fecha ?? DateTime.now()));
-      return lista;
-    });
+          final lista = s.docs.map((d) => ReporteSede.fromDoc(d)).toList();
+          lista.sort(
+            (a, b) => (b.fecha ?? DateTime.now()).compareTo(
+              a.fecha ?? DateTime.now(),
+            ),
+          );
+          return lista;
+        });
   }
 
   // Guarda el reporte y actualiza el estado del día de la sede

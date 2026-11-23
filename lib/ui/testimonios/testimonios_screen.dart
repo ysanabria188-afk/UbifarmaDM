@@ -18,9 +18,7 @@ class TestimoniosScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      appBar: AppBar(
-        title: const Text('Testimonios'),
-      ),
+      appBar: AppBar(title: const Text('Testimonios')),
       body: LayoutBuilder(
         builder: (context, constraints) {
           final panelW = constraints.maxWidth;
@@ -40,10 +38,7 @@ class TestimoniosScreen extends StatelessWidget {
                     painter: _EscamasPainter(
                       color: colorEscamas,
                       opacidad: 0.20,
-                      centro: Offset(
-                        -panelW * 0.02,
-                        panelH * 0.38,
-                      ),
+                      centro: Offset(-panelW * 0.02, panelH * 0.38),
                       radioX: panelW * 0.42,
                       radioY: panelH * 0.19,
                       escala: escala,
@@ -60,10 +55,7 @@ class TestimoniosScreen extends StatelessWidget {
                     painter: _EscamasPainter(
                       color: colorEscamas,
                       opacidad: 0.20,
-                      centro: Offset(
-                        panelW * 1.02,
-                        panelH * 0.73,
-                      ),
+                      centro: Offset(panelW * 1.02, panelH * 0.73),
                       radioX: panelW * 0.42,
                       radioY: panelH * 0.19,
                       escala: escala,
@@ -80,9 +72,7 @@ class TestimoniosScreen extends StatelessWidget {
                 children: [
                   Center(
                     child: ConstrainedBox(
-                      constraints: const BoxConstraints(
-                        maxWidth: 1050,
-                      ),
+                      constraints: const BoxConstraints(maxWidth: 1050),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -105,9 +95,7 @@ class TestimoniosScreen extends StatelessWidget {
                                   vertical: 7,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: Paleta.lima.withValues(
-                                    alpha: 0.14,
-                                  ),
+                                  color: Paleta.lima.withValues(alpha: 0.14),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: Text(
@@ -187,9 +175,7 @@ class TestimoniosScreen extends StatelessWidget {
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(
-          color: Paleta.lima.withValues(alpha: 0.25),
-        ),
+        border: Border.all(color: Paleta.lima.withValues(alpha: 0.25)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -210,9 +196,7 @@ class TestimoniosScreen extends StatelessWidget {
           const SizedBox(height: 16),
           Text(
             'Tu experiencia también cuenta',
-            style: texto.titleLarge?.copyWith(
-              fontWeight: FontWeight.w800,
-            ),
+            style: texto.titleLarge?.copyWith(fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 7),
           Text(
@@ -237,9 +221,7 @@ class TestimoniosScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: colores.surface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: colores.outlineVariant,
-        ),
+        border: Border.all(color: colores.outlineVariant),
       ),
       child: Column(
         children: [
@@ -251,16 +233,12 @@ class TestimoniosScreen extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             'Todavía no hay testimonios',
-            style: texto.titleSmall?.copyWith(
-              fontWeight: FontWeight.w800,
-            ),
+            style: texto.titleSmall?.copyWith(fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 6),
           Text(
             'Las experiencias de la comunidad aparecerán aquí.',
-            style: texto.bodySmall?.copyWith(
-              color: colores.onSurfaceVariant,
-            ),
+            style: texto.bodySmall?.copyWith(color: colores.onSurfaceVariant),
             textAlign: TextAlign.center,
           ),
         ],
@@ -331,12 +309,7 @@ class _TarjetaTestimonio extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 15),
-          Text(
-            texto,
-            style: estilos.bodyMedium?.copyWith(
-              height: 1.55,
-            ),
-          ),
+          Text(texto, style: estilos.bodyMedium?.copyWith(height: 1.55)),
           const SizedBox(height: 15),
           Divider(
             color: colores.outlineVariant.withValues(alpha: 0.7),
@@ -416,8 +389,7 @@ class _EscamasPainter extends CustomPainter {
         final ry = x * sinG + y * cosG;
 
         final t0 = math.sqrt(
-          math.pow(rx / radioX, 2) +
-              math.pow(ry / radioY, 2),
+          math.pow(rx / radioX, 2) + math.pow(ry / radioY, 2),
         );
 
         final factor = 0.70 + 0.30 * t0.clamp(0.0, 1.2);
@@ -425,8 +397,7 @@ class _EscamasPainter extends CustomPainter {
         var px = rx * factor;
         var py = ry * factor;
 
-        final desorden =
-            paso * (0.30 + 0.15 * (1 - t0.clamp(0.0, 1.0)));
+        final desorden = paso * (0.30 + 0.15 * (1 - t0.clamp(0.0, 1.0)));
 
         px += (_random(seed + 5) - 0.5) * desorden;
         py += (_random(seed + 9) - 0.5) * desorden;
@@ -434,9 +405,8 @@ class _EscamasPainter extends CustomPainter {
         final dx = px / radioX;
         final dy = py / radioY;
 
-        final ondulacion = 0.08 *
-            math.sin(dx * 5.1 + 1.3) *
-            math.sin(dy * 4.3 + 0.4);
+        final ondulacion =
+            0.08 * math.sin(dx * 5.1 + 1.3) * math.sin(dy * 4.3 + 0.4);
 
         final t = math.sqrt(dx * dx + dy * dy) + ondulacion;
 
@@ -447,10 +417,7 @@ class _EscamasPainter extends CustomPainter {
 
         if (rad < 1.0 * escala) continue;
 
-        final centroPunto = Offset(
-          centro.dx + px,
-          centro.dy + py,
-        );
+        final centroPunto = Offset(centro.dx + px, centro.dy + py);
 
         if (centroPunto.dx < -20 ||
             centroPunto.dx > size.width + 20 ||
@@ -473,10 +440,8 @@ class _EscamasPainter extends CustomPainter {
               : 0.74 + _random(seed * 53 + lado) * 0.40;
 
           final punto = Offset(
-            centroPunto.dx +
-                math.cos(angulo) * rad * irregularidad,
-            centroPunto.dy +
-                math.sin(angulo) * rad * irregularidad,
+            centroPunto.dx + math.cos(angulo) * rad * irregularidad,
+            centroPunto.dy + math.sin(angulo) * rad * irregularidad,
           );
 
           if (lado == 0) {
@@ -501,7 +466,13 @@ class _EscamasPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _EscamasPainter oldDelegate) {
-    return oldDelegate.color != color ||  oldDelegate.opacidad != opacidad || oldDelegate.centro != centro || oldDelegate.radioX != radioX ||  oldDelegate.radioY != radioY ||
-        oldDelegate.escala != escala || oldDelegate.semilla != semilla || oldDelegate.giro != giro;
+    return oldDelegate.color != color ||
+        oldDelegate.opacidad != opacidad ||
+        oldDelegate.centro != centro ||
+        oldDelegate.radioX != radioX ||
+        oldDelegate.radioY != radioY ||
+        oldDelegate.escala != escala ||
+        oldDelegate.semilla != semilla ||
+        oldDelegate.giro != giro;
   }
 }

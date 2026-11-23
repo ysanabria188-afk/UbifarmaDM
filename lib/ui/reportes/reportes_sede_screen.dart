@@ -29,7 +29,8 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
   bool get _oscuro => Theme.of(context).brightness == Brightness.dark;
   Color get _fondo => _oscuro ? Paleta.carbonFondo : Paleta.crema;
   Color get _texto => _oscuro ? Paleta.carbonTexto : Paleta.marino;
-  Color get _secundario =>_oscuro ? Paleta.carbonTextoSecundario : Paleta.textoSecundario;
+  Color get _secundario =>
+      _oscuro ? Paleta.carbonTextoSecundario : Paleta.textoSecundario;
 
   @override
   void initState() {
@@ -46,10 +47,7 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
         surfaceTintColor: Colors.transparent,
         title: Text(
           'Reportes de sede',
-          style: TextStyle(
-            color: _texto,
-            fontWeight: FontWeight.w800,
-          ),
+          style: TextStyle(color: _texto, fontWeight: FontWeight.w800),
         ),
       ),
       body: LayoutBuilder(
@@ -68,7 +66,9 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
                 child: IgnorePointer(
                   child: CustomPaint(
                     painter: _EscamasPainter(
-                      color: Paleta.lima,
+                      color: _oscuro
+                          ? Paleta.escamasOscuro
+                          : Paleta.escamasClaro,
                       opacidad: 0.20,
                       centro: Offset(-panelW * 0.02, panelH * 0.38),
                       radioX: radioX,
@@ -83,7 +83,9 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
                 child: IgnorePointer(
                   child: CustomPaint(
                     painter: _EscamasPainter(
-                      color: Paleta.lima,
+                      color: _oscuro
+                          ? Paleta.escamasOscuro
+                          : Paleta.escamasClaro,
                       opacidad: 0.20,
                       centro: Offset(panelW * 1.02, panelH * 0.73),
                       radioX: radioX,
@@ -103,9 +105,7 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
                   }
 
                   if (!snap.hasData) {
-                    return const Center(
-                      child: CircularProgressIndicator(),
-                    );
+                    return const Center(child: CircularProgressIndicator());
                   }
 
                   final todos = snap.data!;
@@ -192,11 +192,8 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Información de reportes',
-                  style: TextStyle(
-                    color: _secundario,
-                    fontSize: 14,
-                  ),
+                  'InformaciÃ³n de reportes',
+                  style: TextStyle(color: _secundario, fontSize: 14),
                 ),
                 const SizedBox(height: 3),
                 Text(
@@ -230,7 +227,7 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
             _encabezado(escritorio),
             SizedBox(height: escritorio ? 30 : 25),
             Text(
-              '¿Qué información buscas?',
+              'Â¿QuÃ© informaciÃ³n buscas?',
               style: TextStyle(
                 color: _texto,
                 fontSize: escritorio ? 30 : 24,
@@ -238,30 +235,28 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
               ),
             ),
             const SizedBox(height: 6),
-            Text('Selecciona una categoría para consultar los reportes de esta sede.',
-              style: TextStyle(color: _secundario,fontSize: 15, height: 1.45,
-              ),
+            Text(
+              'Selecciona una categorÃ­a para consultar los reportes de esta sede.',
+              style: TextStyle(color: _secundario, fontSize: 15, height: 1.45),
             ),
             const SizedBox(height: 19),
             Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 16,
-                vertical: 13,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
               decoration: BoxDecoration(
                 color: Paleta.lima.withValues(alpha: 0.10),
                 borderRadius: BorderRadius.circular(15),
-                border: Border.all(
-                  color: Paleta.lima.withValues(alpha: 0.18),
-                ),
+                border: Border.all(color: Paleta.lima.withValues(alpha: 0.18)),
               ),
               child: Row(
                 children: [
                   const Icon(Icons.bar_chart_rounded, color: Paleta.lima),
                   const SizedBox(width: 10),
                   Expanded(
-                    child: Text('Reportes registrados',
-                      style: TextStyle(color: _texto, fontWeight: FontWeight.w700,
+                    child: Text(
+                      'Reportes registrados',
+                      style: TextStyle(
+                        color: _texto,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ),
@@ -287,15 +282,14 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) =>
-                        MedicamentosSedeScreen(sede: widget.sede),
+                    builder: (_) => MedicamentosSedeScreen(sede: widget.sede),
                   ),
                 );
               },
             ),
-            ...tiposReporte
-                .where((tp) => tp.$1 != 'falta_medicamento')
-                .map((tp) {
+            ...tiposReporte.where((tp) => tp.$1 != 'falta_medicamento').map((
+              tp,
+            ) {
               final cuantos = todos.where((r) => r.tipo == tp.$1).length;
 
               return _TarjetaTipo(
@@ -318,15 +312,15 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
   String _descripcionTipo(String tipo) {
     switch (tipo) {
       case 'normal':
-        return 'Reportes sobre atención y funcionamiento normal.';
+        return 'Reportes sobre atenciÃ³n y funcionamiento normal.';
       case 'demorado':
-        return 'Información sobre demoras y tiempos de espera.';
+        return 'InformaciÃ³n sobre demoras y tiempos de espera.';
       case 'lleno':
-        return 'Reportes sobre ocupación de la sede.';
+        return 'Reportes sobre ocupaciÃ³n de la sede.';
       case 'queja':
         return 'Comentarios y situaciones reportadas por usuarios.';
       default:
-        return 'Consulta los reportes de esta categoría.';
+        return 'Consulta los reportes de esta categorÃ­a.';
     }
   }
 
@@ -352,7 +346,7 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
                       setState(() => _tipoSel = null);
                     },
                     icon: const Icon(Icons.arrow_back_rounded),
-                    label: const Text('Categorías'),
+                    label: const Text('CategorÃ­as'),
                   ),
                   const Spacer(),
                   Flexible(
@@ -398,7 +392,7 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'Reportes de esta categoría',
+                        'Reportes de esta categorÃ­a',
                         style: TextStyle(
                           color: _texto,
                           fontWeight: FontWeight.w700,
@@ -439,14 +433,21 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
                               ),
                             ),
                             const SizedBox(height: 16),
-                            Text('Aún no hay reportes',
-                              style: TextStyle(color: _texto,fontSize: 20,fontWeight: FontWeight.w800,
+                            Text(
+                              'AÃºn no hay reportes',
+                              style: TextStyle(
+                                color: _texto,
+                                fontSize: 20,
+                                fontWeight: FontWeight.w800,
                               ),
                               textAlign: TextAlign.center,
                             ),
                             const SizedBox(height: 7),
-                            Text('Cuando alguien comparta información de esta categoría, aparecerá aquí.',
-                              style: TextStyle(color: _secundario, height: 1.45,
+                            Text(
+                              'Cuando alguien comparta informaciÃ³n de esta categorÃ­a, aparecerÃ¡ aquÃ­.',
+                              style: TextStyle(
+                                color: _secundario,
+                                height: 1.45,
                               ),
                               textAlign: TextAlign.center,
                             ),
@@ -462,10 +463,8 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
                         20,
                       ),
                       itemCount: lista.length,
-                      itemBuilder: (_, i) => _ItemReporte(
-                        r: lista[i],
-                        oscuro: _oscuro,
-                      ),
+                      itemBuilder: (_, i) =>
+                          _ItemReporte(r: lista[i], oscuro: _oscuro),
                     ),
             ),
           ],
@@ -495,8 +494,9 @@ class _TarjetaTipo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textoColor = oscuro ? Paleta.carbonTexto : Paleta.marino;
-    final secundario =
-        oscuro ? Paleta.carbonTextoSecundario : Paleta.textoSecundario;
+    final secundario = oscuro
+        ? Paleta.carbonTextoSecundario
+        : Paleta.textoSecundario;
     final fondo = oscuro ? Paleta.carbonTarjeta : Colors.white;
     final linea = oscuro
         ? Paleta.carbonLinea
@@ -542,10 +542,7 @@ class _TarjetaTipo extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text(
                         descripcion,
-                        style: TextStyle(
-                          color: secundario,
-                          height: 1.35,
-                        ),
+                        style: TextStyle(color: secundario, height: 1.35),
                       ),
                     ],
                   ),
@@ -586,16 +583,14 @@ class _ItemReporte extends StatelessWidget {
   final ReporteSede r;
   final bool oscuro;
 
-  const _ItemReporte({
-    required this.r,
-    required this.oscuro,
-  });
+  const _ItemReporte({required this.r, required this.oscuro});
 
   @override
   Widget build(BuildContext context) {
     final textoColor = oscuro ? Paleta.carbonTexto : Paleta.marino;
-    final secundario =
-        oscuro ? Paleta.carbonTextoSecundario : Paleta.textoSecundario;
+    final secundario = oscuro
+        ? Paleta.carbonTextoSecundario
+        : Paleta.textoSecundario;
     final fondo = oscuro ? Paleta.carbonTarjeta : Colors.white;
     final linea = oscuro
         ? Paleta.carbonLinea
@@ -683,10 +678,7 @@ class _ItemReporte extends StatelessWidget {
                     const SizedBox(width: 6),
                     Text(
                       r.fechaTexto,
-                      style: TextStyle(
-                        color: secundario,
-                        fontSize: 13,
-                      ),
+                      style: TextStyle(color: secundario, fontSize: 13),
                     ),
                   ],
                 ),
@@ -783,8 +775,9 @@ class _EscamasPainter extends CustomPainter {
 
         for (int lado = 0; lado < lados; lado++) {
           final angulo = giroPunto + lado * math.pi * 2 / lados;
-          final irregularidad =
-              lados == 4 ? 1.0 : 0.74 + _random(seed * 53 + lado) * 0.40;
+          final irregularidad = lados == 4
+              ? 1.0
+              : 0.74 + _random(seed * 53 + lado) * 0.40;
           final punto = Offset(
             centroPunto.dx + math.cos(angulo) * rad * irregularidad,
             centroPunto.dy + math.sin(angulo) * rad * irregularidad,
@@ -810,7 +803,13 @@ class _EscamasPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _EscamasPainter oldDelegate) {
-    return oldDelegate.color != color || oldDelegate.opacidad != opacidad || oldDelegate.centro != centro || oldDelegate.radioX != radioX ||
-        oldDelegate.radioY != radioY || oldDelegate.escala != escala || oldDelegate.semilla != semilla || oldDelegate.giro != giro;
+    return oldDelegate.color != color ||
+        oldDelegate.opacidad != opacidad ||
+        oldDelegate.centro != centro ||
+        oldDelegate.radioX != radioX ||
+        oldDelegate.radioY != radioY ||
+        oldDelegate.escala != escala ||
+        oldDelegate.semilla != semilla ||
+        oldDelegate.giro != giro;
   }
 }

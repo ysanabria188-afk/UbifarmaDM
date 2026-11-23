@@ -34,16 +34,16 @@ class Sede {
   });
 
   static List<int> _leerDias(dynamic v) {
-  if (v is List) return v.map((e) => (e as num).toInt()).toList();
-  if (v is String) {
-    return v
-        .split(',')
-        .map((e) => int.tryParse(e.trim()))
-        .whereType<int>()
-        .toList();
+    if (v is List) return v.map((e) => (e as num).toInt()).toList();
+    if (v is String) {
+      return v
+          .split(',')
+          .map((e) => int.tryParse(e.trim()))
+          .whereType<int>()
+          .toList();
+    }
+    return [];
   }
-  return [];
-}
 
   factory Sede.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
     final m = doc.data()!;

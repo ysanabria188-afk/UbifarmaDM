@@ -37,16 +37,14 @@ class _NuevoReporteScreenState extends State<NuevoReporteScreen> {
     ('queja', 'Queja', Icons.campaign_outlined),
   ];
 
-
   bool get _oscuro => Theme.of(context).brightness == Brightness.dark;
   Color get _fondo => _oscuro ? Paleta.carbonFondo : Paleta.crema;
   Color get _texto => _oscuro ? Paleta.carbonTexto : Paleta.marino;
   Color get _secundario =>
       _oscuro ? Paleta.carbonTextoSecundario : Paleta.textoSecundario;
   Color get _tarjeta => _oscuro ? Paleta.carbonTarjeta : Colors.white;
-  Color get _linea => _oscuro
-      ? Paleta.carbonLinea
-      : Paleta.marino.withValues(alpha: 0.12);
+  Color get _linea =>
+      _oscuro ? Paleta.carbonLinea : Paleta.marino.withValues(alpha: 0.12);
 
   @override
   void dispose() {
@@ -64,10 +62,10 @@ class _NuevoReporteScreenState extends State<NuevoReporteScreen> {
 
     if (tipo != null && texto.isEmpty) {
       if (tipo == 'falta_medicamento') {
-        errDetalle = 'Escribe qué medicamento falta';
+        errDetalle = 'Escribe quÃ© medicamento falta';
       }
       if (tipo == 'queja') {
-        errDetalle = 'Cuéntanos qué pasó';
+        errDetalle = 'CuÃ©ntanos quÃ© pasÃ³';
       }
     }
 
@@ -95,7 +93,7 @@ class _NuevoReporteScreenState extends State<NuevoReporteScreen> {
     s.reportes.add(
       Reporte(
         tipo,
-        texto.isEmpty ? 'Reporte rápido de un toque' : texto,
+        texto.isEmpty ? 'Reporte rÃ¡pido de un toque' : texto,
         conEspera ? _espera.round() : 0,
         DateTime.now(),
       ),
@@ -148,7 +146,9 @@ class _NuevoReporteScreenState extends State<NuevoReporteScreen> {
                       child: IgnorePointer(
                         child: CustomPaint(
                           painter: _EscamasPainter(
-                            color: Paleta.lima,
+                            color: _oscuro
+                                ? Paleta.escamasOscuro
+                                : Paleta.escamasClaro,
                             opacidad: 0.20,
                             centro: Offset(-panelW * 0.02, panelH * 0.38),
                             radioX: radioX,
@@ -163,7 +163,9 @@ class _NuevoReporteScreenState extends State<NuevoReporteScreen> {
                       child: IgnorePointer(
                         child: CustomPaint(
                           painter: _EscamasPainter(
-                            color: Paleta.lima,
+                            color: _oscuro
+                                ? Paleta.escamasOscuro
+                                : Paleta.escamasClaro,
                             opacidad: 0.20,
                             centro: Offset(panelW * 1.02, panelH * 0.73),
                             radioX: radioX,
@@ -204,20 +206,14 @@ class _NuevoReporteScreenState extends State<NuevoReporteScreen> {
         color: _oscuro
             ? const Color(0xFF1A1E24)
             : Paleta.marino.withValues(alpha: 0.06),
-        borderRadius: const BorderRadius.vertical(
-          bottom: Radius.circular(24),
-        ),
+        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(24)),
       ),
       child: Row(
         children: [
           IconButton(
             tooltip: 'Volver',
             onPressed: () => Navigator.maybePop(context),
-            icon: Icon(
-              Icons.arrow_back_rounded,
-              color: _texto,
-              size: 28,
-            ),
+            icon: Icon(Icons.arrow_back_rounded, color: _texto, size: 28),
           ),
           const SizedBox(width: 5),
           Expanded(
@@ -232,16 +228,11 @@ class _NuevoReporteScreenState extends State<NuevoReporteScreen> {
           ),
           if (escritorio)
             Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 15,
-                vertical: 9,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 9),
               decoration: BoxDecoration(
                 color: Paleta.lima.withValues(alpha: 0.13),
                 borderRadius: BorderRadius.circular(13),
-                border: Border.all(
-                  color: Paleta.lima.withValues(alpha: 0.30),
-                ),
+                border: Border.all(color: Paleta.lima.withValues(alpha: 0.30)),
               ),
               child: Row(
                 children: [
@@ -280,16 +271,14 @@ class _NuevoReporteScreenState extends State<NuevoReporteScreen> {
             _tarjetaSede(escritorio),
             const SizedBox(height: 27),
             _titulo(
-              '¿Qué quieres reportar?',
-              'Selecciona la situación que mejor describa lo que ocurre.',
+              'Â¿QuÃ© quieres reportar?',
+              'Selecciona la situaciÃ³n que mejor describa lo que ocurre.',
             ),
             const SizedBox(height: 18),
             _opciones(escritorio),
             if (_errorTipo) ...[
               const SizedBox(height: 13),
-              const _MensajeError(
-                texto: 'Elige una opción para continuar',
-              ),
+              const _MensajeError(texto: 'Elige una opciÃ³n para continuar'),
             ],
             if (_tipo == 'demorado' || _tipo == 'lleno') ...[
               const SizedBox(height: 25),
@@ -298,11 +287,11 @@ class _NuevoReporteScreenState extends State<NuevoReporteScreen> {
             const SizedBox(height: 27),
             _titulo(
               _tipo == 'falta_medicamento' || _tipo == 'queja'
-                  ? 'Cuéntanos los detalles'
-                  : 'Información adicional',
+                  ? 'CuÃ©ntanos los detalles'
+                  : 'InformaciÃ³n adicional',
               _tipo == 'falta_medicamento' || _tipo == 'queja'
                   ? 'Este campo es necesario para este tipo de reporte.'
-                  : 'Puedes añadir información que ayude a otras personas.',
+                  : 'Puedes aÃ±adir informaciÃ³n que ayude a otras personas.',
             ),
             const SizedBox(height: 14),
             _campoDetalle(),
@@ -311,7 +300,7 @@ class _NuevoReporteScreenState extends State<NuevoReporteScreen> {
             const SizedBox(height: 14),
             Center(
               child: Text(
-                'Tu aporte ayuda a mantener la información actualizada.',
+                'Tu aporte ayuda a mantener la informaciÃ³n actualizada.',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.atkinsonHyperlegible(
                   color: _secundario,
@@ -339,9 +328,7 @@ class _NuevoReporteScreenState extends State<NuevoReporteScreen> {
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: Paleta.lima.withValues(alpha: 0.30),
-        ),
+        border: Border.all(color: Paleta.lima.withValues(alpha: 0.30)),
       ),
       child: Row(
         children: [
@@ -364,7 +351,7 @@ class _NuevoReporteScreenState extends State<NuevoReporteScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Estás reportando en',
+                  'EstÃ¡s reportando en',
                   style: GoogleFonts.atkinsonHyperlegible(
                     color: _secundario,
                     fontSize: 14,
@@ -416,9 +403,7 @@ class _NuevoReporteScreenState extends State<NuevoReporteScreen> {
     final anchoDisponible = MediaQuery.sizeOf(context).width;
     final ancho = escritorio
         ? ((anchoDisponible - 150) / 3).clamp(190.0, 285.0).toDouble()
-        : ((anchoDisponible - 44 - 12) / 2)
-            .clamp(140.0, 260.0)
-            .toDouble();
+        : ((anchoDisponible - 44 - 12) / 2).clamp(140.0, 260.0).toDouble();
 
     return Wrap(
       spacing: 12,
@@ -536,10 +521,7 @@ class _NuevoReporteScreenState extends State<NuevoReporteScreen> {
       maxLines: 4,
       minLines: 3,
       textCapitalization: TextCapitalization.sentences,
-      style: GoogleFonts.atkinsonHyperlegible(
-        color: _texto,
-        fontSize: 16,
-      ),
+      style: GoogleFonts.atkinsonHyperlegible(color: _texto, fontSize: 16),
       onChanged: (_) {
         if (_errorDetalle != null) {
           setState(() => _errorDetalle = null);
@@ -548,12 +530,9 @@ class _NuevoReporteScreenState extends State<NuevoReporteScreen> {
       decoration: decoracionCampo(
         context,
         etiqueta: 'Detalle',
-        ayuda: 'Ej: fila hasta la puerta, no hay losartán',
+        ayuda: 'Ej: fila hasta la puerta, no hay losartÃ¡n',
         icono: Icons.edit_note_rounded,
-      ).copyWith(
-        alignLabelWithHint: true,
-        errorText: _errorDetalle,
-      ),
+      ).copyWith(alignLabelWithHint: true, errorText: _errorDetalle),
     );
   }
 
@@ -582,10 +561,7 @@ class _NuevoReporteScreenState extends State<NuevoReporteScreen> {
             : const Icon(Icons.send_rounded),
         label: Text(
           _enviando ? 'Enviando reporte...' : 'Enviar reporte',
-          style: GoogleFonts.oswald(
-            fontSize: 19,
-            fontWeight: FontWeight.bold,
-          ),
+          style: GoogleFonts.oswald(fontSize: 19, fontWeight: FontWeight.bold),
         ),
       ),
     );
@@ -612,16 +588,14 @@ class _OpcionTipo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fondo = seleccionado
-    ? const Color(0xFF6F9310)
-    : (oscuro ? Paleta.carbonTarjeta : Colors.white);
+        ? const Color(0xFF6F9310)
+        : (oscuro ? Paleta.carbonTarjeta : Colors.white);
 
-final frente = seleccionado ? Paleta.marino : textoColor;
+    final frente = seleccionado ? Paleta.marino : textoColor;
 
-final borde = seleccionado
-    ? const Color(0xFF263409)
-    : (oscuro
-        ? Paleta.carbonLinea
-        : Paleta.marino.withValues(alpha: 0.15));
+    final borde = seleccionado
+        ? const Color(0xFF263409)
+        : (oscuro ? Paleta.carbonLinea : Paleta.marino.withValues(alpha: 0.15));
 
     return Semantics(
       button: true,
@@ -633,10 +607,7 @@ final borde = seleccionado
         color: fondo,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(19),
-          side: BorderSide(
-            color: borde,
-            width: seleccionado ? 2 : 1,
-          ),
+          side: BorderSide(color: borde, width: seleccionado ? 2 : 1),
         ),
         child: InkWell(
           onTap: onTap,
@@ -703,8 +674,8 @@ class _MensajeError extends StatelessWidget {
 
   @override
   @override
-Widget build(BuildContext context) {
-  final color = Theme.of(context).colorScheme.error;
+  Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme.error;
 
     return Row(
       children: [
@@ -809,8 +780,9 @@ class _EscamasPainter extends CustomPainter {
 
         for (int lado = 0; lado < lados; lado++) {
           final angulo = giroPunto + lado * math.pi * 2 / lados;
-          final irregularidad =
-              lados == 4 ? 1.0 : 0.74 + _random(seed * 53 + lado) * 0.40;
+          final irregularidad = lados == 4
+              ? 1.0
+              : 0.74 + _random(seed * 53 + lado) * 0.40;
           final punto = Offset(
             centroPunto.dx + math.cos(angulo) * rad * irregularidad,
             centroPunto.dy + math.sin(angulo) * rad * irregularidad,
@@ -836,7 +808,13 @@ class _EscamasPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _EscamasPainter oldDelegate) {
-    return oldDelegate.color != color || oldDelegate.opacidad != opacidad || oldDelegate.centro != centro || oldDelegate.radioX != radioX ||
-        oldDelegate.radioY != radioY ||oldDelegate.escala != escala || oldDelegate.semilla != semilla || oldDelegate.giro != giro;
+    return oldDelegate.color != color ||
+        oldDelegate.opacidad != opacidad ||
+        oldDelegate.centro != centro ||
+        oldDelegate.radioX != radioX ||
+        oldDelegate.radioY != radioY ||
+        oldDelegate.escala != escala ||
+        oldDelegate.semilla != semilla ||
+        oldDelegate.giro != giro;
   }
 }
