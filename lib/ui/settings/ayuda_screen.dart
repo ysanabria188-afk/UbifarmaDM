@@ -29,7 +29,7 @@ class AyudaScreen extends StatelessWidget {
       'Tu correo y tu nombre para identificar tus reportes. No pedimos ni mostramos datos clí­nicos ni fórmulas médicas.',
     ),
     (
-      '¿Cómo cambio el tamaÃ±o de letra o el tema?',
+      '¿Cómo cambio el tamaño de letra o el tema?',
       'En Perfil, sección Apariencia. Tus ajustes se guardan en este dispositivo.',
     ),
     (
