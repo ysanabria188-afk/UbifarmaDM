@@ -94,8 +94,8 @@ class _PerfilScreenState extends State<PerfilScreen> {
     if (correo == null) return;
 
     final ok = await _confirmar(
-      'Cambiar contraseÃ±a',
-      'Te enviaremos un enlace a $correo para crear una contraseÃ±a nueva.',
+      'Cambiar contraseña',
+      'Te enviaremos un enlace a $correo para crear una contraseña nueva.',
       'Enviar enlace',
     );
 
@@ -128,17 +128,14 @@ class _PerfilScreenState extends State<PerfilScreen> {
     if (!mounted || error == null) return;
 
     _aviso(
-      error == 'requires-recent-login'
-          ? 'Por seguridad, cierra sesiÃ³n, vuelve a entrar y repite este paso.'
-          : 'No se pudo eliminar la cuenta ($error).',
-    );
+      error == 'requires-recent-login'  ? 'Por seguridad, cierra sesión, vuelve a entrar y repite este paso.'  : 'No se pudo eliminar la cuenta ($error).',);
   }
 
   Future<void> _cerrarSesion() async {
     final ok = await _confirmar(
-      'Â¿Cerrar sesiÃ³n?',
-      'TendrÃ¡s que volver a iniciar sesiÃ³n para reportar.',
-      'Cerrar sesiÃ³n',
+      '¿Cerrar sesión?',
+      'Tendrás que volver a iniciar sesión para reportar.',
+      'Cerrar sesión',
     );
 
     if (ok) await AuthService.cerrarSesion();
@@ -358,7 +355,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Tema de la aplicaciÃ³n',
+            'Tema de la aplicación',
             style: t.titleSmall?.copyWith(fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 13),
@@ -448,7 +445,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
                 secondary: const Icon(Icons.format_bold),
                 title: const Text('Texto en negrita'),
                 subtitle: const Text(
-                  'Letras mÃ¡s gruesas, mÃ¡s fÃ¡ciles de leer',
+                  'Letras más gruesas, más fáciles de leer',
                 ),
                 value: v,
                 onChanged: Ajustes.guardarNegrita,
@@ -482,9 +479,9 @@ class _PerfilScreenState extends State<PerfilScreen> {
                   vertical: 6,
                 ),
                 secondary: const Icon(Icons.vibration),
-                title: const Text('VibraciÃ³n al reportar'),
+                title: const Text('Vibración al reportar'),
                 subtitle: const Text(
-                  'Una vibraciÃ³n suave al enviar un reporte',
+                  'Una vibración suave al enviar un reporte',
                 ),
                 value: v,
                 onChanged: (nuevo) {
@@ -502,7 +499,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
   @override
   Widget build(BuildContext context) {
     final nombre = AuthService.nombre ?? 'Mi cuenta';
-    final correo = AuthService.correo ?? 'SesiÃ³n iniciada';
+    final correo = AuthService.correo ?? 'Sesión iniciada';
     final foto = AuthService.foto;
     final errorColor = Theme.of(context).colorScheme.error;
     final c = Theme.of(context).colorScheme;
@@ -626,7 +623,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
                       _tarjeta(
                         child: _opcion(
                           icono: Icons.support_agent_outlined,
-                          titulo: 'Â¿CÃ³mo funciona?',
+                          titulo: '¿Cómo funciona?',
                           descripcion: 'Preguntas frecuentes y privacidad',
                           onTap: () {
                             Navigator.push(
@@ -655,7 +652,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
                       OutlinedButton.icon(
                         onPressed: _cerrarSesion,
                         icon: const Icon(Icons.logout_rounded),
-                        label: const Text('Cerrar sesiÃ³n'),
+                        label: const Text('Cerrar sesión'),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: errorColor,
                           side: BorderSide(

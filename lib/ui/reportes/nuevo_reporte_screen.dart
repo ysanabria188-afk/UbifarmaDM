@@ -1,4 +1,4 @@
-// Pantalla para crear y enviar reportes sobre el estado de una sede
+﻿// Pantalla para crear y enviar reportes sobre el estado de una sede
 // Permite informar situaciones como demoras, alta ocupacion, falta de medicamentos, quejas o funcionamiento normal
 // Incluye validacion de datos y seleccion del tiempo de espera
 

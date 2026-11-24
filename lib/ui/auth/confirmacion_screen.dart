@@ -36,7 +36,7 @@ class ConfirmacionScreen extends StatelessWidget {
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
-            // En PC se muestra el mismo diseño del celular, centrado.
+
             final escritorio = constraints.maxWidth >= 700;
             final panelW = math.min(constraints.maxWidth, 480.0);
             final panelH = escritorio
@@ -59,7 +59,7 @@ class ConfirmacionScreen extends StatelessWidget {
                 ),
                 child: Stack(
                   children: [
-                    // Primera agrupación de escamas.
+                    //escamas
                     Positioned.fill(
                       child: IgnorePointer(
                         child: CustomPaint(
@@ -76,7 +76,7 @@ class ConfirmacionScreen extends StatelessWidget {
                       ),
                     ),
 
-                    // Segunda agrupación de escamas.
+                    //escamas
                     Positioned.fill(
                       child: IgnorePointer(
                         child: CustomPaint(
@@ -175,7 +175,7 @@ class ConfirmacionScreen extends StatelessWidget {
 
                             const SizedBox(height: 28),
 
-                            // Información de la sede reportada.
+                            // Info de la sede reportada
                             Container(
                               width: double.infinity,
                               padding: const EdgeInsets.all(18),
@@ -243,7 +243,7 @@ class ConfirmacionScreen extends StatelessWidget {
 
                             const SizedBox(height: 30),
 
-                            // Botón para regresar a la sede.
+                            // Boton para regresar a la sede
                             SizedBox(
                               width: double.infinity,
                               height: 56,
@@ -314,8 +314,7 @@ class ConfirmacionScreen extends StatelessWidget {
   }
 }
 
-/// Mismas escamas del resto de pantallas, con centro y radios libres para
-/// colocarlas en los laterales.
+//scamas
 class _EscamasPainter extends CustomPainter {
   final Color color;
   final double opacidad;

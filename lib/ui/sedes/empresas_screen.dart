@@ -1,4 +1,4 @@
-// Pantalla principal de seleccion de empresas farmaceuticas
+﻿// Pantalla principal de seleccion de empresas farmaceuticas
 // Permite acceder a las sedes disponibles de Audifarma y Cruz Verde
 
 import 'dart:math' as math;
@@ -182,7 +182,7 @@ class EmpresasScreen extends StatelessWidget {
                             ),
                             SizedBox(height: escritorio ? 28 : 18),
                             Text(
-                              'Â¡Encuentra lo que necesitas!',
+                              '¡Encuentra lo que necesitas!',
                               style: GoogleFonts.oswald(
                                 color: texto,
                                 fontSize: escritorio ? 34 : 26,

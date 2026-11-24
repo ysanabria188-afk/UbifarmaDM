@@ -1,4 +1,4 @@
-// Pantalla que muestra el catalogo de medicamentos de una sede
+﻿// Pantalla que muestra el catalogo de medicamentos de una sede
 // Permite consultar la disponibilidad, buscar medicamentos y filtrar los resultados según su estado
 // Incluye indicadores de disponibilidad y resumen del catalogo
 
@@ -440,7 +440,7 @@ class _MedicamentosSedeScreenState extends State<MedicamentosSedeScreen> {
 
   Widget _tituloSeccion() {
     return Text(
-      'Cálogo de medicamentos',
+      'Cátalogo de medicamentos',
       style: GoogleFonts.oswald(
         color: _texto,
         fontSize: 24,

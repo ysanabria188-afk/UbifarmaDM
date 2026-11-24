@@ -1,4 +1,4 @@
-// Pantalla de inicio de sesion y registro de usuarios
+﻿// Pantalla de inicio de sesion y registro de usuarios
 // Permite acceder mediante correo y contraseña o con una cuenta de Google, ademas de crear nuevas cuentas y validar los datos ingresados.
 
 import 'dart:math' as math;
