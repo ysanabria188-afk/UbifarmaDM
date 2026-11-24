@@ -598,7 +598,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
                               _separador(),
                               _opcion(
                                 icono: Icons.lock_reset_rounded,
-                                titulo: 'Cambiar contraseÃ±a',
+                                titulo: 'Cambiar contraseña',
                                 descripcion: 'Recibe un enlace en tu correo',
                                 onTap: _cambiarClave,
                               ),
