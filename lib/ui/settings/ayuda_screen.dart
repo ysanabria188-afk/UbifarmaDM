@@ -75,9 +75,7 @@ class AyudaScreen extends StatelessWidget {
                       Positioned.fill(
                         child: CustomPaint(
                           painter: _EscamasPainter(
-                            color: oscuro
-                                ? Paleta.escamasOscuro
-                                : Paleta.escamasClaro,
+                            color: oscuro ? Paleta.escamasOscuro : Paleta.escamasClaro,
                             opacidad: 0.20,
                             centro: Offset(panelW * -0.02, panelH * 0.38),
                             radioX: panelW * 0.42,
@@ -92,9 +90,7 @@ class AyudaScreen extends StatelessWidget {
                       Positioned.fill(
                         child: CustomPaint(
                           painter: _EscamasPainter(
-                            color: oscuro
-                                ? Paleta.escamasOscuro
-                                : Paleta.escamasClaro,
+                            color: oscuro ? Paleta.escamasOscuro : Paleta.escamasClaro,
                             opacidad: 0.20,
                             centro: Offset(panelW * 1.02, panelH * 0.73),
                             radioX: panelW * 0.42,
@@ -117,10 +113,8 @@ class AyudaScreen extends StatelessWidget {
                   constraints: const BoxConstraints(maxWidth: 1050),
                   child: ListView(
                     padding: EdgeInsets.fromLTRB(
-                      escritorio ? 30 : 18,
-                      25,
-                      escritorio ? 30 : 18,
-                      35,
+                      escritorio ? 30 : 18, 25,
+                      escritorio ? 30 : 18, 35,
                     ),
                     children: [
                       // PresentaciÃ³n.
@@ -223,14 +217,10 @@ class AyudaScreen extends StatelessWidget {
                           padding: const EdgeInsets.only(bottom: 12),
                           child: Container(
                             decoration: BoxDecoration(
-                              color: oscuro
-                                  ? Paleta.carbonTarjeta
-                                  : Colors.white,
+                              color: oscuro ? Paleta.carbonTarjeta  : Colors.white,
                               borderRadius: BorderRadius.circular(19),
                               border: Border.all(
-                                color: oscuro
-                                    ? Paleta.carbonLinea
-                                    : c.outlineVariant.withValues(alpha: 0.65),
+                                color: oscuro  ? Paleta.carbonLinea : c.outlineVariant.withValues(alpha: 0.65),
                               ),
                             ),
                             child: Theme(
@@ -244,10 +234,7 @@ class AyudaScreen extends StatelessWidget {
                                   vertical: 8,
                                 ),
                                 childrenPadding: const EdgeInsets.fromLTRB(
-                                  19,
-                                  0,
-                                  19,
-                                  21,
+                                  19, 0,  19, 21,
                                 ),
                                 expandedAlignment: Alignment.centerLeft,
                                 leading: Container(
@@ -261,9 +248,7 @@ class AyudaScreen extends StatelessWidget {
                                   child: Text(
                                     '${indice + 1}',
                                     style: t.labelLarge?.copyWith(
-                                      color: oscuro
-                                          ? Paleta.lima
-                                          : Paleta.marino,
+                                      color: oscuro  ? Paleta.lima  : Paleta.marino,
                                       fontWeight: FontWeight.w800,
                                     ),
                                   ),
@@ -414,8 +399,7 @@ class _EscamasPainter extends CustomPainter {
         final dx = px / radioX;
         final dy = py / radioY;
 
-        final ondulacion =
-            0.08 * math.sin(dx * 5.1 + 1.3) * math.sin(dy * 4.3 + 0.4);
+        final ondulacion = 0.08 * math.sin(dx * 5.1 + 1.3) * math.sin(dy * 4.3 + 0.4);
 
         final t = math.sqrt(dx * dx + dy * dy) + ondulacion;
 
@@ -428,25 +412,18 @@ class _EscamasPainter extends CustomPainter {
 
         final centroPunto = Offset(centro.dx + px, centro.dy + py);
 
-        if (centroPunto.dx < -20 ||
-            centroPunto.dx > size.width + 20 ||
-            centroPunto.dy < -20 ||
-            centroPunto.dy > size.height + 20) {
+        if (centroPunto.dx < -20 || centroPunto.dx > size.width + 20 || centroPunto.dy < -20 || centroPunto.dy > size.height + 20) {
           continue;
         }
 
         final lados = rad < 4.8 * escala ? 4 : 7;
 
-        final giroPunto = lados == 4
-            ? 0.3 + _random(seed + 33) * 0.5
-            : _random(seed + 33) * 0.8;
+        final giroPunto = lados == 4 ? 0.3 + _random(seed + 33) * 0.5  : _random(seed + 33) * 0.8;
 
         for (int lado = 0; lado < lados; lado++) {
           final angulo = giroPunto + lado * math.pi * 2 / lados;
 
-          final irregularidad = lados == 4
-              ? 1.0
-              : 0.74 + _random(seed * 53 + lado) * 0.40;
+          final irregularidad = lados == 4 ? 1.0 : 0.74 + _random(seed * 53 + lado) * 0.40;
 
           final punto = Offset(
             centroPunto.dx + math.cos(angulo) * rad * irregularidad,
@@ -475,13 +452,7 @@ class _EscamasPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _EscamasPainter oldDelegate) {
-    return oldDelegate.color != color ||
-        oldDelegate.opacidad != opacidad ||
-        oldDelegate.centro != centro ||
-        oldDelegate.radioX != radioX ||
-        oldDelegate.radioY != radioY ||
-        oldDelegate.escala != escala ||
-        oldDelegate.semilla != semilla ||
-        oldDelegate.giro != giro;
+    return oldDelegate.color != color ||  oldDelegate.opacidad != opacidad ||  oldDelegate.centro != centro ||  oldDelegate.radioX != radioX ||
+        oldDelegate.radioY != radioY || oldDelegate.escala != escala || oldDelegate.semilla != semilla || oldDelegate.giro != giro;
   }
 }

@@ -110,9 +110,7 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
 
                   final todos = snap.data!;
 
-                  return _tipoSel == null
-                      ? _elegirTipo(todos, escritorio)
-                      : _listaDeTipo(todos, escritorio);
+                  return _tipoSel == null ? _elegirTipo(todos, escritorio)  : _listaDeTipo(todos, escritorio);
                 },
               ),
             ],
@@ -192,7 +190,7 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'InformaciÃ³n de reportes',
+                  'Información de reportes',
                   style: TextStyle(color: _secundario, fontSize: 14),
                 ),
                 const SizedBox(height: 3),
@@ -227,7 +225,7 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
             _encabezado(escritorio),
             SizedBox(height: escritorio ? 30 : 25),
             Text(
-              'Â¿QuÃ© informaciÃ³n buscas?',
+              '¿Qué información buscas?',
               style: TextStyle(
                 color: _texto,
                 fontSize: escritorio ? 30 : 24,
@@ -236,7 +234,7 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
             ),
             const SizedBox(height: 6),
             Text(
-              'Selecciona una categorÃ­a para consultar los reportes de esta sede.',
+              'Selecciona una categoría para consultar los reportes de esta sede.',
               style: TextStyle(color: _secundario, fontSize: 15, height: 1.45),
             ),
             const SizedBox(height: 19),
@@ -287,8 +285,7 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
                 );
               },
             ),
-            ...tiposReporte.where((tp) => tp.$1 != 'falta_medicamento').map((
-              tp,
+            ...tiposReporte.where((tp) => tp.$1 != 'falta_medicamento').map((tp,
             ) {
               final cuantos = todos.where((r) => r.tipo == tp.$1).length;
 
@@ -312,15 +309,15 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
   String _descripcionTipo(String tipo) {
     switch (tipo) {
       case 'normal':
-        return 'Reportes sobre atenciÃ³n y funcionamiento normal.';
+        return 'Reportes sobre atención y funcionamiento normal.';
       case 'demorado':
-        return 'InformaciÃ³n sobre demoras y tiempos de espera.';
+        return 'Información sobre demoras y tiempos de espera.';
       case 'lleno':
-        return 'Reportes sobre ocupaciÃ³n de la sede.';
+        return 'Reportes sobre ocupación de la sede.';
       case 'queja':
         return 'Comentarios y situaciones reportadas por usuarios.';
       default:
-        return 'Consulta los reportes de esta categorÃ­a.';
+        return 'Consulta los reportes de esta categoría.';
     }
   }
 
@@ -334,10 +331,8 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
           children: [
             Padding(
               padding: EdgeInsets.fromLTRB(
-                escritorio ? 30 : 10,
-                9,
-                escritorio ? 30 : 18,
-                12,
+                escritorio ? 30 : 10, 9,
+                escritorio ? 30 : 18, 12,
               ),
               child: Row(
                 children: [
@@ -346,7 +341,7 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
                       setState(() => _tipoSel = null);
                     },
                     icon: const Icon(Icons.arrow_back_rounded),
-                    label: const Text('CategorÃ­as'),
+                    label: const Text('Categorías'),
                   ),
                   const Spacer(),
                   Flexible(
@@ -365,10 +360,8 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
             ),
             Padding(
               padding: EdgeInsets.fromLTRB(
-                escritorio ? 30 : 18,
-                0,
-                escritorio ? 30 : 18,
-                13,
+                escritorio ? 30 : 18, 0,
+                escritorio ? 30 : 18, 13,
               ),
               child: Container(
                 padding: const EdgeInsets.symmetric(
@@ -392,7 +385,7 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'Reportes de esta categorÃ­a',
+                        'Reportes de esta categorí­a',
                         style: TextStyle(
                           color: _texto,
                           fontWeight: FontWeight.w700,
@@ -434,7 +427,7 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
                             ),
                             const SizedBox(height: 16),
                             Text(
-                              'AÃºn no hay reportes',
+                              'Aún no hay reportes',
                               style: TextStyle(
                                 color: _texto,
                                 fontSize: 20,
@@ -444,7 +437,7 @@ class _ReportesSedeScreenState extends State<ReportesSedeScreen> {
                             ),
                             const SizedBox(height: 7),
                             Text(
-                              'Cuando alguien comparta informaciÃ³n de esta categorÃ­a, aparecerÃ¡ aquÃ­.',
+                              'Cuando alguien comparta información de esta categorí­a, aparecerá aquí­.',
                               style: TextStyle(
                                 color: _secundario,
                                 height: 1.45,
@@ -494,13 +487,9 @@ class _TarjetaTipo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textoColor = oscuro ? Paleta.carbonTexto : Paleta.marino;
-    final secundario = oscuro
-        ? Paleta.carbonTextoSecundario
-        : Paleta.textoSecundario;
+    final secundario = oscuro ? Paleta.carbonTextoSecundario : Paleta.textoSecundario;
     final fondo = oscuro ? Paleta.carbonTarjeta : Colors.white;
-    final linea = oscuro
-        ? Paleta.carbonLinea
-        : Paleta.marino.withValues(alpha: 0.12);
+    final linea = oscuro ? Paleta.carbonLinea : Paleta.marino.withValues(alpha: 0.12);
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -560,11 +549,7 @@ class _TarjetaTipo extends StatelessWidget {
                       borderRadius: BorderRadius.circular(11),
                     ),
                     child: Text(
-                      '$cuantos',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: Paleta.lima,
-                        fontWeight: FontWeight.w800,
+                      '$cuantos', textAlign: TextAlign.center,  style: const TextStyle( color: Paleta.lima, fontWeight: FontWeight.w800,
                       ),
                     ),
                   ),
@@ -631,8 +616,7 @@ class _ItemReporte extends StatelessWidget {
                 ),
                 if (r.detalle.isNotEmpty) ...[
                   const SizedBox(height: 7),
-                  Text(
-                    r.detalle,
+                  Text(r.detalle,
                     style: TextStyle(color: textoColor, height: 1.4),
                   ),
                 ],
@@ -803,13 +787,7 @@ class _EscamasPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _EscamasPainter oldDelegate) {
-    return oldDelegate.color != color ||
-        oldDelegate.opacidad != opacidad ||
-        oldDelegate.centro != centro ||
-        oldDelegate.radioX != radioX ||
-        oldDelegate.radioY != radioY ||
-        oldDelegate.escala != escala ||
-        oldDelegate.semilla != semilla ||
-        oldDelegate.giro != giro;
+    return oldDelegate.color != color || oldDelegate.opacidad != opacidad ||  oldDelegate.centro != centro ||  oldDelegate.radioX != radioX ||
+        oldDelegate.radioY != radioY ||  oldDelegate.escala != escala ||  oldDelegate.semilla != semilla ||  oldDelegate.giro != giro;
   }
 }

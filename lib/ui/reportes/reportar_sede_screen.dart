@@ -79,7 +79,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
     String? errDetalle;
 
     if (tipo == 'queja' && texto.isEmpty) {
-      errDetalle = 'CuÃ©ntanos quÃ© pasÃ³';
+      errDetalle = 'Cuéntanos qué pasá';
     }
 
     if (tipo == null || errDetalle != null) {
@@ -109,7 +109,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
       navigator.pop();
 
       messenger.showSnackBar(
-        const SnackBar(content: Text('Â¡Gracias por reportar!')),
+        const SnackBar(content: Text('¡Gracias por reportar!')),
       );
     } catch (e) {
       if (mounted) setState(() => _enviando = false);
@@ -140,7 +140,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
       navigator.pop();
 
       messenger.showSnackBar(
-        const SnackBar(content: Text('Â¡Gracias! Disponibilidad actualizada')),
+        const SnackBar(content: Text('¡Gracias! Disponibilidad actualizada')),
       );
     } catch (e) {
       if (mounted) setState(() => _enviando = false);
@@ -165,7 +165,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
           onChanged: (v) => texto = v,
           decoration: const InputDecoration(
             labelText: 'Nombre y presentaciÃ³n',
-            helperText: 'Ej: LosartÃ¡n 50 mg',
+            helperText: 'Ej: Losartán 50 mg',
           ),
         ),
         actions: [
@@ -376,7 +376,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
             if (_errorTipo)
               Padding(
                 padding: const EdgeInsets.only(top: 13),
-                child: _MensajeError(texto: 'Elige una opciÃ³n para continuar'),
+                child: _MensajeError(texto: 'Elige una opción para continuar'),
               ),
             if (esDisponibilidad) ...[
               const SizedBox(height: 25),
@@ -386,7 +386,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
                 _medicamentoSeleccionado(),
                 const SizedBox(height: 18),
                 Text(
-                  'Â¿Hay ${_med!.nombre} en esta sede?',
+                  '¿Hay ${_med!.nombre} en esta sede?',
                   style: GoogleFonts.oswald(
                     color: _texto,
                     fontSize: 23,
@@ -407,7 +407,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
             ],
             const SizedBox(height: 18),
             Text(
-              'Tu aporte ayuda a mantener la informaciÃ³n actualizada.',
+              'Tu aporte ayuda a mantener la información actualizada.',
               textAlign: TextAlign.center,
               style: GoogleFonts.atkinsonHyperlegible(
                 color: _secundario,
@@ -484,7 +484,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Â¿QuÃ© quieres reportar?',
+          '¿Qué quieres reportar?',
           style: GoogleFonts.oswald(
             color: _texto,
             fontSize: 28,
@@ -493,7 +493,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
         ),
         const SizedBox(height: 5),
         Text(
-          'Selecciona la situaciÃ³n que mejor describa lo que ocurre.',
+          'Selecciona la situación que mejor describa lo que ocurre.',
           style: GoogleFonts.atkinsonHyperlegible(
             color: _secundario,
             fontSize: 16,
@@ -609,7 +609,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          obligatorio ? 'CuÃ©ntanos los detalles' : 'InformaciÃ³n adicional',
+          obligatorio ? 'Cuéntanos los detalles' : 'Información adicional',
           style: GoogleFonts.oswald(
             color: _texto,
             fontSize: 23,
@@ -620,7 +620,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
         Text(
           obligatorio
               ? 'Este campo es necesario para este tipo de reporte.'
-              : 'Puedes aÃ±adir informaciÃ³n que ayude a otras personas.',
+              : 'Puedes añadir información que ayude a otras personas.',
           style: GoogleFonts.atkinsonHyperlegible(
             color: _secundario,
             fontSize: 14,
@@ -679,7 +679,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
       stream: _catalogo,
       builder: (context, snap) {
         if (snap.hasError) {
-          return _mensajeEstado('No se pudo cargar el catÃ¡logo');
+          return _mensajeEstado('No se pudo cargar el catálogo');
         }
 
         if (!snap.hasData) {
@@ -720,7 +720,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          '${snap.data!.length} medicamentos en el catÃ¡logo',
+                          '${snap.data!.length} medicamentos en el catálogo',
                           style: GoogleFonts.atkinsonHyperlegible(
                             color: _secundario,
                             fontSize: 13,
@@ -751,7 +751,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
                   ),
                   suffixIcon: _busquedaMed.isNotEmpty
                       ? IconButton(
-                          tooltip: 'Limpiar bÃºsqueda',
+                          tooltip: 'Limpiar búsqueda',
                           onPressed: () => setState(() => _busquedaMed = ''),
                           icon: Icon(Icons.close_rounded, color: _secundario),
                         )
@@ -794,7 +794,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
                       const SizedBox(height: 9),
                       Text(
                         snap.data!.isEmpty
-                            ? 'AÃºn no hay medicamentos en la lista'
+                            ? 'Aún no hay medicamentos en la lista'
                             : 'No encontramos "$texto"',
                         style: GoogleFonts.atkinsonHyperlegible(
                           color: _secundario,
@@ -928,7 +928,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
             ),
           ),
           IconButton(
-            tooltip: 'Quitar selecciÃ³n',
+            tooltip: 'Quitar selección',
             onPressed: () => setState(() => _med = null),
             icon: Icon(Icons.close_rounded, color: _secundario),
           ),
@@ -955,7 +955,7 @@ class _ReportarSedeScreenState extends State<ReportarSedeScreen> {
                       ),
                     )
                   : const Icon(Icons.check_circle_outline_rounded),
-              label: Text(_enviando ? 'Enviando...' : 'SÃ­ hay'),
+              label: Text(_enviando ? 'Enviando...' : 'Sí­ hay'),
               style: FilledButton.styleFrom(
                 backgroundColor: Paleta.lima,
                 foregroundColor: Paleta.marino,
@@ -1241,23 +1241,16 @@ class _EscamasPainter extends CustomPainter {
 
         final centroPunto = Offset(centro.dx + px, centro.dy + py);
 
-        if (centroPunto.dx < -20 ||
-            centroPunto.dx > size.width + 20 ||
-            centroPunto.dy < -20 ||
-            centroPunto.dy > size.height + 20) {
+        if (centroPunto.dx < -20 || centroPunto.dx > size.width + 20 || centroPunto.dy < -20 || centroPunto.dy > size.height + 20) {
           continue;
         }
 
         final lados = rad < 4.8 * escala ? 4 : 7;
-        final giroPunto = lados == 4
-            ? 0.3 + _random(seed + 33) * 0.5
-            : _random(seed + 33) * 0.8;
+        final giroPunto = lados == 4 ? 0.3 + _random(seed + 33) * 0.5 : _random(seed + 33) * 0.8;
 
         for (int lado = 0; lado < lados; lado++) {
           final angulo = giroPunto + lado * math.pi * 2 / lados;
-          final irregularidad = lados == 4
-              ? 1.0
-              : 0.74 + _random(seed * 53 + lado) * 0.40;
+          final irregularidad = lados == 4 ? 1.0 : 0.74 + _random(seed * 53 + lado) * 0.40;
           final punto = Offset(
             centroPunto.dx + math.cos(angulo) * rad * irregularidad,
             centroPunto.dy + math.sin(angulo) * rad * irregularidad,
@@ -1275,21 +1268,13 @@ class _EscamasPainter extends CustomPainter {
     canvas.drawPath(
       camino,
       Paint()
-        ..color = color.withValues(alpha: opacidad)
-        ..style = PaintingStyle.fill
-        ..isAntiAlias = true,
+        ..color = color.withValues(alpha: opacidad) ..style = PaintingStyle.fill ..isAntiAlias = true,
     );
   }
 
   @override
   bool shouldRepaint(covariant _EscamasPainter oldDelegate) {
-    return oldDelegate.color != color ||
-        oldDelegate.opacidad != opacidad ||
-        oldDelegate.centro != centro ||
-        oldDelegate.radioX != radioX ||
-        oldDelegate.radioY != radioY ||
-        oldDelegate.escala != escala ||
-        oldDelegate.semilla != semilla ||
-        oldDelegate.giro != giro;
+    return oldDelegate.color != color || oldDelegate.opacidad != opacidad || oldDelegate.centro != centro ||  oldDelegate.radioX != radioX ||
+        oldDelegate.radioY != radioY ||  oldDelegate.escala != escala ||  oldDelegate.semilla != semilla || oldDelegate.giro != giro;
   }
 }

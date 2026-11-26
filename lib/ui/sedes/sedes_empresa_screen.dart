@@ -99,14 +99,11 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
 
   Color get _texto => _oscuro ? Paleta.carbonTexto : Paleta.marino;
 
-  Color get _secundario => _oscuro
-      ? Paleta.carbonTextoSecundario
-      : Paleta.marino.withValues(alpha: 0.65);
+  Color get _secundario => _oscuro  ? Paleta.carbonTextoSecundario : Paleta.marino.withValues(alpha: 0.65);
 
   Color get _colorTarjeta => _oscuro ? Paleta.carbonTarjeta : Colors.white;
 
-  Color get _linea =>
-      _oscuro ? Paleta.carbonLinea : Paleta.marino.withValues(alpha: 0.12);
+  Color get _linea => _oscuro ? Paleta.carbonLinea : Paleta.marino.withValues(alpha: 0.12);
 
   String _clave(Sede s) => '${widget.empresa}|${s.nombre}|${s.lat}|${s.lng}';
 
@@ -157,8 +154,7 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
     return Scaffold(
       backgroundColor: _fondo,
       appBar: AppBar(
-        title: Text(
-          'Sedes ${widget.nombreEmpresa}',
+        title: Text('Sedes ${widget.nombreEmpresa}',
           style: TextStyle(color: _texto, fontWeight: FontWeight.w800),
         ),
         backgroundColor: _fondo,
@@ -176,9 +172,7 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
                 child: IgnorePointer(
                   child: CustomPaint(
                     painter: _EscamasPainter(
-                      color: _oscuro
-                          ? Paleta.escamasOscuro
-                          : Paleta.escamasClaro,
+                      color: _oscuro ? Paleta.escamasOscuro : Paleta.escamasClaro,
                       opacidad: 0.20,
                       centro: Offset(-ancho * 0.02, alto * 0.38),
                       radioX: ancho * 0.42,
@@ -193,9 +187,7 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
                 child: IgnorePointer(
                   child: CustomPaint(
                     painter: _EscamasPainter(
-                      color: _oscuro
-                          ? Paleta.escamasOscuro
-                          : Paleta.escamasClaro,
+                      color: _oscuro ? Paleta.escamasOscuro  : Paleta.escamasClaro,
                       opacidad: 0.20,
                       centro: Offset(ancho * 1.02, alto * 0.73),
                       radioX: ancho * 0.42,
@@ -289,15 +281,10 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
 
         final sedes = todas.where((s) {
           final okEstado = switch (_filtro) {
-            'todas' => true,
-            'favoritas' => favs.contains(_clave(s)),
-            _ => s.estadoMostrado == _filtro,
+            'todas' => true, 'favoritas' => favs.contains(_clave(s)), _ => s.estadoMostrado == _filtro,
           };
 
-          final okTexto =
-              q.isEmpty ||
-              s.nombre.toLowerCase().contains(q) ||
-              s.direccion.toLowerCase().contains(q);
+          final okTexto = q.isEmpty || s.nombre.toLowerCase().contains(q) || s.direccion.toLowerCase().contains(q);
 
           return okEstado && okTexto;
         }).toList();
@@ -331,12 +318,7 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
         }
 
         const filtros = [
-          'todas',
-          'favoritas',
-          'normal',
-          'demorado',
-          'lleno',
-          'cerrado',
+          'todas', 'favoritas', 'normal', 'demorado', 'lleno', 'cerrado',
         ];
 
         return Column(
@@ -373,9 +355,7 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
                       final sel = _filtro == f;
 
                       final etiqueta = switch (f) {
-                        'todas' => 'Todas',
-                        'favoritas' => 'Mis sedes',
-                        _ => _textoEstado(f),
+                        'todas' => 'Todas', 'favoritas' => 'Mis sedes', _ => _textoEstado(f),
                       };
 
                       return Padding(
@@ -402,8 +382,7 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
             Expanded(
               child: RefreshIndicator(
                 onRefresh: _actualizar,
-                child: sedes.isEmpty
-                    ? ListView(
+                child: sedes.isEmpty ? ListView(
                         physics: const AlwaysScrollableScrollPhysics(),
                         children: [
                           ConstrainedBox(
@@ -501,8 +480,7 @@ class _SedesEmpresaScreenState extends State<SedesEmpresaScreen> {
                     ),
                     const SizedBox(width: 10),
                     Expanded(
-                      child: Text(
-                        s.horarioTexto,
+                      child: Text(s.horarioTexto,
                         style: TextStyle(color: _secundario, fontSize: 13),
                       ),
                     ),
@@ -869,9 +847,7 @@ class _MapaSedesState extends State<_MapaSedes> {
             child: FlutterMap(
               mapController: _mapController,
               options: MapOptions(
-                initialCenter: widget.sedes.isNotEmpty
-                    ? LatLng(widget.sedes.first.lat, widget.sedes.first.lng)
-                    : const LatLng(4.6097, -74.0817),
+                initialCenter: widget.sedes.isNotEmpty  ? LatLng(widget.sedes.first.lat, widget.sedes.first.lng)  : const LatLng(4.6097, -74.0817),
                 initialZoom: 12,
                 minZoom: _zoomMin,
                 maxZoom: _zoomMax,
@@ -1029,8 +1005,7 @@ class _MapaSedesState extends State<_MapaSedes> {
                     size: 19,
                   ),
                   const SizedBox(width: 7),
-                  Text(
-                    '${widget.sedes.length} ${widget.sedes.length == 1 ? 'sede' : 'sedes'} en el mapa',
+                  Text('${widget.sedes.length} ${widget.sedes.length == 1 ? 'sede' : 'sedes'} en el mapa',
                     style: TextStyle(
                       color: texto,
                       fontSize: 12,
@@ -1231,10 +1206,7 @@ class _EscamasPainter extends CustomPainter {
 
         final centroPunto = Offset(centro.dx + px, centro.dy + py);
 
-        if (centroPunto.dx < -20 ||
-            centroPunto.dx > size.width + 20 ||
-            centroPunto.dy < -20 ||
-            centroPunto.dy > size.height + 20) {
+        if (centroPunto.dx < -20 || centroPunto.dx > size.width + 20 ||  centroPunto.dy < -20 ||  centroPunto.dy > size.height + 20) {
           continue;
         }
 
@@ -1247,9 +1219,7 @@ class _EscamasPainter extends CustomPainter {
         for (int lado = 0; lado < lados; lado++) {
           final angulo = giroPunto + lado * math.pi * 2 / lados;
 
-          final irregularidad = lados == 4
-              ? 1.0
-              : 0.74 + _random(seed * 53 + lado) * 0.40;
+          final irregularidad = lados == 4  ? 1.0  : 0.74 + _random(seed * 53 + lado) * 0.40;
 
           final punto = Offset(
             centroPunto.dx + math.cos(angulo) * rad * irregularidad,
@@ -1278,13 +1248,7 @@ class _EscamasPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _EscamasPainter oldDelegate) {
-    return oldDelegate.color != color ||
-        oldDelegate.opacidad != opacidad ||
-        oldDelegate.centro != centro ||
-        oldDelegate.radioX != radioX ||
-        oldDelegate.radioY != radioY ||
-        oldDelegate.escala != escala ||
-        oldDelegate.semilla != semilla ||
-        oldDelegate.giro != giro;
+    return oldDelegate.color != color ||  oldDelegate.opacidad != opacidad ||  oldDelegate.centro != centro ||  oldDelegate.radioX != radioX ||
+        oldDelegate.radioY != radioY ||  oldDelegate.escala != escala ||  oldDelegate.semilla != semilla ||  oldDelegate.giro != giro;
   }
 }
