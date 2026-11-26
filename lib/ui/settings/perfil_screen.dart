@@ -109,15 +109,15 @@ class _PerfilScreenState extends State<PerfilScreen> {
       error == null
           ? 'Enlace enviado. Revisa tu correo.'
           : error == 'network-request-failed'
-          ? 'Sin conexiÃ³n. IntÃ©ntalo de nuevo.'
+          ? 'Sin conexión. Inténtalo de nuevo.'
           : 'No se pudo enviar el enlace ($error).',
     );
   }
 
   Future<void> _eliminarCuenta() async {
     final ok = await _confirmar(
-      'Â¿Eliminar tu cuenta?',
-      'Esta acciÃ³n no se puede deshacer. PerderÃ¡s el acceso con este correo.',
+      '¿Eliminar tu cuenta?',
+      'Esta acción no se puede deshacer. Perderás el acceso con este correo.',
       'Eliminar',
     );
 
@@ -243,8 +243,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
               backgroundColor: Paleta.periwinkle,
               foregroundColor: Paleta.marino,
               backgroundImage: foto != null ? NetworkImage(foto) : null,
-              child: foto == null
-                  ? const Icon(Icons.person_outline, size: 39)
+              child: foto == null ? const Icon(Icons.person_outline, size: 39)
                   : null,
             ),
           ),
@@ -320,18 +319,14 @@ class _PerfilScreenState extends State<PerfilScreen> {
           color: color ?? c.onSurface,
         ),
       ),
-      subtitle: descripcion == null
-          ? null
-          : Text(
+      subtitle: descripcion == null ? null : Text(
               descripcion,
               style: t.bodySmall?.copyWith(
                 color: c.onSurfaceVariant,
                 height: 1.4,
               ),
             ),
-      trailing: onTap == null
-          ? null
-          : Icon(Icons.chevron_right_rounded, color: c.onSurfaceVariant),
+      trailing: onTap == null ? null : Icon(Icons.chevron_right_rounded, color: c.onSurfaceVariant),
       onTap: onTap,
     );
   }
@@ -354,8 +349,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Tema de la aplicación',
+          Text('Tema de la aplicación',
             style: t.titleSmall?.copyWith(fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 13),
@@ -392,8 +386,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
             },
           ),
           const SizedBox(height: 24),
-          Text(
-            'TamaÃ±o de letra',
+          Text('Tamaño de letra',
             style: t.titleSmall?.copyWith(fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 13),
@@ -419,7 +412,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
           ),
           const SizedBox(height: 13),
           Text(
-            'Se suma al tamaÃ±o de letra de tu celular. Tus ajustes se guardan en este dispositivo.',
+            'Se suma al tamaño de letra de tu celular. Tus ajustes se guardan en este dispositivo.',
             style: t.bodySmall?.copyWith(
               color: c.onSurfaceVariant,
               height: 1.5,
@@ -535,9 +528,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
                       Positioned.fill(
                         child: CustomPaint(
                           painter: _EscamasPainter(
-                            color: oscuro
-                                ? Paleta.escamasOscuro
-                                : Paleta.escamasClaro,
+                            color: oscuro ? Paleta.escamasOscuro : Paleta.escamasClaro,
                             opacidad: 0.20,
                             centro: Offset(panelW * -0.02, panelH * 0.38),
                             radioX: panelW * 0.42,
@@ -552,9 +543,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
                       Positioned.fill(
                         child: CustomPaint(
                           painter: _EscamasPainter(
-                            color: oscuro
-                                ? Paleta.escamasOscuro
-                                : Paleta.escamasClaro,
+                            color: oscuro  ? Paleta.escamasOscuro  : Paleta.escamasClaro,
                             opacidad: 0.20,
                             centro: Offset(panelW * 1.02, panelH * 0.73),
                             radioX: panelW * 0.42,
@@ -577,15 +566,11 @@ class _PerfilScreenState extends State<PerfilScreen> {
                   constraints: const BoxConstraints(maxWidth: 1050),
                   child: ListView(
                     padding: EdgeInsets.fromLTRB(
-                      escritorio ? 30 : 18,
-                      24,
-                      escritorio ? 30 : 18,
-                      35,
+                      escritorio ? 30 : 18, 24,
+                      escritorio ? 30 : 18, 35,
                     ),
                     children: [
-                      _encabezadoUsuario(context, nombre, correo, foto),
-                      _titulo('Cuenta', Icons.manage_accounts_outlined),
-                      _tarjeta(
+                      _encabezadoUsuario(context, nombre, correo, foto),_titulo('Cuenta', Icons.manage_accounts_outlined),_tarjeta(
                         child: Column(
                           children: [
                             _opcion(
@@ -750,25 +735,18 @@ class _EscamasPainter extends CustomPainter {
 
         final centroPunto = Offset(centro.dx + px, centro.dy + py);
 
-        if (centroPunto.dx < -20 ||
-            centroPunto.dx > size.width + 20 ||
-            centroPunto.dy < -20 ||
-            centroPunto.dy > size.height + 20) {
+        if (centroPunto.dx < -20 ||  centroPunto.dx > size.width + 20 ||  centroPunto.dy < -20 ||  centroPunto.dy > size.height + 20) {
           continue;
         }
 
         final lados = rad < 4.8 * escala ? 4 : 7;
 
-        final giroPunto = lados == 4
-            ? 0.3 + _random(seed + 33) * 0.5
-            : _random(seed + 33) * 0.8;
+        final giroPunto = lados == 4 ? 0.3 + _random(seed + 33) * 0.5  : _random(seed + 33) * 0.8;
 
         for (int lado = 0; lado < lados; lado++) {
           final angulo = giroPunto + lado * math.pi * 2 / lados;
 
-          final irregularidad = lados == 4
-              ? 1.0
-              : 0.74 + _random(seed * 53 + lado) * 0.40;
+          final irregularidad = lados == 4   ? 1.0 : 0.74 + _random(seed * 53 + lado) * 0.40;
 
           final punto = Offset(
             centroPunto.dx + math.cos(angulo) * rad * irregularidad,
@@ -797,13 +775,7 @@ class _EscamasPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _EscamasPainter oldDelegate) {
-    return oldDelegate.color != color ||
-        oldDelegate.opacidad != opacidad ||
-        oldDelegate.centro != centro ||
-        oldDelegate.radioX != radioX ||
-        oldDelegate.radioY != radioY ||
-        oldDelegate.escala != escala ||
-        oldDelegate.semilla != semilla ||
-        oldDelegate.giro != giro;
+    return oldDelegate.color != color ||  oldDelegate.opacidad != opacidad ||  oldDelegate.centro != centro ||  oldDelegate.radioX != radioX ||
+        oldDelegate.radioY != radioY ||  oldDelegate.escala != escala ||  oldDelegate.semilla != semilla ||  oldDelegate.giro != giro;
   }
 }

@@ -62,10 +62,10 @@ class _NuevoReporteScreenState extends State<NuevoReporteScreen> {
 
     if (tipo != null && texto.isEmpty) {
       if (tipo == 'falta_medicamento') {
-        errDetalle = 'Escribe quÃ© medicamento falta';
+        errDetalle = 'Escribe qué medicamento falta';
       }
       if (tipo == 'queja') {
-        errDetalle = 'CuÃ©ntanos quÃ© pasÃ³';
+        errDetalle = 'Cuéntanos qué pasá';
       }
     }
 
@@ -93,7 +93,7 @@ class _NuevoReporteScreenState extends State<NuevoReporteScreen> {
     s.reportes.add(
       Reporte(
         tipo,
-        texto.isEmpty ? 'Reporte rÃ¡pido de un toque' : texto,
+        texto.isEmpty ? 'Reporte rápido de un toque' : texto,
         conEspera ? _espera.round() : 0,
         DateTime.now(),
       ),
@@ -271,14 +271,14 @@ class _NuevoReporteScreenState extends State<NuevoReporteScreen> {
             _tarjetaSede(escritorio),
             const SizedBox(height: 27),
             _titulo(
-              'Â¿QuÃ© quieres reportar?',
-              'Selecciona la situaciÃ³n que mejor describa lo que ocurre.',
+              '¿Qué quieres reportar?',
+              'Selecciona la situación que mejor describa lo que ocurre.',
             ),
             const SizedBox(height: 18),
             _opciones(escritorio),
             if (_errorTipo) ...[
               const SizedBox(height: 13),
-              const _MensajeError(texto: 'Elige una opciÃ³n para continuar'),
+              const _MensajeError(texto: 'Elige una opción para continuar'),
             ],
             if (_tipo == 'demorado' || _tipo == 'lleno') ...[
               const SizedBox(height: 25),
@@ -287,11 +287,11 @@ class _NuevoReporteScreenState extends State<NuevoReporteScreen> {
             const SizedBox(height: 27),
             _titulo(
               _tipo == 'falta_medicamento' || _tipo == 'queja'
-                  ? 'CuÃ©ntanos los detalles'
-                  : 'InformaciÃ³n adicional',
+                  ? 'Cuéntanos los detalles'
+                  : 'Información adicional',
               _tipo == 'falta_medicamento' || _tipo == 'queja'
                   ? 'Este campo es necesario para este tipo de reporte.'
-                  : 'Puedes aÃ±adir informaciÃ³n que ayude a otras personas.',
+                  : 'Puedes añadir información que ayude a otras personas.',
             ),
             const SizedBox(height: 14),
             _campoDetalle(),
@@ -300,7 +300,7 @@ class _NuevoReporteScreenState extends State<NuevoReporteScreen> {
             const SizedBox(height: 14),
             Center(
               child: Text(
-                'Tu aporte ayuda a mantener la informaciÃ³n actualizada.',
+                'Tu aporte ayuda a mantener la información actualizada.',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.atkinsonHyperlegible(
                   color: _secundario,
@@ -351,7 +351,7 @@ class _NuevoReporteScreenState extends State<NuevoReporteScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'EstÃ¡s reportando en',
+                  'Estás reportando en',
                   style: GoogleFonts.atkinsonHyperlegible(
                     color: _secundario,
                     fontSize: 14,
@@ -494,16 +494,12 @@ class _NuevoReporteScreenState extends State<NuevoReporteScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'Sin espera',
-                style: GoogleFonts.atkinsonHyperlegible(
+              Text('Sin espera', style: GoogleFonts.atkinsonHyperlegible(
                   color: _secundario,
                   fontSize: 13,
                 ),
               ),
-              Text(
-                '240 min',
-                style: GoogleFonts.atkinsonHyperlegible(
+              Text('240 min', style: GoogleFonts.atkinsonHyperlegible(
                   color: _secundario,
                   fontSize: 13,
                 ),
@@ -530,7 +526,7 @@ class _NuevoReporteScreenState extends State<NuevoReporteScreen> {
       decoration: decoracionCampo(
         context,
         etiqueta: 'Detalle',
-        ayuda: 'Ej: fila hasta la puerta, no hay losartÃ¡n',
+        ayuda: 'Ej: fila hasta la puerta, no hay losartán',
         icono: Icons.edit_note_rounded,
       ).copyWith(alignLabelWithHint: true, errorText: _errorDetalle),
     );
@@ -549,8 +545,7 @@ class _NuevoReporteScreenState extends State<NuevoReporteScreen> {
           ),
         ),
         onPressed: _enviando ? null : _enviar,
-        icon: _enviando
-            ? const SizedBox(
+        icon: _enviando ? const SizedBox(
                 width: 21,
                 height: 21,
                 child: CircularProgressIndicator(
@@ -754,8 +749,7 @@ class _EscamasPainter extends CustomPainter {
 
         final dx = px / radioX;
         final dy = py / radioY;
-        final ondulacion =
-            0.08 * math.sin(dx * 5.1 + 1.3) * math.sin(dy * 4.3 + 0.4);
+        final ondulacion =  0.08 * math.sin(dx * 5.1 + 1.3) * math.sin(dy * 4.3 + 0.4);
         final t = math.sqrt(dx * dx + dy * dy) + ondulacion;
 
         if (t >= 1) continue;
@@ -780,9 +774,7 @@ class _EscamasPainter extends CustomPainter {
 
         for (int lado = 0; lado < lados; lado++) {
           final angulo = giroPunto + lado * math.pi * 2 / lados;
-          final irregularidad = lados == 4
-              ? 1.0
-              : 0.74 + _random(seed * 53 + lado) * 0.40;
+          final irregularidad = lados == 4  ? 1.0  : 0.74 + _random(seed * 53 + lado) * 0.40;
           final punto = Offset(
             centroPunto.dx + math.cos(angulo) * rad * irregularidad,
             centroPunto.dy + math.sin(angulo) * rad * irregularidad,
@@ -808,13 +800,7 @@ class _EscamasPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _EscamasPainter oldDelegate) {
-    return oldDelegate.color != color ||
-        oldDelegate.opacidad != opacidad ||
-        oldDelegate.centro != centro ||
-        oldDelegate.radioX != radioX ||
-        oldDelegate.radioY != radioY ||
-        oldDelegate.escala != escala ||
-        oldDelegate.semilla != semilla ||
-        oldDelegate.giro != giro;
+    return oldDelegate.color != color ||  oldDelegate.opacidad != opacidad ||  oldDelegate.centro != centro ||  oldDelegate.radioX != radioX ||
+        oldDelegate.radioY != radioY ||  oldDelegate.escala != escala ||  oldDelegate.semilla != semilla ||  oldDelegate.giro != giro;
   }
 }

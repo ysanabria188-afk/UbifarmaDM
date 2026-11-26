@@ -25,9 +25,7 @@ class TestimoniosScreen extends StatelessWidget {
           final panelH = constraints.maxHeight;
           final escala = (panelW / 390 * 0.62).clamp(0.5, 0.9);
 
-          final colorEscamas = oscuro
-              ? const Color(0xFFB3EB07)
-              : const Color(0xFFAEB4BE);
+          final colorEscamas = oscuro ? const Color(0xFFB3EB07) : const Color(0xFFAEB4BE);
 
           return Stack(
             children: [
@@ -82,8 +80,7 @@ class TestimoniosScreen extends StatelessWidget {
                           Row(
                             children: [
                               Expanded(
-                                child: Text(
-                                  'Experiencias de la comunidad',
+                                child: Text('Experiencias de la comunidad',
                                   style: texto.titleMedium?.copyWith(
                                     fontWeight: FontWeight.w800,
                                   ),
@@ -98,8 +95,7 @@ class TestimoniosScreen extends StatelessWidget {
                                   color: Paleta.lima.withValues(alpha: 0.14),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
-                                child: Text(
-                                  '${testimonios.length} ${testimonios.length == 1 ? 'historia' : 'historias'}',
+                                child: Text('${testimonios.length} ${testimonios.length == 1 ? 'historia' : 'historias'}',
                                   style: texto.labelMedium?.copyWith(
                                     color: Paleta.lima,
                                     fontWeight: FontWeight.w800,
@@ -111,8 +107,7 @@ class TestimoniosScreen extends StatelessWidget {
 
                           const SizedBox(height: 15),
 
-                          if (testimonios.isEmpty)
-                            _estadoVacio(context)
+                          if (testimonios.isEmpty) _estadoVacio(context)
                           else
                             LayoutBuilder(
                               builder: (context, innerConstraints) {
@@ -405,8 +400,7 @@ class _EscamasPainter extends CustomPainter {
         final dx = px / radioX;
         final dy = py / radioY;
 
-        final ondulacion =
-            0.08 * math.sin(dx * 5.1 + 1.3) * math.sin(dy * 4.3 + 0.4);
+        final ondulacion = 0.08 * math.sin(dx * 5.1 + 1.3) * math.sin(dy * 4.3 + 0.4);
 
         final t = math.sqrt(dx * dx + dy * dy) + ondulacion;
 
@@ -419,25 +413,18 @@ class _EscamasPainter extends CustomPainter {
 
         final centroPunto = Offset(centro.dx + px, centro.dy + py);
 
-        if (centroPunto.dx < -20 ||
-            centroPunto.dx > size.width + 20 ||
-            centroPunto.dy < -20 ||
-            centroPunto.dy > size.height + 20) {
+        if (centroPunto.dx < -20 || centroPunto.dx > size.width + 20 ||  centroPunto.dy < -20 ||  centroPunto.dy > size.height + 20) {
           continue;
         }
 
         final lados = rad < 4.8 * escala ? 4 : 7;
 
-        final giroPunto = lados == 4
-            ? 0.3 + _random(seed + 33) * 0.5
-            : _random(seed + 33) * 0.8;
+        final giroPunto = lados == 4 ? 0.3 + _random(seed + 33) * 0.5 : _random(seed + 33) * 0.8;
 
         for (int lado = 0; lado < lados; lado++) {
           final angulo = giroPunto + lado * math.pi * 2 / lados;
 
-          final irregularidad = lados == 4
-              ? 1.0
-              : 0.74 + _random(seed * 53 + lado) * 0.40;
+          final irregularidad = lados == 4  ? 1.0  : 0.74 + _random(seed * 53 + lado) * 0.40;
 
           final punto = Offset(
             centroPunto.dx + math.cos(angulo) * rad * irregularidad,
@@ -466,13 +453,7 @@ class _EscamasPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _EscamasPainter oldDelegate) {
-    return oldDelegate.color != color ||
-        oldDelegate.opacidad != opacidad ||
-        oldDelegate.centro != centro ||
-        oldDelegate.radioX != radioX ||
-        oldDelegate.radioY != radioY ||
-        oldDelegate.escala != escala ||
-        oldDelegate.semilla != semilla ||
-        oldDelegate.giro != giro;
+    return oldDelegate.color != color || oldDelegate.opacidad != opacidad ||  oldDelegate.centro != centro ||  oldDelegate.radioX != radioX ||
+        oldDelegate.radioY != radioY || oldDelegate.escala != escala || oldDelegate.semilla != semilla || oldDelegate.giro != giro;
   }
 }

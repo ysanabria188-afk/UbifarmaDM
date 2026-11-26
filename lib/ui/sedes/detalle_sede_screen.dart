@@ -255,13 +255,13 @@ class _DetalleSedeScreenState extends State<DetalleSedeScreen> {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        'InformaciÃ³n de esta sede',
+                        'Información de esta sede',
                         style: TextStyle(color: _secundario, fontSize: 14),
                       ),
                       _dato(
                         context,
                         Icons.location_on_outlined,
-                        'DirecciÃ³n',
+                        'Dirección',
                         s.direccion,
                       ),
                       _dato(
@@ -312,7 +312,7 @@ class _DetalleSedeScreenState extends State<DetalleSedeScreen> {
                         ),
                         const SizedBox(height: 7),
                         Text(
-                          'Â¡SÃ© el primero en compartir informaciÃ³n sobre esta sede!',
+                          'Â¡SÃ© el primero en compartir información sobre esta sede!',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: _secundario,
@@ -376,9 +376,7 @@ class _DetalleSedeScreenState extends State<DetalleSedeScreen> {
                 child: IgnorePointer(
                   child: CustomPaint(
                     painter: _EscamasPainter(
-                      color: _oscuro
-                          ? Paleta.escamasOscuro
-                          : Paleta.escamasClaro,
+                      color: _oscuro ? Paleta.escamasOscuro : Paleta.escamasClaro,
                       opacidad: 0.20,
                       centro: Offset(-ancho * 0.02, alto * 0.38),
                       radioX: ancho * 0.42,
@@ -393,9 +391,7 @@ class _DetalleSedeScreenState extends State<DetalleSedeScreen> {
                 child: IgnorePointer(
                   child: CustomPaint(
                     painter: _EscamasPainter(
-                      color: _oscuro
-                          ? Paleta.escamasOscuro
-                          : Paleta.escamasClaro,
+                      color: _oscuro  ? Paleta.escamasOscuro : Paleta.escamasClaro,
                       opacidad: 0.20,
                       centro: Offset(ancho * 1.02, alto * 0.73),
                       radioX: ancho * 0.42,
@@ -489,23 +485,16 @@ class _EscamasPainter extends CustomPainter {
 
         final centroPunto = Offset(centro.dx + px, centro.dy + py);
 
-        if (centroPunto.dx < -20 ||
-            centroPunto.dx > size.width + 20 ||
-            centroPunto.dy < -20 ||
-            centroPunto.dy > size.height + 20) {
+        if (centroPunto.dx < -20 || centroPunto.dx > size.width + 20 || centroPunto.dy < -20 || centroPunto.dy > size.height + 20) {
           continue;
         }
 
         final lados = rad < 4.8 * escala ? 4 : 7;
-        final giroPunto = lados == 4
-            ? 0.3 + _random(seed + 33) * 0.5
-            : _random(seed + 33) * 0.8;
+        final giroPunto = lados == 4 ? 0.3 + _random(seed + 33) * 0.5 : _random(seed + 33) * 0.8;
 
         for (int lado = 0; lado < lados; lado++) {
           final angulo = giroPunto + lado * math.pi * 2 / lados;
-          final irregularidad = lados == 4
-              ? 1.0
-              : 0.74 + _random(seed * 53 + lado) * 0.40;
+          final irregularidad = lados == 4 ? 1.0 : 0.74 + _random(seed * 53 + lado) * 0.40;
           final punto = Offset(
             centroPunto.dx + math.cos(angulo) * rad * irregularidad,
             centroPunto.dy + math.sin(angulo) * rad * irregularidad,
@@ -531,13 +520,7 @@ class _EscamasPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _EscamasPainter oldDelegate) {
-    return oldDelegate.color != color ||
-        oldDelegate.opacidad != opacidad ||
-        oldDelegate.centro != centro ||
-        oldDelegate.radioX != radioX ||
-        oldDelegate.radioY != radioY ||
-        oldDelegate.escala != escala ||
-        oldDelegate.semilla != semilla ||
-        oldDelegate.giro != giro;
+    return oldDelegate.color != color || oldDelegate.opacidad != opacidad || oldDelegate.centro != centro || oldDelegate.radioX != radioX ||
+        oldDelegate.radioY != radioY || oldDelegate.escala != escala || oldDelegate.semilla != semilla || oldDelegate.giro != giro;
   }
 }

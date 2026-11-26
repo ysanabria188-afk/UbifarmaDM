@@ -30,13 +30,13 @@ class _SedesTabState extends State<SedesTab> {
   };
 
   String _ultimoReporte(Sede s) {
-    if (s.reportes.isEmpty) return 'Sin reportes todavÃ­a';
+    if (s.reportes.isEmpty) return 'Sin reportes todaví­a';
 
     final f = s.reportes
         .map((r) => r.fecha)
         .reduce((a, b) => a.isAfter(b) ? a : b);
 
-    return 'Ãšltimo reporte ${hace(f)}';
+    return 'último reporte ${hace(f)}';
   }
 
   @override
@@ -86,9 +86,7 @@ class _SedesTabState extends State<SedesTab> {
                       Positioned.fill(
                         child: CustomPaint(
                           painter: _EscamasPainter(
-                            color: oscuro
-                                ? Paleta.escamasOscuro
-                                : Paleta.escamasClaro,
+                            color: oscuro  ? Paleta.escamasOscuro : Paleta.escamasClaro,
                             opacidad: 0.20,
                             centro: Offset(panelW * -0.02, panelH * 0.38),
                             radioX: panelW * 0.42,
@@ -103,16 +101,12 @@ class _SedesTabState extends State<SedesTab> {
                       Positioned.fill(
                         child: CustomPaint(
                           painter: _EscamasPainter(
-                            color: oscuro
-                                ? Paleta.escamasOscuro
-                                : Paleta.escamasClaro,
+                            color: oscuro ? Paleta.escamasOscuro : Paleta.escamasClaro,
                             opacidad: 0.20,
                             centro: Offset(panelW * 1.02, panelH * 0.73),
                             radioX: panelW * 0.42,
                             radioY: panelH * 0.19,
-                            escala: (panelW / 390 * 0.62)
-                                .clamp(0.5, 0.9)
-                                .toDouble(),
+                            escala: (panelW / 390 * 0.62).clamp(0.5, 0.9).toDouble(),
                             semilla: 7919,
                             giro: 0.21,
                           ),
@@ -203,13 +197,9 @@ class _SedesTabState extends State<SedesTab> {
                                   selected: sel,
                                   showCheckmark: false,
                                   selectedColor: Paleta.lima,
-                                  backgroundColor: oscuro
-                                      ? Paleta.carbonTarjeta
-                                      : Colors.white,
+                                  backgroundColor: oscuro  ? Paleta.carbonTarjeta  : Colors.white,
                                   side: BorderSide(
-                                    color: sel
-                                        ? Paleta.lima
-                                        : c.outlineVariant.withValues(
+                                    color: sel ? Paleta.lima  : c.outlineVariant.withValues(
                                             alpha: 0.8,
                                           ),
                                   ),
@@ -290,9 +280,8 @@ class _SedesTabState extends State<SedesTab> {
   }
 }
 
-// ---------------------------------------------------------
-// TARJETA DE SEDE
-// ---------------------------------------------------------
+//TARJETA DE SEDE
+
 
 class _TarjetaSede extends StatelessWidget {
   final Sede sede;
@@ -318,9 +307,7 @@ class _TarjetaSede extends StatelessWidget {
         color: oscuro ? Paleta.carbonTarjeta : Colors.white,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: oscuro
-              ? Paleta.carbonLinea
-              : Paleta.marino.withValues(alpha: 0.10),
+          color: oscuro ? Paleta.carbonLinea : Paleta.marino.withValues(alpha: 0.10),
         ),
       ),
       child: Material(
@@ -430,9 +417,7 @@ class _TarjetaSede extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------
-// ESTADO VACÃO
-// ---------------------------------------------------------
+// ESTADO VACIO
 
 class _SinResultados extends StatelessWidget {
   final TextTheme texto;
@@ -488,7 +473,7 @@ class _SinResultados extends StatelessWidget {
             TextButton.icon(
               onPressed: onLimpiar,
               icon: const Icon(Icons.filter_alt_off_rounded),
-              label: const Text('Limpiar bÃºsqueda y filtros'),
+              label: const Text('Limpiar búsqueda y filtros'),
             ),
           ],
         ),
@@ -574,25 +559,18 @@ class _EscamasPainter extends CustomPainter {
 
         final centroPunto = Offset(centro.dx + px, centro.dy + py);
 
-        if (centroPunto.dx < -20 ||
-            centroPunto.dx > size.width + 20 ||
-            centroPunto.dy < -20 ||
-            centroPunto.dy > size.height + 20) {
+        if (centroPunto.dx < -20 || centroPunto.dx > size.width + 20 || centroPunto.dy < -20 ||  centroPunto.dy > size.height + 20) {
           continue;
         }
 
         final lados = rad < 4.8 * escala ? 4 : 7;
 
-        final giroPunto = lados == 4
-            ? 0.3 + _random(seed + 33) * 0.5
-            : _random(seed + 33) * 0.8;
+        final giroPunto = lados == 4 ? 0.3 + _random(seed + 33) * 0.5  : _random(seed + 33) * 0.8;
 
         for (int lado = 0; lado < lados; lado++) {
           final angulo = giroPunto + lado * math.pi * 2 / lados;
 
-          final irregularidad = lados == 4
-              ? 1.0
-              : 0.74 + _random(seed * 53 + lado) * 0.40;
+          final irregularidad = lados == 4 ? 1.0 : 0.74 + _random(seed * 53 + lado) * 0.40;
 
           final punto = Offset(
             centroPunto.dx + math.cos(angulo) * rad * irregularidad,
@@ -621,13 +599,7 @@ class _EscamasPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _EscamasPainter oldDelegate) {
-    return oldDelegate.color != color ||
-        oldDelegate.opacidad != opacidad ||
-        oldDelegate.centro != centro ||
-        oldDelegate.radioX != radioX ||
-        oldDelegate.radioY != radioY ||
-        oldDelegate.escala != escala ||
-        oldDelegate.semilla != semilla ||
-        oldDelegate.giro != giro;
+    return oldDelegate.color != color || oldDelegate.opacidad != opacidad || oldDelegate.centro != centro || oldDelegate.radioX != radioX ||
+        oldDelegate.radioY != radioY || oldDelegate.escala != escala || oldDelegate.semilla != semilla ||  oldDelegate.giro != giro;
   }
 }

@@ -58,7 +58,7 @@ class EmpresasScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 14),
                 Text(
-                  'Estamos sumando nuevos puntos de atenciÃ³n para que encuentres tu farmacia mÃ¡s cerca.',
+                  'Estamos sumando nuevos puntos de atención para que encuentres tu farmacia más cerca.',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.atkinsonHyperlegible(
                     color: secundario,
@@ -78,9 +78,7 @@ class EmpresasScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final oscuro = Theme.of(context).brightness == Brightness.dark;
     final texto = oscuro ? Paleta.carbonTexto : Paleta.marino;
-    final secundario = oscuro
-        ? Paleta.carbonTextoSecundario
-        : Paleta.textoSecundario;
+    final secundario = oscuro ? Paleta.carbonTextoSecundario : Paleta.textoSecundario;
     final fondo = oscuro ? Paleta.carbonFondo : Paleta.crema;
 
     return Scaffold(
@@ -119,9 +117,7 @@ class EmpresasScreen extends StatelessWidget {
                   child: IgnorePointer(
                     child: CustomPaint(
                       painter: _EscamasPainter(
-                        color: oscuro
-                            ? Paleta.escamasOscuro
-                            : Paleta.escamasClaro,
+                        color: oscuro ? Paleta.escamasOscuro : Paleta.escamasClaro,
                         opacidad: 0.20,
                         centro: Offset(ancho * 1.02, alto * 0.73),
                         radioX: radioX,
@@ -181,8 +177,7 @@ class EmpresasScreen extends StatelessWidget {
                               ],
                             ),
                             SizedBox(height: escritorio ? 28 : 18),
-                            Text(
-                              '¡Encuentra lo que necesitas!',
+                            Text('¡Encuentra lo que necesitas!',
                               style: GoogleFonts.oswald(
                                 color: texto,
                                 fontSize: escritorio ? 34 : 26,
@@ -192,8 +187,7 @@ class EmpresasScreen extends StatelessWidget {
                             const SizedBox(height: 8),
                             ConstrainedBox(
                               constraints: const BoxConstraints(maxWidth: 650),
-                              child: Text(
-                                'Consulta las sedes disponibles y conoce su estado antes de visitarlas.',
+                              child: Text('Consulta las sedes disponibles y conoce su estado antes de visitarlas.',
                                 style: GoogleFonts.atkinsonHyperlegible(
                                   color: secundario,
                                   fontSize: escritorio ? 17 : 14,
@@ -250,7 +244,7 @@ class EmpresasScreen extends StatelessWidget {
                   bottom: 20,
                   child: Semantics(
                     button: true,
-                    label: 'MÃ¡s sedes prÃ³ximamente',
+                    label: 'Más sedes próximamente',
                     child: Material(
                       color: Paleta.lima,
                       borderRadius: BorderRadius.circular(16),
@@ -294,9 +288,7 @@ class _EmpresaCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final oscuro = Theme.of(context).brightness == Brightness.dark;
     final texto = oscuro ? Paleta.carbonTexto : Paleta.marino;
-    final borde = oscuro
-        ? Paleta.carbonLinea
-        : Paleta.marino.withValues(alpha: 0.12);
+    final borde = oscuro  ? Paleta.carbonLinea : Paleta.marino.withValues(alpha: 0.12);
 
     return Semantics(
       button: true,
@@ -307,8 +299,7 @@ class _EmpresaCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: () => Navigator.push(
-            context,
+          onTap: () => Navigator.push(context,
             MaterialPageRoute(
               builder: (_) => SedesEmpresaScreen(
                 empresa: clave,
@@ -331,8 +322,7 @@ class _EmpresaCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: Text(
-                    nombre.toUpperCase(),
+                  child: Text(nombre.toUpperCase(),
                     textAlign: TextAlign.center,
                     style: GoogleFonts.oswald(
                       color: texto,
@@ -415,8 +405,7 @@ class _EscamasPainter extends CustomPainter {
 
         final dx = px / radioX;
         final dy = py / radioY;
-        final ondulacion =
-            0.08 * math.sin(dx * 5.1 + 1.3) * math.sin(dy * 4.3 + 0.4);
+        final ondulacion = 0.08 * math.sin(dx * 5.1 + 1.3) * math.sin(dy * 4.3 + 0.4);
         final t = math.sqrt(dx * dx + dy * dy) + ondulacion;
 
         if (t >= 1) continue;
@@ -427,23 +416,16 @@ class _EscamasPainter extends CustomPainter {
 
         final centroPunto = Offset(centro.dx + px, centro.dy + py);
 
-        if (centroPunto.dx < -20 ||
-            centroPunto.dx > size.width + 20 ||
-            centroPunto.dy < -20 ||
-            centroPunto.dy > size.height + 20) {
+        if (centroPunto.dx < -20 ||  centroPunto.dx > size.width + 20 ||  centroPunto.dy < -20 ||  centroPunto.dy > size.height + 20) {
           continue;
         }
 
         final lados = rad < 4.8 * escala ? 4 : 7;
-        final giroPunto = lados == 4
-            ? 0.3 + _random(seed + 33) * 0.5
-            : _random(seed + 33) * 0.8;
+        final giroPunto = lados == 4 ? 0.3 + _random(seed + 33) * 0.5 : _random(seed + 33) * 0.8;
 
         for (int lado = 0; lado < lados; lado++) {
           final angulo = giroPunto + lado * math.pi * 2 / lados;
-          final irregularidad = lados == 4
-              ? 1.0
-              : 0.74 + _random(seed * 53 + lado) * 0.40;
+          final irregularidad = lados == 4  ? 1.0  : 0.74 + _random(seed * 53 + lado) * 0.40;
           final punto = Offset(
             centroPunto.dx + math.cos(angulo) * rad * irregularidad,
             centroPunto.dy + math.sin(angulo) * rad * irregularidad,
@@ -469,13 +451,7 @@ class _EscamasPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _EscamasPainter oldDelegate) {
-    return oldDelegate.color != color ||
-        oldDelegate.opacidad != opacidad ||
-        oldDelegate.centro != centro ||
-        oldDelegate.radioX != radioX ||
-        oldDelegate.radioY != radioY ||
-        oldDelegate.escala != escala ||
-        oldDelegate.semilla != semilla ||
-        oldDelegate.giro != giro;
+    return oldDelegate.color != color || oldDelegate.opacidad != opacidad || oldDelegate.centro != centro || oldDelegate.radioX != radioX ||
+        oldDelegate.radioY != radioY || oldDelegate.escala != escala ||  oldDelegate.semilla != semilla || oldDelegate.giro != giro;
   }
 }
