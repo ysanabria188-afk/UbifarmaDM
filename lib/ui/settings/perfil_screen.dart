@@ -1,6 +1,6 @@
-// Pantalla de perfil y configuraciÃƒÂ³n de la cuenta
+// Pantalla de perfil y configuración de la cuenta
 // Permite actualizar los datos personales, gestionar la cuenta, cambiar la apariencia y configurar opciones de accesibilidad
-// Incluye acceso a la ayuda, restablecimiento de ajustes y cierre de sesion
+// Incluye acceso a la ayuda, restablecimiento de ajustes y cierre de sesión
 
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -109,15 +109,15 @@ class _PerfilScreenState extends State<PerfilScreen> {
       error == null
           ? 'Enlace enviado. Revisa tu correo.'
           : error == 'network-request-failed'
-          ? 'Sin conexiÃ³n. IntÃ©ntalo de nuevo.'
-          : 'No se pudo enviar el enlace ($error).',
+              ? 'Sin conexión. Inténtalo de nuevo.'
+              : 'No se pudo enviar el enlace ($error).',
     );
   }
 
   Future<void> _eliminarCuenta() async {
     final ok = await _confirmar(
-      'Â¿Eliminar tu cuenta?',
-      'Esta acciÃ³n no se puede deshacer. PerderÃ¡s el acceso con este correo.',
+      '¿Eliminar tu cuenta?',
+      'Esta acción no se puede deshacer. Perderás el acceso con este correo.',
       'Eliminar',
     );
 
@@ -128,7 +128,10 @@ class _PerfilScreenState extends State<PerfilScreen> {
     if (!mounted || error == null) return;
 
     _aviso(
-      error == 'requires-recent-login'  ? 'Por seguridad, cierra sesión, vuelve a entrar y repite este paso.'  : 'No se pudo eliminar la cuenta ($error).',);
+      error == 'requires-recent-login'
+          ? 'Por seguridad, cierra sesión, vuelve a entrar y repite este paso.'
+          : 'No se pudo eliminar la cuenta ($error).',
+    );
   }
 
   Future<void> _cerrarSesion() async {
@@ -144,7 +147,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
   Future<void> _restablecer() async {
     final ok = await _confirmar(
       'Restablecer ajustes',
-      'El tema, el tamaÃ±o de letra y la accesibilidad volverÃ¡n a sus valores originales.',
+      'El tema, el tamaño de letra y la accesibilidad volverán a sus valores originales.',
       'Restablecer',
     );
 
@@ -191,18 +194,20 @@ class _PerfilScreenState extends State<PerfilScreen> {
     final oscuro = theme.brightness == Brightness.dark;
     final c = theme.colorScheme;
 
-    return Container(
-      padding: padding,
-      decoration: BoxDecoration(
-        color: oscuro ? Paleta.carbonTarjeta : Colors.white,
+    return Material(
+      color: oscuro ? Paleta.carbonTarjeta : Colors.white,
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
+        side: BorderSide(
           color: oscuro
               ? Paleta.carbonLinea
               : c.outlineVariant.withValues(alpha: 0.65),
         ),
       ),
-      child: child,
+      clipBehavior: Clip.antiAlias,
+      child: padding == EdgeInsets.zero
+          ? child
+          : Padding(padding: padding, child: child),
     );
   }
 
@@ -393,7 +398,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
           ),
           const SizedBox(height: 24),
           Text(
-            'TamaÃ±o de letra',
+            'Tamaño de letra',
             style: t.titleSmall?.copyWith(fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 13),
@@ -419,7 +424,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
           ),
           const SizedBox(height: 13),
           Text(
-            'Se suma al tamaÃ±o de letra de tu celular. Tus ajustes se guardan en este dispositivo.',
+            'Se suma al tamaño de letra de tu celular. Tus ajustes se guardan en este dispositivo.',
             style: t.bodySmall?.copyWith(
               color: c.onSurfaceVariant,
               height: 1.5,
@@ -673,7 +678,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
   }
 }
 
-//escamas
+// Escamas
 
 class _EscamasPainter extends CustomPainter {
   final Color color;
