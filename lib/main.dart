@@ -4,10 +4,11 @@ import 'package:flutter/material.dart';
 import 'data/local/ajustes.dart';
 import 'data/services/auth_service.dart';
 import 'firebase_options.dart';
+import 'screens/aviso_legal_screen.dart';
 import 'ui/auth/bienvenida_screen.dart';
 import 'ui/sedes/home_screen.dart';
-import 'ui/theme/app_theme.dart';
 import 'ui/splash/splash_screen.dart';
+import 'ui/theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -52,7 +53,11 @@ class UbiFarmaApp extends StatelessWidget {
             },
           );
         },
-        home: const SplashScreen(destino: _PuertaSesion()),
+        home: const SplashScreen(
+          destino: PuertaLegal(
+            child: _PuertaSesion(),
+          ),
+        ),
       ),
     );
   }
